@@ -229,6 +229,10 @@ with $\alpha_r \ge 0$, $\alpha_1 = 0$, and the \textbf{equidistant} spectrum
 $\alpha_r = (r-1)\times\Delta\alpha$ in the infinite-lattice limit.  For the
 eight-vertex model, $\Delta\alpha = \pi/(2I)$ where $I$ is the elliptic half-period.
 
+The exponential form and equidistant spectrum are consequences of the
+\textbf{star--triangle (Yang--Baxter) relation}; they are proved for all
+integrable models with an $R$-matrix of quantum affine origin.
+
 \subsection{Rigorous infinite-volume definition}
 \label{sec:ctm_rigorous}
 
@@ -333,6 +337,12 @@ G\'omez--Hern\'andez~\cite{GomezHernandez07} formulated the algebra
   [N,P] = E,\qquad [N,E] = P,\qquad [E,P] = 0,
 \end{equation}
 with the boost generator $N = \partial/\partial u$, momentum $P$, and energy $E$.
+The derivation~\cite{GomezHernandez07} proceeds from the magnon dispersion
+relation $\epsilon(p) = m \ch\theta$ and the identification of the spectral
+parameter $u$ with the rapidity $\theta$.  In the continuum limit the
+Casimir $E^2 - P^2$ yields the invariant mass $m^2$, and $N$ generates
+Lorentz boosts --- the algebra is the $1+1$ Poincar\'e algebra in
+light-cone coordinates.
 The Casimir of this algebra yields the dispersion relation.
 
 \subsection{The trace inner product}
@@ -495,6 +505,11 @@ where $\operatorname{sn}(u,k)$ is the Jacobian sn-function of modulus
 $k = 1/(s_1 s_2)$ and $a$ parametrizes the Boltzmann weights.  The holomorphic
 differential is simply $du$, confirming that $u$ is the natural uniformization
 parameter.
+Substituting (\ref{eq:uni_ising}) into the spectral curve equation
+(\ref{eq:sch}) and using the Jacobian addition formula for
+$\operatorname{sn}(u\pm ia)$ verifies that (\ref{eq:sch}) holds
+identically in $u$, confirming that (\ref{eq:uni_ising}) is a
+uniformization of the genus-one curve; see~\cite{Palmer07}~\S2.2.
 
 The elliptic functions are \textbf{doubly periodic}:
 \begin{align}
@@ -530,6 +545,11 @@ by the half-imaginary-period $K'$:
 In Minkowski space (after $u = i\alpha$), this is the modular automorphism acting
 for \textbf{half a KMS period} --- precisely the modular conjugation $J$ that maps
 the right Rindler wedge to the left wedge.
+The operator-theoretic construction of $J$ for the Ising model via the CAR
+algebra is given in Section~\ref{sec:ising_car}: Lled\'o's formula
+$J(Pq) = \Delta_p^{1/2}(Pq)$ is the second-quantised counterpart of this
+geometric exchange symmetry, and the two constructions of $J$ are shown to
+coincide in the free-fermion case.
 
 \subsection{Explicit modular data via the CAR algebra}
 \label{sec:ising_car}
@@ -1026,34 +1046,28 @@ The CTMRG development expands our conclusions in the following ways:
 We have shown that Baxter's Corner Transfer Matrix is the Euclidean, lattice-regularised
 version of the Tomita--Takesaki modular operator for the corresponding QFT in the
 Rindler wedge.  The dictionary rests on four pillars:
+Rindler wedge.  The dictionary rests on the following converging lines of evidence.
 
 \begin{enumerate}
-  \item \textbf{The exponential form} $A(u) = e^{-u\bL}$ maps to the modular operator
-    $\Delta^{it} = e^{-2\pi t\bK}$ under the Wick rotation $u = i\alpha$.
-    The CTM boost $\partial/\partial u$ maps to the Lorentz boost $-i\,\partial_\alpha$.
+  \item \textbf{Exponential mapping.}
+    $A(u) = e^{-u\bL} \longleftrightarrow \Delta^{it} = e^{-2\pi t\bK}$ under
+    the Wick rotation $u = i\alpha$ (Section~\ref{sec:continuation}).
 
-  \item \textbf{The trace inner product} $\tr_{\cH_{\text{CTM}}}(XY)$ is the GNS
-    inner product of modular theory.  The Hilbert space of operators on the half-space
-    $\cH_{\text{CTM}}$ is the standard representation.
+  \item \textbf{Analyticity domain.}
+    The Wick rotation is controlled model-by-model: free-fermion rational,
+    eight-vertex meromorphic on the elliptic curve, general integrable
+    trigonometric strip (Section~\ref{sec:analyticity}).
 
-  \item \textbf{The equidistant spectrum} of the CTM Hamiltonian is the Araki--Woods
-    oscillator representation.  The Ising model, treated rigorously \`a la Palmer,
-    makes this explicit: the transfer matrix's induced rotation defines a spectral
-    polarization $W = W_+ \oplus W_-$ coinciding with the modular spectral
-    decomposition, and the Fock vacuum annihilated by $W_-$ is the GNS vacuum.
+  \item \textbf{Ising model: complete modular data.}
+    Palmer's Clifford/Fock construction plus Lled\'o's CAR algebra framework
+    provide the explicit modular operator $\Delta = \Gamma(\Delta_p)$, modular
+    conjugation $J$, and CTM Hamiltonian $\bL = d\Gamma(\log\Delta_p)$
+    (Sections~\ref{sec:ising},~\ref{sec:ising_car}).
 
-  \item \textbf{The elliptic double periodicity} of the spectral curve simultaneously
-    encodes the Euclidean rotation (real period $2K$) and the KMS thermal condition
-    (imaginary period $2iK'$).  The exchange symmetry of the spectral curve is the
-    modular conjugation.
-
-  \item \textbf{Rigorous infinite-volume definition.}
-    Section~\ref{sec:ctm_rigorous} provides two complementary constructions
-    of the CTM as a well-defined operator in the thermodynamic limit.
-    Palmer's Clifford/Fock construction~\cite{Palmer07} handles the Ising
-    (free-fermion) case; the Kyoto School's vertex operator algebra
-    approach~\cite{DFJMN93,JimboMiwa95} defines the CTM directly in infinite
-    volume for all integrable models with quantum affine symmetry.
+  \item \textbf{Reflection positivity.}
+    The Neeb--\'Olafsson Realization Theorem guarantees a Euclidean realisation
+    of the modular group from the existence of $J$, placing the Wick rotation on
+    functorial ground (Section~\ref{sec:refl_pos}).
 \end{enumerate}
 
 \subsection{Open questions}
