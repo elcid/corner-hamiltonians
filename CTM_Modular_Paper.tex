@@ -531,6 +531,87 @@ In Minkowski space (after $u = i\alpha$), this is the modular automorphism actin
 for \textbf{half a KMS period} --- precisely the modular conjugation $J$ that maps
 the right Rindler wedge to the left wedge.
 
+\subsection{Explicit modular data via the CAR algebra}
+\label{sec:ising_car}
+
+The Ising model's equivalence to free Majorana fermions (via the
+Jordan--Wigner transformation) means that its operator algebra is a
+representation of the \textbf{canonical anticommutation relations} (CAR).
+Lled\'o~\cite{Lledo09} constructed the full Tomita--Takesaki modular data
+explicitly for the CAR algebra in a Fock representation.  This section
+translates his results into Palmer's language, providing a complete and
+constructive verification of the modular dictionary for the Ising model.
+
+\paragraph{The CAR framework.}
+Let $(h, \Gamma)$ be a reference Hilbert space with an anti-unitary
+involution $\Gamma$ (complex conjugation).  A \textbf{basis projection}
+$P$ satisfying $\Gamma P \Gamma = \mathbf{1} - P$ selects the one-particle
+space $p := P h$ (creation operators).  Given a closed $\Gamma$-invariant
+subspace $q \subseteq h$ with orthoprojection $Q$, one defines the von
+Neumann algebra
+\begin{equation}\label{eq:car_alg}
+  M(q) := \{\,a(q) \mid q \in q\,\}'' \;\subset\; \mathcal{L}(\mathcal{F}),
+\end{equation}
+acting on the antisymmetric Fock space $\mathcal{F} = \bigoplus_{n=0}^\infty
+\bigwedge^n p$ with vacuum $\Omega = 1 \oplus 0 \oplus \cdots$.
+
+\paragraph{Palmer's construction in CAR language.}
+Palmer's one-particle space $W$ with its conjugation $\bar{x}$ and
+inner product $(\cdot,\cdot)$ is precisely the CAR reference space
+$(h, \Gamma)$.  The polarization $W = W_+ \oplus W_-$ induced by the
+transfer matrix spectrum (Section~\ref{sec:ising}) is the choice of basis
+projection $P$: $W_+ = p = P h$ (eigenvalues $<1$, creation) and
+$W_- = p^\perp = (\mathbf{1}-P)h$ (eigenvalues $>1$, annihilation).  The
+Fock space $\Alt(W_+)$ is Lled\'o's $\mathcal{F}$, and the Fock vacuum
+$|0\rangle$ is $\Omega$.
+
+The subspace $q$ corresponds to the one-particle excitations
+\textbf{localised in the quadrant} supporting the CTM.  In the continuum
+limit it is the space of solutions of the Dirac equation with support in
+the Rindler wedge.
+
+\paragraph{Generic position and the spectral gap.}
+Lled\'o's Proposition~4.1~\cite{Lledo09} states that $\Omega$ is cyclic
+and separating for $M(q)$ if and only if
+\begin{equation}\label{eq:generic}
+  p \cap q = \{0\} = p \cap q^\perp .
+\end{equation}
+This is precisely Palmer's spectral gap condition: the induced rotation
+$T(V)$ avoids the eigenvalue $1$, so no nonzero vector belongs to both
+the creation sector $p$ and the wedge subspace $q$ (or its orthogonal
+complement).  The subspaces $p$ and $q$ are in \textbf{generic position}
+(Halmos~\cite{Halmos69}).
+
+The parameter $\delta := \|PQ\|$ controls the mass gap:
+$\delta < 1$ corresponds to the massive (off-critical) regime, where the
+mapping $P : q \to p$ is bicontinuous; $\delta = 1$ is the massless
+(conformal) limit, where the inverse is unbounded.
+
+\paragraph{Explicit modular operator.}
+Lled\'o's Theorem~4.9~\cite{Lledo09} gives the modular operator on the
+one-particle space $p$ as
+\begin{equation}\label{eq:delta_p}
+  \operatorname{gra} \Delta_p = \{\, (P Q p,\; P Q^\perp p) \mid p \in p \,\},
+\end{equation}
+with $\Delta_p = \beta^*\beta$, where $\beta$ is an anti-linear involution
+built from $P$ and $Q$.  The full modular operator on the Fock space is
+the \textbf{second quantization} $\Delta = \Gamma(\Delta_p)$.  For the
+Ising model, the CTM Hamiltonian is therefore
+\begin{equation}\label{eq:ctm_from_delta}
+  \bL = d\Gamma(\log \Delta_p),
+\end{equation}
+where $d\Gamma$ is the second-quantization functor.  The exponential form
+$A(u) = \tau(u) e^{-u\bL}$ of Section~\ref{sec:ctm} follows directly from
+this construction.
+
+\paragraph{Explicit modular conjugation.}
+The modular conjugation acts on dense vectors as
+$J(Pq) = \Delta_p^{1/2}(Pq)$ and extends to the full Fock space by second
+quantization (Lled\'o, Theorem~4.13).  This provides the anti-unitary
+involution required by the reflection positivity framework of
+Section~\ref{sec:refl_pos} and closes the dictionary entry for $J$ in the
+Ising model with a concrete operator-theoretic formula.
+
 \section{Analytic Continuation}
 \label{sec:continuation}
 
