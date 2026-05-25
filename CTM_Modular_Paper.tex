@@ -229,6 +229,101 @@ with $\alpha_r \ge 0$, $\alpha_1 = 0$, and the \textbf{equidistant} spectrum
 $\alpha_r = (r-1)\times\Delta\alpha$ in the infinite-lattice limit.  For the
 eight-vertex model, $\Delta\alpha = \pi/(2I)$ where $I$ is the elliptic half-period.
 
+\subsection{Rigorous infinite-volume definition}
+\label{sec:ctm_rigorous}
+
+Baxter's definition of the CTM as a finite-dimensional matrix is formal:
+the dimension diverges with the system size, and the properties claimed
+for the infinite-volume operator (trace-class, positive, self-adjoint,
+equidistant spectrum) are not automatic.  Two complementary approaches
+provide rigorous constructions.
+
+\paragraph{Palmer's Clifford/Fock construction (Ising model).}
+Palmer~\cite{Palmer07} resolves the thermodynamic limit for the Ising model
+by lifting the problem from the full spin space to a \textbf{one-particle
+space}.  The transfer matrix $V$ induces a bounded operator $T(V)$ on a
+Hilbert space $W$ with inner product $(\cdot,\cdot)$.  The spectrum of the
+restriction $T_M$ to a finite-dimensional subspace $W_M$ \textbf{avoids the
+value $1$} (\S1.2.2 of~\cite{Palmer07}).  This spectral gap --- the
+signature of a non-zero mass --- defines a canonical polarization
+\begin{equation}\label{eq:palmer_pol}
+  W = W_+ \oplus W_-,
+\end{equation}
+where $W_+$ (resp.\ $W_-$) is spanned by eigenvectors of $T_M$ with
+eigenvalue $<1$ (resp.\ $>1$).  The subspaces are isotropic,
+$(W_\pm, W_\pm)=0$, and orthogonal in the Hermitian sense,
+$W_+ \perp W_-$.
+
+The Fock space is then $\cH_{\mathrm{Fock}} = \Alt(W_+)$, the alternating
+tensor algebra.  The Clifford algebra $\Cl(W)$ acts irreducibly on this
+space via the Fock representation $F_Q(w) = a^*(w_+) + a(w_-)$, with vacuum
+$|0\rangle = 1 \oplus 0 \oplus \cdots$ annihilated by all $a(w_-)$.  The
+transfer matrix $V$ is realised as the second-quantised exponential of a
+one-particle operator $\exp(\sum \omega_k a^*_k a_k)$; the CTM is obtained
+by restricting to a quadrant.
+
+The crucial point is that the \textbf{infinite-volume limit is taken at the
+level of $W_M$}.  Palmer proves (Theorem~1.2.1) that $T_M$ converges in
+norm as $M \to \infty$ to a bounded operator $T$ on the infinite-dimensional
+one-particle space $W$, with spectrum uniformly bounded away from $1$.  The
+polarization (\ref{eq:palmer_pol}) survives the limit, and the Fock space
+$\Alt(W_+)$ is the correct infinite-volume Hilbert space.  The CTM is
+rigorously defined as an operator on this Fock space, with the exponential
+form $A(u) = \tau(u) \exp(-u\bL)$ and $\bL$ having an equidistant spectrum.
+
+\paragraph{Kyoto School: vertex operator construction.}
+For general integrable lattice models, Jimbo, Miwa, and
+collaborators~\cite{JimboMiwa95,DFJMN93} developed an \textbf{algebraic
+analysis} that defines the CTM directly in the infinite-volume limit without
+passing through finite-matrix diagonalisation.
+
+The starting point is the quantum affine symmetry of the model.  Let
+$\mathfrak{g}$ be the affine Lie algebra underlying the integrable model
+(e.g.\ $\widehat{\mathfrak{sl}}_2$ for the eight-vertex and XXZ models)
+and $U_q(\widehat{\mathfrak{g}})$ its quantised universal enveloping algebra.
+The half-infinite lattice Hilbert space is identified with a
+highest-weight representation $V(\Lambda)$ of $U_q(\widehat{\mathfrak{g}})$,
+which is \textbf{infinite-dimensional from the outset}.
+
+Vertex operators are intertwiners of $U_q(\widehat{\mathfrak{g}})$-modules:
+\begin{equation}
+  \Phi^{\nu}_{\mu}(u)\;:\; V(\nu) \;\longrightarrow\; V(\mu) \otimes V_z,
+\end{equation}
+where $V_z$ is a finite-dimensional evaluation representation depending on
+the spectral parameter $z = e^{iu}$.  The CTM for a quadrant is then
+expressed as a \textbf{graded trace} of vertex operators:
+\begin{equation}\label{eq:ctm_voa}
+  A(u) = g(u)\,\Tr_{V(\Lambda)}\!\bigl(\Phi(u)\,q^{-2\rho}\bigr),
+\end{equation}
+where $\rho$ is the half-sum of positive roots of $\mathfrak{g}$, and
+$g(u)$ is a scalar normalisation.  The operator $q^{-2\rho}$ provides
+the \textbf{convergence factor}: it acts diagonally on weight vectors
+$|\lambda\rangle \in V(\Lambda)$ as $q^{-2(\rho,\lambda)}$, giving
+eigenvalues in $(0,1)$ (for $|q|<1$, the physical regime).  The trace
+converges absolutely, defining $A(u)$ as a trace-class operator on the
+``physical space'' --- a subspace of the $q$-Fock space (the completion
+of the space of states in the algebraic Bethe ansatz).
+
+The equidistant spectrum emerges from the weight-space decomposition.  For
+the $\widehat{\mathfrak{sl}}_2$ case (eight-vertex/XXZ), the weights of
+$V(\Lambda)$ are $\Lambda - n\delta$ ($n=0,1,2,\dots$), giving
+$q^{-2(\rho,\Lambda - n\delta)} = q^{-h + nd}$ with $d>0$, i.e.\ an
+equidistant set.  Exponentiating yields $A(u) = \tau(u) \exp(-u\bL)$ with
+$\alpha_r \propto r$, precisely Baxter's form (\ref{eq:ctm_diag}).  The
+continuum limit $q \to 1$ recovers the undeformed affine Lie algebra, and
+the CTM becomes the modular operator $\Delta^{it}$.
+
+This construction has been fully carried out for:
+\begin{itemize}
+  \item The XXZ spin chain~\cite{DFJMN93} ($\widehat{\mathfrak{sl}}_2$,
+    trigonometric $R$-matrix);
+  \item The eight-vertex model~\cite{JimboMiwa95} (elliptic quantum group);
+  \item RSOS models~\cite{JimboMiwa95} (coset constructions, $\widehat{\mathfrak{sl}}_n$);
+\end{itemize}
+and extends in principle to any integrable model whose $R$-matrix originates
+from a quantum affine algebra --- essentially all models in Baxter's
+treatise~\cite{Baxter82}.
+
 \subsection{CTM as boost generator}
 
 Thacker~\cite{Thacker86} identified the CTM as ``an operator which rotates around a
@@ -793,24 +888,29 @@ Rindler wedge.  The dictionary rests on four pillars:
     encodes the Euclidean rotation (real period $2K$) and the KMS thermal condition
     (imaginary period $2iK'$).  The exchange symmetry of the spectral curve is the
     modular conjugation.
+
+  \item \textbf{Rigorous infinite-volume definition.}
+    Section~\ref{sec:ctm_rigorous} provides two complementary constructions
+    of the CTM as a well-defined operator in the thermodynamic limit.
+    Palmer's Clifford/Fock construction~\cite{Palmer07} handles the Ising
+    (free-fermion) case; the Kyoto School's vertex operator algebra
+    approach~\cite{DFJMN93,JimboMiwa95} defines the CTM directly in infinite
+    volume for all integrable models with quantum affine symmetry.
 \end{enumerate}
 
 \subsection{Open questions}
 
 \begin{enumerate}
   \item \textbf{Rigorous CTM definition.}  Baxter's CTM is formal for general models
-    --- its existence and operator properties in the infinite-volume limit are
-    proved only for integrable cases (the eight-vertex model, Ising model, hard
-    hexagon model).  The angular quantization approach of Khoroshkin, LeClair, and
-    Pakuliak~\cite{KhoroshkinLeClairPakuliak00} provides a rigorous continuous
-    analogue, but a fully general algebraic definition of the CTM in the
-    Tomita--Takesaki spirit would be desirable.  In this connection, the
-    ``tidy-operators'' construction of Sorce~\cite{Sorce24} --- a dense
-    subalgebra of operators for which modular flow has a controlled analytic
-    extension, used as a stepping stone to theorems on the full algebra via
-    closure --- suggests a potential strategy: define finite-volume CTMs as
-    the lattice analogue of tidy operators, prove the dictionary relations
-    on this dense set, and extend to the infinite-volume limit by closure.
+    --- its existence as a well-defined infinite-volume operator has been
+    established rigorously only for integrable models.  Palmer's construction
+    (Section~\ref{sec:ctm_rigorous}) covers the free-fermion case, and the Kyoto
+    School's vertex operator algebra method covers all models with quantum affine
+    symmetry.  Two directions remain open: extending the vertex operator
+    construction to non-integrable lattice models, and formulating the CTM
+    directly in the Tomita--Takesaki algebraic framework (e.g.\ as the modular
+    operator of an appropriate half-space algebra), which would unify the
+    lattice and continuum pictures without passing through integrability.
 
   \item \textbf{Interacting QFTs.}  The dictionary is exact for free fermions and
     the Ising model (which, via Jordan--Wigner transformation, is equivalent to free
@@ -913,6 +1013,16 @@ CBMS Regional Conf.\ Series~85 (1995).
 \bibitem{Lukyanov95}
 S.\ Lukyanov, \emph{Free field representation for massive integrable models},
 Commun.\ Math.\ Phys.\ 167 (1995) 183.
+
+\bibitem{DFJMN93}
+B.\ Davies, O.\ Foda, M.\ Jimbo, T.\ Miwa, and A.\ Nakayashiki,
+\emph{Diagonalization of the XXZ Hamiltonian by Vertex Operators},
+Commun.\ Math.\ Phys.\ 151 (1993) 89--153.
+
+\bibitem{JM93}
+M.\ Jimbo, T.\ Miwa, and A.\ Nakayashiki,
+\emph{Difference equations for the correlation functions of the eight-vertex model},
+J.\ Phys.\ A: Math.\ Gen.\ 26 (1993) 2199.
 
 \bibitem{NishinoOkunishi97}
 T.\ Nishino and K.\ Okunishi, \emph{Corner Transfer Matrix Renormalization
