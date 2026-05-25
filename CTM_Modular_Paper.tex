@@ -642,6 +642,117 @@ involution required by the reflection positivity framework of
 Section~\ref{sec:refl_pos} and closes the dictionary entry for $J$ in the
 Ising model with a concrete operator-theoretic formula.
 
+\subsection{CTM characters and the GKO coset construction}
+\label{sec:ctm_gko}
+
+The Ising model is the $k=1$ member of a family of face models on the
+$A_Q$ Dynkin diagram ($Q=k+2$).  For these models, G\'omez, Ruiz-Altaba,
+and Sierra~\cite{GomezRuizAltabaSierra96} \S10.5 report a ``magic'' result
+whose modular-theoretic significance has, until now, remained opaque: the
+CTM local state probabilities \textbf{equal} the branching functions
+(Virasoro characters) of the Goddard--Kent--Olive (GKO) coset
+construction.
+
+\paragraph{The A$_Q$ face models.}
+The $A_Q$ graph is the Dynkin diagram of $\mathfrak{su}(Q+1)$.  Lattice
+variables $\sigma_i \in \{1,\dots,Q\}$ satisfy the adjacency constraint
+$|\sigma_i - \sigma_{i+1}| = 1$.  The energy $E(\{\sigma_i\}) =
+\sum_{j \ge 1} e(\sigma_j, \sigma_{j+1}, \sigma_{j+2})$ is positive
+definite, giving $2(Q-1)$ degenerate ground states labelled by ordered pairs
+$(b,c)$ of adjacent vertices on the $A_Q$ graph.  The CTM Hamiltonian $K$
+acts on the semi-infinite chain $\{\sigma_i\}_{i \ge 1}$ with asymptotic
+boundary conditions $(b,c)$.
+
+\paragraph{The local state probability.}
+The central object is $P(a; b, c)$ --- the probability that the first site
+takes the value $a$, given that the semi-infinite chain asymptotes to the
+ground state $(b,c)$:
+\begin{equation}\label{eq:lsp}
+  P(a; b,c) \;\propto\;
+  \sum_{\substack{\{\sigma_i\} \\ \sigma_1 = a \\
+    \sigma_{2j-1} \to b,\; \sigma_{2j} \to c}}
+    \exp\!\bigl(-E(\{\sigma_i\})/k_B T\bigr).
+\end{equation}
+This is a purely CTM-constructed observable: the one-point function in the
+presence of asymptotic boundary conditions on the semi-infinite chain.
+
+\paragraph{The magic: CTM characters = GKO characters.}
+G\'omez, Ruiz-Altaba, and Sierra~\cite{GomezRuizAltabaSierra96} state
+(referring to Baxter~\cite{Baxter82} and
+Date--Jimbo--Kuniba--Miwa--Okado~\cite{DJKMO90}) the identity
+\begin{equation}\label{eq:ctm_gko}
+  \boxed{P(a; b,c) \;=\; b_{j_1,\,j_2;\,j_3}(q)},
+\end{equation}
+where $b_{j_1, j_2; j_3}(q)$ are the \textbf{branching functions} of the
+GKO coset
+\begin{equation}
+  \frac{\widehat{\mathfrak{su}}(2)_k \;\oplus\;
+        \widehat{\mathfrak{su}}(2)_1}
+       {\widehat{\mathfrak{su}}(2)_{k+1}},
+\end{equation}
+which realises the unitary Virasoro minimal model
+$\mathcal{M}(k+2, k+3)$ with central charge
+$c = 1 - 6/(k+2)(k+3)$.  The identification of parameters is
+\begin{align}
+  2j_1 = \frac{b+c-3}{2},\qquad
+  2j_2 = \frac{b-c+1}{2},\qquad
+  2j_3 = a-1,\qquad
+  q = e^{-1/k_B T}. \label{eq:gko_params}
+\end{align}
+The variable $q$ is simultaneously the Boltzmann weight of the lattice
+model and the \textbf{nome} of the Virasoro character --- the modular
+parameter of the torus on which the CFT lives.
+
+\paragraph{Modular-theoretic interpretation.}
+The identity (\ref{eq:ctm_gko}) acquires a transparent meaning within our
+dictionary.  The branching functions $b_{j_1, j_2; j_3}(q)$ transform under
+the modular group $\operatorname{SL}(2,\Z)$:
+\begin{equation}
+  b_{j_1, j_2; j_3}(\tilde q) \;=\;
+  \sum_{j_1', j_2', j_3'} S_{j_1 j_2 j_3}^{j_1' j_2' j_3'}\;
+  b_{j_1', j_2'; j_3'}(q),\qquad
+  \tilde q = e^{-2\pi i/\tau},\;\; q = e^{2\pi i\tau}.
+\end{equation}
+This modular $S$-transformation is precisely the \textbf{modular
+automorphism} $\sigma_t = \Ad(\Delta^{it})$ of Tomita--Takesaki theory,
+acting on the spectral decomposition of the modular Hamiltonian.
+
+On the CTM side, the semi-infinite chain $\{\sigma_i\}_{i \ge 1}$
+is the lattice analogue of the right Rindler wedge (half of Minkowski
+space).  The boundary condition $(b,c)$ selects a superselection sector
+--- a specific representation of the wedge algebra $\cM_{\cR}$.  The
+local state probability $P(a; b,c)$ is the lattice version of a one-point
+function $\langle\Omega, \pi_{(b,c)}(A) \Omega\rangle$ in the GNS
+representation.  The fact that these one-point functions are characters of
+the Virasoro algebra means that the \textbf{spectral decomposition of the
+CTM Hamiltonian $K$ coincides with the decomposition of the modular
+Hamiltonian $H_\Delta = -\log\Delta$ into irreducible representations of
+the conformal group}.
+
+The equivalence between CTM and modular characters was noted as a
+``not completely understood link'' by G\'omez, Ruiz-Altaba, and
+Sierra~\cite{GomezRuizAltabaSierra96}.  Our dictionary supplies the
+missing understanding: the CTM \emph{is} the Euclidean realisation of the
+modular operator, and the modular covariance of the GKO characters
+is the KMS condition expressed in the language of conformal field theory.
+The thermal periodicity $q \to \tilde q$ is the elliptic transformation
+$\tau \to -1/\tau$, which is the analytic continuation from the Euclidean
+circle to the Minkowski line --- the same structure described in
+Section~\ref{sec:refl_pos} via the Neeb--\'Olafsson OS quantization.
+
+\paragraph{The Ising case ($k=1$, $Q=3$).}
+For the Ising model, the GKO coset yields the $c=1/2$ minimal model
+($\mathcal{M}_{3,4}$).  The branching functions $b_{j_1, j_2; j_3}(q)$
+reduce to the three Ising characters: identity ($h=0$), energy ($h=1/2$),
+and spin ($h=1/16$).  The CTM boundary conditions $(b,c)$ for the $A_3$
+graph select among these sectors: the ordered phase ($b=1,c=2$) and
+disordered phase ($b=3,c=2$) give the identity and energy characters,
+while the interface ($b=2,c=1$ or $b=2,c=3$) gives the spin character.
+Palmer's Fock-space construction
+(Section~\ref{sec:ctm_rigorous}) for the Ising model is the $k=1$
+specialisation of this general GKO structure: the Clifford algebra
+representation on $\Alt(W_+)$ is the $c=1/2$ Virasoro module at level~1.
+
 \section{Analytic Continuation}
 \label{sec:continuation}
 
@@ -1149,6 +1260,18 @@ C.\ G\'omez, M.\ Ruiz-Altaba, and G.\ Sierra,
 Cambridge Monographs on Mathematical Physics,
 Cambridge University Press (1996).  [Ch.\ 5.5: Corner Transfer Matrix;
 Ch.\ 10.5: Magic Corner Transfer Matrix.]
+
+\bibitem{DJKMO90}
+E.\ Date, M.\ Jimbo, A.\ Kuniba, T.\ Miwa, and M.\ Okado,
+\emph{Exactly solvable SOS models: local height probabilities and theta
+function identities},
+Nucl.\ Phys.\ B 290 (1987) 231--273.
+
+\bibitem{DJKMO88}
+E.\ Date, M.\ Jimbo, A.\ Kuniba, T.\ Miwa, and M.\ Okado,
+\emph{Exactly solvable SOS models {II}: Proof of the star--triangle relation
+and combinatorial identities},
+Adv.\ Stud.\ Pure Math.\ 16 (1988) 17--122.
 
 \bibitem{KhoroshkinLeClairPakuliak00}
 S.\ Khoroshkin, A.\ LeClair, S.\ Pakuliak, \emph{Angular Quantization of the
