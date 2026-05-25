@@ -705,6 +705,82 @@ hold on similar grounds.  The Wick rotation (\ref{eq:wick_bridge}) is
 therefore not a formal analogy but a controlled analytic continuation for
 the class of models to which the dictionary applies.
 
+\subsection{Reflection positivity and the OS quantization}
+\label{sec:refl_pos}
+
+The analyticity analysis of Section~\ref{sec:analyticity} establishes that
+the Wick rotation $u \to i\alpha$ is legitimate as function theory.  A
+deeper, representation-theoretic justification is provided by the framework
+of \textbf{reflection positivity} (Osterwalder--Schrader
+positivity~\cite{OS73}) as developed for the circle group by Neeb and
+\'Olafsson~\cite{NeebOlafsson14}.
+
+\paragraph{Reflection positive Hilbert spaces.}
+A \textbf{reflection positive Hilbert space} is a triple $(E, E_+, \theta)$
+where $E$ is a Hilbert space, $\theta : E \to E$ is a unitary or anti-unitary
+involution, and $E_+ \subseteq E$ is a closed subspace that is
+\textbf{$\theta$-positive}: the hermitian form $\langle\theta u, v\rangle$
+is positive semidefinite on $E_+$.  Let $N = \{v \in E_+ : \langle\theta v,
+v\rangle = 0\}$ and $\widehat{E}$ be the Hilbert space completion of
+$E_+/N$.  The map $q : E_+ \to \widehat{E}$, $v \mapsto \widehat{v}$ is the
+\textbf{OS quantization} (the ``hat'' functor).  If a linear operator $T$
+preserves $E_+$ and $N$, its quantization $\widehat{T}$ acts on
+$\widehat{E}$ by $\widehat{T}(\widehat{v}) = \widehat{Tv}$.
+
+\paragraph{Reflection positivity on the circle.}
+For a circle $\mathbb{T}_\beta = \R/\beta\Z$ of length $\beta$, a unitary
+representation $\pi$ of $\mathbb{T}_\beta$ on a reflection positive Hilbert
+space $(E, E_+, \theta)$ satisfying $\pi(\tau_\beta(g)) = \theta\pi(g)\theta$
+(where $\tau_\beta(z) = z^{-1}$) and $\pi(h)E_+ = E_+$ for $h$ in the
+identity component is called a \textbf{reflection positive representation}.
+Its OS quantization $\widehat{\pi}$ yields a unitary representation of the
+dual group $\R$ on $\widehat{E}$ --- the \textbf{Euclidean realization} of
+the Minkowski-side dynamics.
+
+The central result of Neeb--\'Olafsson~\cite{NeebOlafsson14} is:
+
+\begin{theorem}[Realization Theorem, {\cite[Thm.~3.4]{NeebOlafsson14}}]
+A unitary one-parameter group $U^c_t$ on a Hilbert space $\widehat{E}$ admits
+a Euclidean realization from a reflection positive representation of
+$\mathbb{T}_\beta$ if and only if there exists an \textbf{anti-unitary
+involution} $J$ on $\widehat{E}$ commuting with $U^c_t$.
+\end{theorem}
+
+\paragraph{Application to the CTM--modular bridge.}
+This theorem applies directly to our dictionary.  On the \textbf{Minkowski
+side} we have the modular automorphism group $\Delta^{it} = e^{-2\pi t\bK}$,
+a unitary one-parameter group on the GNS Hilbert space.  The modular
+conjugation $J$ from the Tomita polar decomposition $S = J\Delta^{1/2}$ is
+an anti-unitary involution satisfying $J\Delta^{it}J = \Delta^{it}$
+(this is a standard consequence of $J\cM J = \cM'$ and $\Delta^{it}\cM
+\Delta^{-it} = \cM$; the modular group commutes with $J$).  Hence
+\textbf{the condition of Theorem~3.4 is satisfied}: the pair
+$(J, \Delta^{it})$ meets the Realization Theorem's hypothesis with
+$\beta = 2\pi$ (the KMS inverse temperature).
+
+Therefore $\Delta^{it}$ \textbf{possesses a Euclidean realization} ---
+there exists a reflection positive representation of the circle
+$\mathbb{T}_{2\pi}$ on a Hilbert space $(E, E_+, \theta)$ whose OS
+quantization recovers the modular group.  The \textbf{Euclidean semigroup}
+corresponding to this circle representation is precisely the CTM exponential
+$A(u) = e^{-u\bL}$ for $u > 0$: under the inverse OS map,
+$\exp(-u\bL) \longleftrightarrow \Delta^{it}$.
+
+The KMS condition at inverse temperature $\beta = 2\pi$ acquires a geometric
+meaning: it is the \textbf{reflection positivity condition} on the circle
+$\mathbb{T}_{2\pi}$ \cite[{\S}5]{NeebOlafsson14}.  The thermal periodicity
+$t \to t+i$ of the modular flow is the analytic continuation from the
+circle (Euclidean, periodic) to the line (Minkowski, non-compact) implemented
+by the OS functor.
+
+\paragraph{Connection to the elliptic double periodicity.}
+The elliptic curve $E = \C/(2K\Z + 2iK'\Z)$ of Section~\ref{sec:continuation}
+admits a natural quotient by the real period: $\C/2K\Z \cong \C^\times$, a
+cylinder whose compact direction is a circle.  The reflection positive
+structure lives on this circle, and the OS quantization maps the compact
+circle representation to the non-compact line representation (the Minkowski
+boost direction).
+
 \section{$q$-Deformation as Lattice Regularization}
 \label{sec:qdef}
 
