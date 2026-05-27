@@ -1,0 +1,518 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{geometry}
+\geometry{margin=3cm}
+
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\bL}{\mathbf{L}}
+\newcommand{\bK}{\mathbf{K}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\vac}{\lvert\mathrm{vac}\rangle}
+\newcommand{\bravac}{\langle\mathrm{vac}\rvert}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Ncal}{\mathcal{N}}
+\newcommand{\boxthis}[1]{\boxed{#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\title{\textbf{Phase 4: Analytic Continuation}\\[4pt]
+\large From Euclidean CTM to Minkowski Modular Operator}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\section{The Euclidean Framework}
+
+\subsection{Baxter's CTM as a Euclidean density matrix}
+
+The corner transfer matrix for an integrable lattice model depends on the
+spectral parameter $u$, which lies on the interval $0 \le u \le \Lambda$ (the
+physical ``Euclidean'' regime).  Its structure is thermal:
+
+\begin{equation}\label{eq:ctm_exp}
+  A(u) = \tau(u)\, \exp\!\bigl(-u\,\bL\bigr),
+\end{equation}
+where
+\begin{itemize}
+  \item $\tau(u)$ is a scalar normalization,
+  \item $\bL$ is the \textbf{CTM Hamiltonian} — a positive, self-adjoint
+    operator with discrete spectrum,
+  \item the eigenvalues are \textbf{equidistant}:
+    $\alpha_r = (r-1)\times\Delta\alpha$ for $r = 1, 2, 3, \dots$,
+  \item $\alpha_1 = 0$, so $A(u)$ has maximum eigenvalue $1$.
+\end{itemize}
+
+\textbf{Interpretation:} $A(u)$ is a \emph{density matrix} at inverse temperature
+$u$, with $\bL$ as the generator of the one-parameter Euclidean group.
+Expectation values are computed as traces:
+\begin{equation}\label{eq:expect}
+  \langle \sigma_1\rangle
+  = \frac{\tr_{\cH_{\text{CTM}}}(S\,A B C D)}
+         {\tr_{\cH_{\text{CTM}}}(A B C D)}.
+\end{equation}
+
+\subsection{The CTM boost: $\partial/\partial u$}
+
+The derivative with respect to the spectral parameter is the infinitesimal
+generator:
+\begin{equation}
+  \Ncal \equiv \frac{\partial}{\partial u}
+  \;:\; A(u) = \exp\!\bigl(-u\,\bL\bigr) \;\longmapsto\;
+  \bigl(-\bL\bigr)\,A(u).
+\end{equation}
+$\Ncal$ acts on the transfer-matrix algebra and, together with the conserved
+charges (momentum $P$, energy $E$), satisfies the Euclidean Poincar\'e algebra
+\begin{equation}\label{eq:euc_alg}
+  [\Ncal, P] = E,\qquad [\Ncal, E] = P,\qquad [E, P] = 0.
+\end{equation}
+The CTM boost $\Ncal$ generates \textbf{Euclidean rotations} in the 2D lattice
+plane: $u$ is the Euclidean rotation angle.
+
+\subsection{The transfer matrix and the spectral curve}
+
+In the TM formalism (Palmer, \S2), the transfer matrix's induced rotation
+$T_z(V)$ determines a spectral curve $M$.  The equation
+\begin{equation}\label{eq:spec_curve}
+  s_1\,\frac{z+z^{-1}}{2} + s_2\,\frac{\lambda+\lambda^{-1}}{2} = c_1 c_2
+\end{equation}
+defines $M$ as a two-sheeted covering of $\mathbb{P}^1$, ramified at
+$z = \alpha_1^{\pm 1}, \alpha_2^{\pm 1}$.  This curve has \textbf{genus 1}
+— it is an elliptic curve.
+
+\subsection{Elliptic uniformization}
+
+The curve $M$ is holomorphically equivalent to $\C/(2K\mathbb{Z} + 2iK'\mathbb{Z})$.
+The uniformizing map (Palmer, \S2.2) is
+\begin{equation}\label{eq:uni}
+  x = k\,\operatorname{sn}^2(u, k),\qquad
+  z = k\,\operatorname{sn}(u-ia)\,\operatorname{sn}(u+ia),\qquad
+  \omega = du,
+\end{equation}
+where $\operatorname{sn}(u,k)$ is the Jacobian elliptic function of modulus
+$k = 1/(s_1 s_2)$, and $a$ parametrizes the Boltzmann weights.
+
+The elliptic functions are \textbf{doubly periodic}:
+\begin{align}
+  \operatorname{sn}(u + 2K, k) &= \operatorname{sn}(u,k),\label{eq:real_period}\\
+  \operatorname{sn}(u + 2iK', k) &= \operatorname{sn}(u,k).\label{eq:imag_period}
+\end{align}
+The two half-periods are:
+\begin{align}
+  K &= \int_0^{\pi/2}\!\frac{d\theta}{\sqrt{1 - k^2\sin^2\theta}},\\[2pt]
+  K' &= \int_0^{\pi/2}\!\frac{d\theta}{\sqrt{1 - (1-k^2)\sin^2\theta}}.
+\end{align}
+
+\subsection{The equidistant spectrum from the elliptic parameter}
+
+The CTM Hamiltonian $\bL$ has eigenvalues $\alpha_r$ that are \emph{linear in $r$}
+— this is the hallmark of an oscillator structure:
+\begin{equation}\label{eq:ctm_spectrum}
+  \bigl[A_d(u)\bigr]_{r,r} = \exp\!\bigl(-\alpha_r u\bigr),\qquad
+  \alpha_r = (r-1)\times\frac{\pi}{2I}
+\end{equation}
+for the eight-vertex model, where $I$ is the elliptic half-period.
+This linearity follows from the fact that $u$ itself, via the uniformization
+(\ref{eq:uni}), is the natural coordinate on the spectral curve — the
+\textbf{holomorphic differential} $du$ encodes the level spacings.
+
+\section{The Minkowski Rindler Wedge}
+
+\subsection{Rindler coordinates}
+
+In 1+1 dimensional Minkowski spacetime $\R^{1,1}$, the right Rindler wedge is
+\begin{equation}\label{eq:rindler_def}
+  W_{\cR} = \{(x^0, x^1) \in \R^{1,1} \mid x^1 > |x^0|\,\}.
+\end{equation}
+It is parametrized by hyperbolic coordinates
+\begin{equation}\label{eq:rindler_coords}
+  x^0 = r\,\sh\alpha,\qquad x^1 = r\,\ch\alpha,\qquad
+  r \in \R^+,\; \alpha \in \R.
+\end{equation}
+The Lorentz boost is
+\begin{equation}\label{eq:boost}
+  \Lambda(\delta):
+  \begin{pmatrix}
+    x^0 \\ x^1
+  \end{pmatrix}
+  \longmapsto
+  \begin{pmatrix}
+    \ch\delta & \sh\delta \\
+    \sh\delta & \ch\delta
+  \end{pmatrix}
+  \begin{pmatrix}
+    x^0 \\ x^1
+  \end{pmatrix},
+\end{equation}
+which in hyperbolic coordinates is simply a translation in rapidity:
+\begin{equation}\label{eq:boost_rapidity}
+  \alpha \longmapsto \alpha + \delta.
+\end{equation}
+The infinitesimal boost generator is
+\begin{equation}\label{eq:boost_gen}
+  \bK = -i\,\frac{\partial}{\partial\alpha}.
+\end{equation}
+
+\subsection{Modular theory in the Rindler wedge}
+
+The Bisognano--Wichmann theorem states that for the von Neumann algebra
+$\cM_{\cR}$ of observables localized in $W_{\cR}$, the modular operator is
+\begin{equation}\label{eq:bw}
+  \boxed{\;\Delta^{it} = e^{-2\pi t\,\bK}\;}
+\end{equation}
+and the modular conjugation $J$ maps $\cM_{\cR}$ to the left wedge algebra
+$\cM_{\cL}$ (the PCT operator).  The Minkowski vacuum $\Omega$ is a KMS state
+at inverse temperature $\beta = 2\pi$ with respect to the boost parameter.
+
+\textbf{Key point:} The Lorentz boost $\bK$ is the \emph{modular Hamiltonian}
+$H_\Delta = -\log\Delta$, and the modular automorphism is a \emph{geometric}
+spacetime symmetry — exactly like the CTM's Euclidean rotation, but in Minkowski
+space.
+
+\section{The Analytic Continuation}
+
+We now trace the Wick rotation that connects the Euclidean CTM to the Minkowski
+modular operator, step by step.
+
+\subsection{Step 1: Identifying the conjugate variables}
+
+The central observation: the spectral parameter $u$ of the CTM and the rapidity
+$\alpha$ of the Rindler wedge are \textbf{analytic continuations} of each other.
+The Wick rotation is:
+\begin{equation}\label{eq:wick}
+  \boxed{\;u \; \longleftrightarrow\; i\alpha\;}.
+\end{equation}
+
+Why is this identification correct?  Consider the action of the CTM boost
+$\Ncal = \partial/\partial u$ on the spectral parameter:
+\begin{equation}\label{eq:ctm_shift}
+  e^{\delta\Ncal} A(u) = A(u+\delta).
+\end{equation}
+This shifts $u$ by $\delta$ — an \textbf{Euclidean rotation} through angle
+$\delta$.
+
+In the Rindler wedge, the Minkowski boost $\bK = -i\,\partial/\partial\alpha$
+acts as:
+\begin{equation}\label{eq:boost_shift}
+  e^{i\delta\bK}\, |\alpha\rangle = |\alpha + \delta\rangle.
+\end{equation}
+This shifts $\alpha$ by $\delta$ — a \textbf{Lorentz boost}.
+
+The identification $u = i\alpha$ makes these two transformations the \emph{same}
+single operation, merely expressed in two different coordinate charts of the same
+complex manifold.
+
+\subsection{Step 2: The CTM exponential becomes the modular operator}
+
+Under $u \to i\alpha$, the CTM exponential form becomes:
+\begin{equation}
+  \begin{aligned}
+    A(u) = \exp\!\bigl(-u\,\bL\bigr)
+    &\;\longrightarrow\; \exp\!\bigl(-i\alpha\,\bL\bigr) \\
+    &= U(\alpha) \qquad\text{(unitary evolution)}.
+  \end{aligned}
+\end{equation}
+The operator $U(\alpha) = e^{-i\alpha\bL}$ is \textbf{unitary} because $\bL$ is
+self-adjoint and $\alpha$ is real — exactly what a Lorentz boost acting on the
+Hilbert space must be.
+
+Now recall the Bisognano--Wichmann form $\Delta^{it} = e^{-2\pi t\,\bK}$.
+Comparing exponents:
+\begin{equation}
+  \boxed{\; \bK \;\longleftrightarrow\; \bL\;},\qquad
+  \boxed{\; 2\pi t \;\longleftrightarrow\; \alpha\;}.
+\end{equation}
+Thus:
+\begin{equation}
+  \Delta^{it} = e^{-2\pi t\,\bK}
+  \;\longleftrightarrow\; e^{-i\alpha\,\bL} = U(\alpha).
+\end{equation}
+
+\subsection{Step 3: The boost generator becomes the Lorentz boost}
+
+The CTM boost generator $\Ncal = \partial/\partial u$ transforms under
+$u = i\alpha$ as:
+\begin{equation}
+  \Ncal = \frac{\partial}{\partial u}
+  = \frac{\partial\alpha}{\partial u}\,\frac{\partial}{\partial\alpha}
+  = -i\,\frac{\partial}{\partial\alpha} = \bK.
+\end{equation}
+
+Precisely:
+\begin{equation}\label{eq:gen_match}
+  \boxed{\; \Ncal \;\longleftrightarrow\; \bK\;}.
+\end{equation}
+The Euclidean rotation generator $\Ncal$ is the analytic continuation of the
+Lorentz boost $\bK$.  Both are the same object on the complex rapidity plane.
+
+\subsection{Step 4: The Euclidean algebra becomes the Poincar\'e algebra}
+
+The Euclidean algebra (\ref{eq:euc_alg}) reads
+\begin{equation}
+  [\Ncal, P] = E,\qquad [\Ncal, E] = P,\qquad [E, P] = 0.
+\end{equation}
+Under $\Ncal = \bK$, this becomes
+\begin{equation}
+  [\bK, P] = E,\qquad [\bK, E] = P,\qquad [E, P] = 0,
+\end{equation}
+which is \emph{exactly} the Poincar\'e algebra in 1+1 dimensions — the
+infinitesimal Lorentz transformations.
+
+\subsection{Step 5: The CTM spectrum becomes the oscillator representation}
+
+The equidistant CTM spectrum (\ref{eq:ctm_spectrum}) in terms of the modular
+time:
+\begin{equation}
+  \bigl[A_d(2\pi t)\bigr]_{r,r}
+  = \exp\!\bigl(-2\pi t\,\alpha_r\bigr),\qquad
+  \alpha_r = (r-1)\,\Delta\alpha.
+\end{equation}
+Under $u = 2\pi t$, this is the \textbf{thermal density matrix} $e^{-2\pi t H_\Delta}$
+with Hamiltonian $H_\Delta = \oplus_r \alpha_r$, which is exactly the
+\textbf{Araki--Woods} representation of the modular Hamiltonian — a number
+operator with equally spaced eigenvalues.
+
+\section{The Double Periodicity and Its Two Faces}
+
+\subsection{The real period: Euclidean rotation}
+
+The Jacobian elliptic function $\operatorname{sn}(u)$ has real period $2K$.
+Under $u \to u + 2K$, the spectral parameters return to their original values:
+\begin{equation}
+  \operatorname{sn}(u+2K,k) = \operatorname{sn}(u,k).
+\end{equation}
+In the physical Euclidean regime, $u$ takes values in $[0, \Lambda]$ with
+$\Lambda < 2K$.  The CTM generates Euclidean rotations in this interval.
+
+\subsection{The imaginary period: KMS periodicity}
+
+The imaginary period $2iK'$ corresponds, under $u = i\alpha$, to a shift
+\begin{equation}
+  \alpha \;\longrightarrow\; \alpha + 2K'.
+\end{equation}
+This is \textbf{not} a physical Lorentz boost — it takes the rapidity outside
+the real line.  What is it?
+
+\textbf{Answer:} It is the \textbf{KMS periodicity}.  In the Minkowski picture,
+the modular automorphism satisfies the KMS condition:
+\begin{equation}
+  \langle\Omega,\, A\,\sigma_t(B)\,\Omega\rangle
+  \;\text{analytic for}\; 0 < \Im t < 1,\quad
+  \langle\Omega,\, A\,\sigma_{t+i}(B)\,\Omega\rangle
+  = \langle\Omega,\, \sigma_t(B)\,A\,\Omega\rangle.
+\end{equation}
+The shift $t \to t+i$ is the imaginary-time KMS period.  Mapping to the elliptic
+parameter:
+\begin{equation}
+  \frac{K'}{K} = \frac{1}{\pi}\,\text{(in the critical limit)}
+  \;\Longrightarrow\;
+  \alpha \to \alpha + 2K' \;\longleftrightarrow\; t \to t + i.
+\end{equation}
+
+\subsection{The two periods as the two symmetries}
+
+\begin{center}
+\begin{tabular}{ll}
+  \hline
+  \textbf{Period} & \textbf{Physical interpretation} \\
+  \hline
+  $u \to u + 2K$ (real period) & Euclidean rotation: CTM flows in $u$ \\
+  $u \to u + 2iK'$ (imag. period) & KMS period: $t \to t + i$ \\
+  & \\
+  After $u = i\alpha$: & \\
+  $\alpha \to \alpha + 2iK$ & Euclidean rotation $\to$ complexified boost \\
+  $\alpha \to \alpha + 2K'$ & Unruh temperature $T = 1/(2\pi)$ \\
+  \hline
+\end{tabular}
+\end{center}
+
+\subsection{The exchange symmetry as modular self-duality}
+
+The exchange symmetry $z \leftrightarrow \lambda$ of the spectral curve
+(\ref{eq:spec_curve}) becomes, under uniformization, a translation by the
+half-imaginary-period $K'$:
+\begin{equation}
+  \lambda(u, a, k) = z(u + K', a + K'/2, k).
+\end{equation}
+In the Minkowski picture, this is the modular automorphism acting for
+\textbf{half a KMS period} — essentially, it swaps the left and right Rindler
+wedges.  This is precisely what the modular conjugation $J$ does: it maps
+$\cM_{\cR}$ to $\cM_{\cL}$.
+
+\section{The Chiral Structure and the Discrete Limit}
+
+\subsection{Fermion doubling as a lattice artifact}
+
+Baxter's CTM lives on a discrete Euclidean lattice.  In the continuum limit,
+this lattice corresponds to a \textbf{reduced Brillouin zone} (Palmer, App.~A;
+Thacker, 1994).  The $q$-deformation parameter
+\begin{equation}\label{eq:q_def}
+  q = \exp\!\left(\frac{2\pi i}{\lambda}\right)
+\end{equation}
+encodes the lattice spacing $a = 2\pi/\sqrt{\lambda}$.
+
+Under Wick rotation, the lattice discreteness becomes a \textbf{UV cutoff} for
+the modular operator.  The Brillouin zone periodicity $z \to z e^{2\pi i a}$
+in the Euclidean CTM becomes, after $u = i\alpha$,
+\begin{equation}
+  \alpha \;\longrightarrow\; \alpha + 2\pi a \quad\text{(lattice period)}.
+\end{equation}
+In the continuum limit $\lambda \to \infty$ ($q \to 1$, $a \to 0$), this
+periodicity disappears and the undeformed Bisognano--Wichmann result is
+recovered.
+
+\subsection{The $q$-deformed algebra}
+
+The quantum-deformed algebra $\mathrm{E}_q(1,1)$ interpolates between:
+\begin{itemize}
+  \item The discrete (lattice) regime: $q \neq 1$, the CTM boost $\Ncal$ is
+    $q$-deformed — the spectral parameter lives on an elliptic curve.
+  \item The continuum (QFT) regime: $q \to 1$, the algebra reduces to the
+    ordinary Poincar\'e algebra, and the CTM boost becomes the Lorentz boost.
+\end{itemize}
+The deformation parameter $q = e^{2\pi i/\lambda}$ therefore plays the role of
+the \textbf{regularization parameter}: as $\lambda \to \infty$, the lattice CTM
+smoothly approximates the continuum modular automorphism.
+
+\section{The Full Bridge: Euclidean CTM $\to$ Minkowski Modular}
+
+\subsection{Complete dictionary}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{lll}
+  \hline
+  \textbf{Concept} & \textbf{Euclidean CTM / Lattice} & \textbf{Minkowski / Modular (after $u=i\alpha$)} \\
+  \hline
+  Fundamental operator & $A(u) = e^{-u\bL}$ & $\Delta^{it} = e^{-2\pi t\bK}$ \\
+  Spectral parameter & $u \in [0, \Lambda] \subset \R$ & $\alpha = -iu \in \R$ (rapidity) \\
+  Boost/infinitesimal & $\Ncal = \partial/\partial u$ & $\bK = -i\,\partial/\partial\alpha = \Ncal$ \\
+  CTM/TM action on states & $e^{\delta\Ncal}$: rotate by $\delta$ & $e^{i\delta\bK}$: boost by $\delta$ \\
+  Spectrum of $\bL/\bK$ & $\alpha_r = (r-1)\,\Delta\alpha$ (equidistant) & Oscillator: Araki--Woods \\
+  Expectation value & $\tr_{\cH_{\text{CTM}}}(S A B C D) / \tr_{\cH_{\text{CTM}}}(A B C D)$ & GNS: $\langle\Omega, S\Omega\rangle$ \\
+  Vacuum & $e^{\pi\bK} = \Delta^{1/2}$ & $\Omega$ (cyclic and separating) \\
+  Polarization & $W = W^+ \oplus W^-$ ($T_M$ eigenvalues $<1$, $>1$) & Spectral decomp.\ of $\Delta$ \\
+  Elliptic curve & $M$: genus $1$, uniformized by $\operatorname{sn}(u)$ & Double period: Euclidean $+$ KMS \\
+  Real period $2K$ & Euclidean rotation & Unitary $\sigma_t$ for $t\in\R$ \\
+  Imag.\ period $2iK'$ & Lattice / Brillouin period & KMS: $t \to t + i$ \\
+  Exchange $z\leftrightarrow\lambda$ & Half-period shift $u \to u+K'$ & Modular conjugation $J$ \\
+  $q$-deformation & $q = e^{2\pi i/\lambda}$ (lattice spacing $a$) & UV cutoff (continuum: $q\to1$) \\
+  \hline
+\end{tabular}
+\end{center}
+
+\subsection{The analytic continuation diagram}
+
+\[
+\begin{tikzpicture}[scale=0.85]
+  \node (E) at (0, 2) {\textbf{Euclidean CTM}};
+  \node (M) at (8, 2) {\textbf{Minkowski Modular}};
+  \node (A) at (0, 0) {$A(u) = e^{-u\bL}$};
+  \node (B) at (8, 0) {$\Delta^{it} = e^{-2\pi t\bK}$};
+  \node (C) at (0, -2) {Euclidean rotation in $u$};
+  \node (D) at (8, -2) {Lorentz boost in $\alpha$};
+
+  \draw[->, thick] (A) -- node[midway,above] {$u = i\alpha$} (B);
+  \draw[->, thick] (C) -- node[midway,above] {$u \to i\alpha$} (D);
+  \draw[->] (E) -- (A);
+  \draw[->] (M) -- (B);
+  \draw[->] (A) -- (C);
+  \draw[->] (B) -- (D);
+
+  \node at (4, -3.5) {\small (1) Wick rotation: $\theta_{\text{Euc}} \to i\alpha_{\text{Mink}}$};
+  \node at (4, -4.0) {\small (2) CTM exponential $\to$ modular operator};
+  \node at (4, -4.5) {\small (3) Equidistant spectrum $\to$ Araki--Woods};
+  \node at (4, -5.0) {\small (4) Elliptic double period $\to$ KMS $+$ Euclidean};
+  \node at (4, -5.5) {\small (5) $q$-deformation $\to$ lattice regularization};
+\end{tikzpicture}
+\]
+
+\section{Summary}
+
+The analytic continuation from the Euclidean CTM to the Minkowski modular
+operator is not an ad hoc substitution — it is a natural consequence of the
+\textbf{elliptic uniformization} of the spectral curve.  The complex rapidity
+plane $\C/(2K\mathbb{Z} + 2iK'\mathbb{Z})$ already contains both sectors:
+
+\begin{enumerate}
+  \item \textbf{Euclidean sector} ($u \in \R$): the CTM generates rotations,
+    with $A(u) = e^{-u\bL}$ a density matrix at inverse temperature $u$.
+  \item \textbf{Minkowski sector} ($\alpha \in \R$, via $u = i\alpha$): the
+    modular automorphism $\Delta^{it} = e^{-2\pi t\bK}$ generates Lorentz
+    boosts, with Minkowski vacuum as a KMS state at $\beta = 2\pi$.
+\end{enumerate}
+
+The two sectors are \textbf{analytic continuations} of each other on the same
+elliptic curve.  The real period $2K$ is the Euclidean rotation; the imaginary
+period $2iK'$ is the KMS thermal period.  The $q$-deformation of the kinematical
+algebra $\mathrm{E}_q(1,1)$ interpolates between the lattice (discrete) CTM and
+the continuum (QFT) modular operator.
+
+\begin{center}
+\boxed{
+\begin{minipage}{0.85\textwidth}
+  \textbf{The complete thesis:}
+  Baxter's CTM is the Euclidean (Wick-rotated) version of the Tomita--Takesaki
+  modular operator for the corresponding QFT in the Rindler wedge.  The CTM
+  boost $\Ncal = \partial/\partial u$ analytically continues to the Lorentz
+  boost $\bK = -i\,\partial/\partial\alpha$, and the CTM exponential $A(u) =
+  e^{-u\bL}$ analytically continues to the modular operator $\Delta^{it} =
+  e^{-2\pi t\bK}$.  The equidistant spectrum of the CTM Hamiltonian $\bL$ is
+  the discrete ancestor of the Araki--Woods oscillator representation of
+  $\Delta$, and the elliptic double periodicity simultaneously encodes the
+  Euclidean rotation and the Minkowski KMS condition.
+\end{minipage}
+}
+\end{center}
+
+\section*{References}
+
+\begin{enumerate}
+  \item R.J.\ Baxter, \emph{Exactly Solved Models in Statistical Mechanics},
+    Academic Press (1982), Ch.~13.
+
+  \item John Palmer, \emph{Planar Ising Correlations}, Progress in Mathematical
+    Physics~49, Birkh\"auser (2007).
+
+  \item H.B.\ Thacker, \emph{Corner transfer matrices and Lorentz invariance on
+    a lattice}, Physica~18D (1986) 348.
+
+  \item C.\ G\'omez and R.\ Hern\'andez, \emph{Quantum deformed magnon
+    kinematics}, hep-th/0701200v2 (2007).
+
+  \item S.\ Khoroshkin, A.\ LeClair, S.\ Pakuliak, \emph{Angular Quantization
+    of the Sine-Gordon Model at the Free Fermion Point}, hep-th/9904082v3 (2000).
+
+  \item J.J.\ Bisognano and E.H.\ Wichmann, \emph{On the duality condition for a
+    Hermitian scalar field}, J.\ Math.\ Phys.\ 16 (1975) 985.
+
+  \item M.\ Takesaki, \emph{Tomita's Theory of Modular Hilbert Algebras and its
+    Applications}, Springer LNM 128 (1970).
+
+  \item H.\ Araki and J.\ Woods, \emph{Representations of the canonical
+    commutation relations describing a nonrelativistic infinite free Bose gas},
+    J.\ Math.\ Phys.\ 4 (1963) 637.
+
+  \item C.N.\ Yang, \emph{The spontaneous magnetization of a two-dimensional
+    Ising model}, Phys.\ Rev.\ 85 (1952) 808--816.
+\end{enumerate}
+
+\end{document}
