@@ -273,31 +273,39 @@ transfer matrix $V$ is realised as the second-quantised exponential of a
 one-particle operator $\exp(\sum \omega_k a^*_k a_k)$.
 
 The CTM $A(u)$ is defined on the \textbf{same} Fock space by an
-entirely analogous construction.  The polarization
+entirely analogous construction, with the spectral parameter $u$
+entering the Boltzmann weights.  The polarization
 (\ref{eq:palmer_pol}) provides a canonical basis $\{e_r\}$ for the
-creation subspace $W_+$ in which the restriction $T(V)|_{W_+}$ is
-diagonal with eigenvalues $e^{-\gamma_r}<1$.  Define the
-\textbf{one-particle modular operator}
+creation subspace $W_+$ in which, for each $u$, the restriction
+$T_u(V)|_{W_+}$ of the induced rotation is diagonal with eigenvalues
+$e^{-\gamma_r(u)} < 1$.  Palmer's analysis shows that the $u$-dependence
+factorises as $\gamma_r(u) = u\,\alpha_r$ with $\alpha_r > 0$
+independent of $u$.  Hence
 \begin{equation}
-  \Delta_p = \log\!\bigl(T(V)|_{W_+}^{-1}\bigr)
-          = \sum_r \alpha_r \,|e_r\rangle\langle e_r|,
-          \qquad \alpha_r > 0,
+  T_u(V)|_{W_+} = e^{-u\Delta_p},
+  \qquad
+  \Delta_p = \sum_r \alpha_r \,|e_r\rangle\langle e_r|,
 \end{equation}
-whose eigenvalues $\alpha_r$ are precisely the CTM spectral
-parameters.  The CTM Hamiltonian is its second quantisation
+where $\Delta_p$ is the \textbf{one-particle modular operator} (the
+logarithm of the inverse transfer matrix at $u=1$).
+The CTM Hamiltonian is the differential second quantisation of $\Delta_p$:
 \begin{equation}
   \bL = d\Gamma(\Delta_p) = \sum_r \alpha_r\, a^*_r a_r,
 \end{equation}
-and the CTM takes the diagonal exponential form
+where $d\Gamma$ acts on occupation-number states as
+$d\Gamma(h)\,|n_1,n_2,\dots\rangle = (\sum_r n_r\langle e_r,h e_r\rangle)
+|n_1,n_2,\dots\rangle$.  The full CTM is the second quantisation
+$\Gamma$ of the one-particle CTM $T_u(V)|_{W_+}$:
 \begin{equation}\label{eq:ctm_from_cliff}
   A(u) = \tau(u)\,\Gamma(e^{-u\Delta_p})
-       = \tau(u)\,\exp\!\bigl(-u\sum_r \alpha_r a^*_r a_r\bigr)
+       = \tau(u)\,\exp\!\bigl(-u\,d\Gamma(\Delta_p)\bigr)
        = \tau(u)\,e^{-u\bL},
 \end{equation}
-where $\tau(u)$ is a normalisation inherited from the Boltzmann
-weight and $\Gamma$ denotes second quantisation.  The equidistant
-spectrum $\alpha_r \propto r$ follows from the elliptic
-uniformisation of the spectral curve.
+using the Fock-space identity $\Gamma(e^{-u\Delta_p})
+= \exp(-u\,d\Gamma(\Delta_p))$, which holds because $\Gamma$ is a
+representation of the multiplicative semigroup and $d\Gamma$ is its
+infinitesimal generator.  The equidistant spectrum $\alpha_r \propto r$
+follows from the elliptic uniformisation of the spectral curve.
 
 The crucial point is that the \textbf{infinite-volume limit is taken at the
 level of $W_M$}.  Palmer proves (Theorem~1.2.1) that $T_M$ converges in
