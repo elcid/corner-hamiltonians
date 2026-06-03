@@ -408,6 +408,84 @@ The space of states is therefore the space of operators on $\cH_{\text{CTM}}$, w
 inner product $(X,Y) = \tr_{\cH_{\text{CTM}}}(X^*Y)$ --- the algebraic structure of a
 GNS representation.
 
+\subsection{The CTM algebra is approximately finite-dimensional}
+\label{sec:ctm_afd}
+
+The dictionary entry equating the CTM trace $\tr_{\cH_{\text{CTM}}}(XY)$
+with the GNS inner product $\langle\Omega, X^*Y\Omega\rangle$ requires
+a limiting procedure for which two classical results in operator algebras
+provide the exact framework: Longo's proof~\cite{Longo78} of the Tomita--
+Takesaki theorem for approximately finite-dimensional (AFD) von Neumann
+algebras, and Witten's pedagogical construction~\cite{Witten18} of type~III
+hyperfinite factors.
+
+\paragraph{Finite-dimensional CTM algebras.}
+On an $N\times N$ lattice quadrant, the CTM acts on a finite-dimensional
+boundary spin space $\cH^{(N)}_{\text{CTM}} \cong \C^{d^N}$ (where $d$ is
+the number of states per site).  The algebra of CTM observables is the full
+matrix algebra $M_N \cong M_{d^N}(\C)$, a finite-dimensional von Neumann
+algebra (type~I).  The CTM exponential $A^{(N)}(u) = \tau_N(u) e^{-u\bL_N}$
+defines a faithful normal state
+\begin{equation}\label{eq:ctm_state_N}
+  \omega_N(X) = \frac{\tr_{\cH^{(N)}}(X\,e^{-u\bL_N})}
+                     {\tr_{\cH^{(N)}}(e^{-u\bL_N})},
+\qquad X \in M_N,
+\end{equation}
+whose GNS representation recovers the trace inner product on $M_N$.
+
+\paragraph{AFD structure.}
+As the lattice size increases, the CTM algebras form an increasing
+sequence $M_1 \subset M_2 \subset \cdots \subset M_N \subset \cdots$
+(embedding by adding boundary spins at infinity).  The infinite-volume
+algebra is the weak closure
+\begin{equation}\label{eq:ctm_afd}
+  M_\infty \;:=\; \Bigl(\bigcup_{N=1}^\infty M_N\Bigr)'' ,
+\end{equation}
+which is by construction an \textbf{approximately finite-dimensional}
+(AFD, also called hyperfinite) von Neumann algebra.  The sequence of states
+$\omega_N$ has a weak$^*$ limit point $\omega_\infty$ on $M_\infty$, which
+is a faithful normal state.
+
+\paragraph{Longo's theorem (1978).}
+Longo~\cite{Longo78} proved that for any AFD von Neumann algebra
+$M = (\bigcup_n M_n)''$ with a cyclic separating vector $\xi$, the modular
+automorphism group $\Delta^{it}$ \textbf{exists} and is the limit of the
+finite-dimensional modular operators $\Delta_n$.  The proof requires no
+a priori trace on $M$ --- it works for arbitrary faithful normal states,
+including when the limit algebra is type~III.  The key step is Lemma~1:
+$\bigcup_n M_n\,\xi$ is a core for the Tomita operator $S$, and there
+exists a bounded operator $T$ with $\|T\|<1$ that relates the graph norm
+$\|\cdot\|'$ to the original Hilbert-space norm.  The convergence of
+$\Delta_n^{it}$ to $\Delta^{it}$ then follows in the strong resolvent
+sense.
+
+\paragraph{Application to the CTM.}
+For the CTM algebra $M_\infty$ defined by (\ref{eq:ctm_afd}), we take
+$\xi$ to be the GNS vector of the limiting state $\omega_\infty$.
+Longo's theorem then guarantees that
+\begin{equation}\label{eq:ctm_delta_limit}
+  \Delta^{it} \;=\; \lim_{N\to\infty} \Delta_N^{it},
+\qquad \Delta^{it} M_\infty \Delta^{-it} = M_\infty,
+\end{equation}
+where $\Delta_N = \rho_N \otimes \rho_N^{-1}$ is the finite-dimensional
+modular operator on $M_N$ (Witten~\cite{Witten18}, \S4).
+Since $\rho_N \propto e^{-u\bL_N}$, the modular automorphism
+$\Delta_N^{it} = \Ad(\rho_N^{it})$ is the finite-$N$ approximation to the
+CTM boost, and its limit $\Delta^{it}$ is the modular automorphism of
+$M_\infty$.
+
+\paragraph{Type classification.}
+The eigenvalue ratios of $\rho_N$ are $\{e^{-n\Delta\alpha\,u}\}_{n=1}^\infty$
+in the thermodynamic limit.  Because these ratios do not converge to a single
+value but accumulate at $0$ and $1$, Witten's criterion~\cite{Witten18} \S6.4
+implies that $M_\infty$ is the \textbf{hyperfinite type~III$_1$ factor}
+--- the Araki--Woods factor that also describes the wedge algebra of a free
+scalar field on the continuum side.  The apparent obstruction --- that
+type~III algebras admit no tracial state, while the CTM is defined by a
+trace --- is precisely resolved by Longo's theorem: the trace regularises
+the GNS inner product at finite $N$, and the modular automorphism survives
+the limit even though the trace itself diverges.
+
 \section{The Dictionary}
 \label{sec:dict}
 
@@ -427,7 +505,7 @@ following entry-by-entry correspondence.
   Boost $N = \partial/\partial u$ & Lorentz boost $\bK = -i\,\partial_\alpha$ \\
   Euclidean angle $u$ & Minkowski rapidity $\alpha = -iu$ \\
   CTM Fock space $\cH_{\text{CTM}} = \Alt(W_+)$ & GNS Hilbert space of $\cM_{\cR}$ \\
-  Trace $(X,Y) = \tr_{\cH_{\text{CTM}}}(XY)$ & GNS $\langle\Omega, X^*Y\Omega\rangle$ \\
+  Trace $(X,Y) = \tr_{\cH_{\text{CTM}}}(XY)$ & GNS $\langle\Omega, X^*Y\Omega\rangle$ (regularised, Sec.~\ref{sec:ctm_afd}) \\
   Four CTMs $A,B,C,D$ & Wedge algebras $\cM_{\cR},\cM_{\cL}$ and commutants \\
   Ground state $|0\rangle$ & Vacuum $\Omega$ \\
   Khoroshkin vacuum $e^{\pi\bK}$ & Modular $\Delta^{1/2}$ (``square root of the vacuum'') \\
@@ -1262,6 +1340,12 @@ Rindler wedge.  The dictionary rests on the following converging lines of eviden
     conjugation $J$, and CTM Hamiltonian $\bL = d\Gamma(\log\Delta_p)$
     (Sections~\ref{sec:ising},~\ref{sec:ising_car}).
 
+  \item \textbf{AFD limit (Longo--Witten).}
+    The CTM algebras $M_N$ form an AFD sequence whose modular automorphism
+    converges in the thermodynamic limit via Longo's theorem~\cite{Longo78};
+    Witten's type~III$_1$ criterion~\cite{Witten18} identifies the limit as
+    the Araki--Woods factor (Section~\ref{sec:ctm_afd}).
+
   \item \textbf{Reflection positivity.}
     The Neeb--\'Olafsson Realization Theorem guarantees a Euclidean realisation
     of the modular group from the existence of $J$, placing the Wick rotation on
@@ -1400,6 +1484,17 @@ arXiv:1411.2439v1 (2014).
 F.\ Lled\'o,
 \emph{Modular theory by example},
 arXiv:0901.1004v1 (2009).
+
+\bibitem{Longo78}
+R.\ Longo,
+\emph{A simple proof of the existence of modular automorphisms in
+approximately finite dimensional von Neumann algebras},
+Pacific J.\ Math.\ 75 (1978) 199--205.
+
+\bibitem{Witten18}
+E.\ Witten,
+\emph{Notes on some entanglement properties of quantum field theory},
+arXiv:1803.04993v6 (2018).
 
 \bibitem{OS73}
 K.\ Osterwalder and R.\ Schrader,
