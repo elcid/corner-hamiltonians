@@ -72,4 +72,4 @@
 \contentsline {subsection}{\numberline {9.3}Numerical precision and the infinite-volume limit}{28}{subsection.9.3}%
 \contentsline {section}{\numberline {10}Discussion}{29}{section.10}%
 \contentsline {subsection}{\numberline {10.1}What has been established}{29}{subsection.10.1}%
-\contentsline {subsection}{\numberline {10.2}Open questions}{29}{subsection.10.2}%
+\contentsline {subsection}{\numberline {10.2}Open questions}{30}{subsection.10.2}%

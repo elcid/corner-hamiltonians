@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.3.8)  19 AUG 2026 20:34
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.3.8)  19 AUG 2026 20:35
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -826,23 +826,23 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 
 [26] [27] [28] [29]
 LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 1
-832.
+843.
  (/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
 File: t1cmtt.fd 2023/04/13 v2.5m Standard LaTeX font definitions
 )
 [30]
-Underfull \hbox (badness 1194) in paragraph at lines 1853--1858
+Underfull \hbox (badness 1194) in paragraph at lines 1864--1869
 []\T1/cmr/m/n/12 C. Gómez, M. Ruiz-Altaba, and G. Sierra, \T1/cmr/m/it/12 Quan-
 tum Groups in Two-
  []
 
-
-Underfull \hbox (badness 1270) in paragraph at lines 1913--1916
+[31]
+Underfull \hbox (badness 1270) in paragraph at lines 1924--1927
 []\T1/cmr/m/n/12 K.-H. Neeb and G. Ólaf-s-son, \T1/cmr/m/it/12 Re-flec-tion pos
 -i-tiv-ity for the cir-cle group\T1/cmr/m/n/12 ,
  []
 
-[31] [32] (./CTM_Modular_Paper.aux)
+[32] (./CTM_Modular_Paper.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -851,8 +851,8 @@ Package rerunfilecheck Info: File `CTM_Modular_Paper.out' has not changed.
 (rerunfilecheck)             Checksum: DE94D1E473A8EE50A32140F40AFB3482;10323.
  ) 
 Here is how much of TeX's memory you used:
- 22102 strings out of 476033
- 402424 string characters out of 5791516
+ 22103 strings out of 476033
+ 402431 string characters out of 5791516
  1942975 words of memory out of 5000000
  43498 multiletter control sequences out of 15000+600000
  585246 words of font info for 114 fonts, out of 8000000 for 9000
@@ -885,10 +885,10 @@ e1/public/cm-super/sfrm1095.pfb></usr/share/texmf/fonts/type1/public/cm-super/s
 frm1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1440.pfb></usr/sh
 are/texmf/fonts/type1/public/cm-super/sfti1200.pfb></usr/share/texmf/fonts/type
 1/public/cm-super/sftt1200.pfb>
-Output written on CTM_Modular_Paper.pdf (32 pages, 656015 bytes).
+Output written on CTM_Modular_Paper.pdf (32 pages, 656693 bytes).
 PDF statistics:
- 946 PDF objects out of 1000 (max. 8388607)
- 840 compressed objects within 9 object streams
- 244 named destinations out of 1000 (max. 500000)
+ 950 PDF objects out of 1000 (max. 8388607)
+ 844 compressed objects within 9 object streams
+ 245 named destinations out of 1000 (max. 500000)
  357 words of extra memory for PDF output out of 10000 (max. 10000000)
 
