@@ -52,7 +52,7 @@ Rindler wedge.
 
 A dictionary connecting the two frameworks is constructed entry by entry:
 the CTM exponential $A(u) \propto e^{-u\mathbf{L}}$ corresponds to the modular operator
-$\Delta^{it} = e^{-2\pi t\mathbf{K}}$, the trace inner product is the GNS inner product,
+$\Delta^{it} = e^{-2\pi i t\mathbf{K}}$, the trace inner product is the GNS inner product,
 the CTM boost $\partial/\partial u$ is the Lorentz boost generator, and the equidistant
 spectrum of the CTM Hamiltonian is the Araki--Woods oscillator representation.
 
@@ -97,7 +97,7 @@ algebra $\cM$ and a cyclic-separating vector $\Omega$ generates a one-parameter
 automorphism group $\sigma_t = \Ad(\Delta^{it})$ that satisfies the
 Kubo--Martin--Schwinger (KMS) condition --- the hallmark of a thermal state.  For the
 Rindler wedge of Minkowski spacetime, the Bisognano--Wichmann
-theorem~\cite{BisognanoWichmann75} identifies $\Delta^{it} = e^{-2\pi t\mathbf{K}}$
+theorem~\cite{BisognanoWichmann75} identifies $\Delta^{it} = e^{-2\pi i t\mathbf{K}}$
 where $\mathbf{K}$ is the Lorentz boost generator.
 
 Several authors have remarked on this connection.  Thacker~\cite{Thacker86,Thacker94}
@@ -197,12 +197,15 @@ in which the Lorentz boost generator takes the simple form
 The Bisognano--Wichmann theorem identifies the modular operator of
 $(\cM_{\cR},\Omega)$ with the generator of these boosts:
 \begin{equation}\label{eq:bw}
-  \Delta^{it} = e^{-2\pi t\,\bK},
+  \Delta \;=\; e^{-2\pi\,\bK},
+  \qquad
+  \Delta^{it} \;=\; e^{-2\pi i t\,\bK},
 \end{equation}
 so that the modular automorphism acts as a translation in rapidity:
 \begin{equation}
-  \Delta^{it}\,:\; \alpha \mapsto \alpha + 2\pi t.
+  \Delta^{it}\,:\; \alpha \mapsto \alpha - 2\pi t,
 \end{equation}
+with modular Hamiltonian $H_\Delta = -\log\Delta = 2\pi\bK$.
 The modular conjugation $J$ acts as the PCT operator mapping $\cM_{\cR}$ to the
 left wedge $\cM_{\cL}$, and the Minkowski vacuum is a KMS state at temperature
 $T = 1/(2\pi)$ with respect to the boost parameter.
@@ -477,7 +480,8 @@ Longo's theorem then guarantees that
 where $\Delta_N = \rho_N \otimes \rho_N^{-1}$ is the finite-dimensional
 modular operator on $M_N$ (Witten~\cite{Witten18}, \S4).
 Since $\rho_N \propto e^{-u\bL_N}$, the modular automorphism
-$\Delta_N^{it} = \Ad(\rho_N^{it})$ is the finite-$N$ approximation to the
+$\sigma_t = \Ad(\Delta_N^{it}) = \Ad(\rho_N^{it})$ is the finite-$N$
+approximation to the
 CTM boost, and its limit $\Delta^{it}$ is the modular automorphism of
 $M_\infty$.
 
@@ -507,7 +511,7 @@ following entry-by-entry correspondence.
   \hline
   \textbf{CTM / Lattice} & \textbf{Modular / QFT} \\ \hline
   Spectral parameter $u$ & Modular time $t$, via $u = 2\pi t$ \\
-  Exponential $A(u) = e^{-u\bL}$ & Modular operator $\Delta^{it} = e^{-2\pi t\bK}$ \\
+  Exponential $A(u) = e^{-u\bL}$ & Modular operator $\Delta^{it} = e^{-2\pi i t\bK}$ \\
   CTM Hamiltonian $\bL$ (equidistant) & Modular Hamiltonian $H_\Delta = -\log\Delta$ \\
   Boost $N = \partial/\partial u$ & Lorentz boost $\bK = -i\,\partial_\alpha$ \\
   Euclidean angle $u$ & Minkowski rapidity $\alpha = -iu$ \\
@@ -537,7 +541,7 @@ following entry-by-entry correspondence.
   Hilbert space & $\cH = \operatorname{End}(\cH_{\cR})$ (Khoroshkin) & GNS (standard) representation \\
   Boost & $N = \partial/\partial z$ (G\'omez--Hern\'andez) & $\bK = -i\,\partial_\alpha$ \\
   Evolution param. & $z$ (elliptic rapidity) & $\alpha$ (Minkowski rapidity) \\
-  Thermal structure & $A(u) \propto e^{-u\bL}$ & $\Delta^{it} = e^{-2\pi t\bK}$ \\
+  Thermal structure & $A(u) \propto e^{-u\bL}$ & $\Delta^{it} = e^{-2\pi i t\bK}$ \\
   Periodicity & $u \to u + 2iI$ (elliptic) & $t \to t + i$ (KMS) \\
   \hline
 \end{tabular}
@@ -751,14 +755,19 @@ one-particle space $p$ as
 \end{equation}
 with $\Delta_p = \beta^*\beta$, where $\beta$ is an anti-linear involution
 built from $P$ and $Q$.  The full modular operator on the Fock space is
-the \textbf{second quantization} $\Delta = \Gamma(\Delta_p)$.  For the
-Ising model, the CTM Hamiltonian is therefore
+the \textbf{second quantization} $\Delta = \Gamma(\Delta_p)$, whose
+one-particle logarithm is the \emph{negative} of the one-particle CTM
+operator of Section~\ref{sec:ctm_rigorous}
+($\log\Delta_p = -\sum_r \alpha_r\,|e_r\rangle\langle e_r|$).  For the
+Ising model, the CTM Hamiltonian --- the modular Hamiltonian --- is
+therefore
 \begin{equation}\label{eq:ctm_from_delta}
-  \bL = d\Gamma(\log \Delta_p),
+  \bL \;=\; -\,d\Gamma(\log \Delta_p)
+      \;=\; -\log\Gamma(\Delta_p) \;=\; -\log\Delta \;=\; H_\Delta ,
 \end{equation}
 where $d\Gamma$ is the second-quantization functor.  The exponential form
-$A(u) = \tau(u) e^{-u\bL}$ of Section~\ref{sec:ctm} follows directly from
-this construction.
+$A(u) = \tau(u) e^{-u\bL} = \tau(u)\,\Delta^{u}$ of
+Section~\ref{sec:ctm} follows directly from this construction.
 
 \paragraph{Explicit modular conjugation.}
 The modular conjugation acts on dense vectors as
@@ -896,7 +905,7 @@ cease to be analogies and become identities.  The central bridging equation is:
   \boxed{
   \begin{aligned}
     e^{-u\bL}\;\big|_{u>0} &\;\xrightarrow{\;u=i\alpha\;}\; e^{-i\alpha\bL} \\
-    \Delta^{it} &= e^{-2\pi t\bK}\;=\;e^{-it H_\Delta},
+    \Delta^{it} &= e^{-2\pi i t\bK}\;=\;e^{-it H_\Delta},
     \qquad H_\Delta = -\log\Delta = 2\pi\bK,
   \end{aligned}}
 \end{equation}
@@ -928,7 +937,7 @@ theory.
 \paragraph{Exponentials.}
 The CTM exponential $A(u) = e^{-u\bL}$ continues to $e^{-i\alpha\bL}$, which is
 unitary in $\alpha$.  Comparing with the modular operator
-$\Delta^{it} = e^{-2\pi t\bK}$ yields the parameter correspondence
+$\Delta^{it} = e^{-2\pi i t\bK}$ yields the parameter correspondence
 $2\pi t \leftrightarrow \alpha$ and the operator correspondence
 $\bL \leftrightarrow \bK$: under Wick rotation, the CTM Hamiltonian becomes the
 modular Hamiltonian, and the CTM itself becomes the analytic generator of the
@@ -937,7 +946,7 @@ modular group.
 \paragraph{Spectrum.}
 The equidistant CTM spectrum $e^{-\alpha_r u}$ from
 (\ref{eq:ctm_diag}) becomes $e^{-i\alpha_r\alpha}$ on the imaginary axis,
-which for $u = 2\pi t$ reads $e^{-2\pi t\,\alpha_r}$.  This is precisely the
+which for $\alpha = 2\pi t$ reads $e^{-2\pi i t\,\alpha_r}$.  This is precisely the
 spectral decomposition of $\Delta^{it}$ in the Araki--Woods representation:
 the modular Hamiltonian decomposes as $H_\Delta = \bigoplus_r \alpha_r$, an
 equally spaced oscillator whose levels are the eigenvalues of the CTM
@@ -977,7 +986,7 @@ complex curve:
   \node[box] (M) at (8, 2.5)  {\textbf{Minkowski Modular}};
 
   \node[box, fill=blue!8] (A) at (0, 0)  {$A(u) = e^{-u\bL}$};
-  \node[box, fill=red!8]  (B) at (8, 0)  {$\Delta^{it} = e^{-2\pi t\bK}$};
+  \node[box, fill=red!8]  (B) at (8, 0)  {$\Delta^{it} = e^{-2\pi i t\bK}$};
 
   \node[box, fill=blue!8] (C) at (0, -2) {Euclidean rotation in $u$};
   \node[box, fill=red!8]  (D) at (8, -2) {Lorentz boost in $\alpha$};
@@ -1125,7 +1134,7 @@ involution} $J$ on $\widehat{E}$ commuting with $U^c_t$.
 
 \paragraph{Application to the CTM--modular bridge.}
 This theorem applies directly to our dictionary.  On the \textbf{Minkowski
-side} we have the modular automorphism group $\Delta^{it} = e^{-2\pi t\bK}$,
+side} we have the modular automorphism group $\Delta^{it} = e^{-2\pi i t\bK}$,
 a unitary one-parameter group on the GNS Hilbert space.  The modular
 conjugation $J$ from the Tomita polar decomposition $S = J\Delta^{1/2}$ is
 an anti-unitary involution satisfying $J\Delta^{it}J = \Delta^{it}$
@@ -1201,10 +1210,12 @@ algebra $M(q)$ with Fock vacuum $\Omega$ (Sections~\ref{sec:ising},
     The modular automorphism group $\sigma_t = \Ad(\Delta^{it})$ acts on
     the transfer matrices by \emph{shifting the spectral parameter}:
     \begin{equation}\label{eq:thm_flow}
-      \sigma_t\bigl(T(u)\bigr) \;=\; T(u+it),
+      \sigma_t\bigl(T(u)\bigr) \;=\; T(u-it),
     \end{equation}
-    so its infinitesimal generator is the CTM boost $N = \partial/\partial u$
-    of Section~\ref{sec:ctm} --- the lattice analogue of the Lorentz boost.
+    so its generator is the CTM Hamiltonian $\bL$ --- the boost
+    $N = \partial/\partial u$ of Section~\ref{sec:ctm} (the direction of
+    modular time being a convention), the lattice analogue of the Lorentz
+    boost.
   \item[\textbf{(iii)}] \textbf{(Euclidean equivalence.)}
     The map $u \mapsto A(u)$ extends analytically to a neighbourhood of the
     imaginary axis (Section~\ref{sec:analyticity}), and under the Wick
@@ -1219,7 +1230,7 @@ algebra $M(q)$ with Fock vacuum $\Omega$ (Sections~\ref{sec:ising},
     Section~\ref{sec:ctm_afd} (Longo's theorem) yields the modular
     automorphism of the infinite-volume algebra, which --- by the
     Bisognano--Wichmann theorem (Section~\ref{sec:tt}) --- is the boost
-    group of the Rindler wedge: $\Delta^{it} = e^{-2\pi t\bK}$.
+    group of the Rindler wedge: $\Delta^{it} = e^{-2\pi i t\bK}$.
     \emph{The CTM is therefore the Euclidean, lattice-regularised
     realisation of the modular operator of the wedge.}
 \end{enumerate}
@@ -1241,19 +1252,20 @@ $\Gamma(e^{-u\Delta_p}) = e^{-u\,d\Gamma(\Delta_p)}$ being the Fock-space
 identity $\Gamma(e^X) = e^{d\Gamma(X)}$.  On the other hand, Lled\'o's
 Theorem~4.9~\cite{Lledo09} (Section~\ref{sec:ising_car},
 eq.~(\ref{eq:delta_p})) constructs the one-particle modular operator
-$\Delta_p = \beta^*\beta$ of the CAR algebra $M(q)$ from the generic
-position data $(P,Q)$, and its second quantisation is the full modular
-operator, $\Delta = \Gamma(\Delta_p)$
+$\Delta_p^{\mathrm{mod}} = \beta^*\beta$ of the CAR algebra $M(q)$ from
+the generic position data $(P,Q)$, and its second quantisation is the
+full modular operator, $\Delta = \Gamma(\Delta_p^{\mathrm{mod}})$
 (Section~\ref{sec:ising_car}, eq.~(\ref{eq:ctm_from_delta})).  The
 identification of Palmer's polarization $W = W_+\oplus W_-$ with Lled\'o's
 basis projection $P$ (Section~\ref{sec:ising_car}) identifies the two
-one-particle operators, hence
+one-particle operators by $\log\Delta_p^{\mathrm{mod}} = -\Delta_p$, hence
 \begin{equation}
-  \bL \;=\; d\Gamma(\Delta_p) \;=\; d\Gamma(\log\Delta_p)
-  \;=\; \log\Gamma(\Delta_p) \;=\; \log\Delta ,
+  \bL \;=\; d\Gamma(\Delta_p) \;=\; -\,d\Gamma\!\bigl(\log\Delta_p^{\mathrm{mod}}\bigr)
+  \;=\; -\log\Gamma(\Delta_p^{\mathrm{mod}}) \;=\; -\log\Delta \;=\; H_\Delta ,
 \end{equation}
-which is (\ref{eq:thm_lattice}) after exponentiating and multiplying by
-$\tau(u)$.  $\square$ (Step~i)
+which is (\ref{eq:thm_lattice}) after exponentiating ($\Delta =
+e^{-\bL}$, $A(u) = \tau(u)\,\Delta^{u}$) and multiplying by $\tau(u)$.
+$\square$ (Step~i)
 
 \textbf{(ii)} G\'omez, Ruiz-Altaba, and Sierra~\cite{GomezRuizAltabaSierra96}
 derive from the Yang--Baxter equation
@@ -1264,13 +1276,14 @@ derive from the Yang--Baxter equation
 thereof).  Iterating (\ref{eq:grb}) gives
 $[\bL, T^{(n)}(u)] = d^nT/du^n$, so the Hadamard series collapses:
 \begin{equation}
-  e^{it\bL}\,T(u)\,e^{-it\bL}
-  \;=\; \sum_{n\ge 0}\frac{(it)^n}{n!}\,[\bL, T(u)]_{(n)}
-  \;=\; \sum_{n\ge 0}\frac{(it)^n}{n!}\,\frac{d^nT}{du^n}(u)
-  \;=\; T(u+it),
+  e^{-it\bL}\,T(u)\,e^{it\bL}
+  \;=\; \sum_{n\ge 0}\frac{(-it)^n}{n!}\,[\bL, T(u)]_{(n)}
+  \;=\; \sum_{n\ge 0}\frac{(-it)^n}{n!}\,\frac{d^nT}{du^n}(u)
+  \;=\; T(u-it),
 \end{equation}
 where $[\cdot,\cdot]_{(n)}$ denotes the $n$-fold iterated commutator.
-Since $\sigma_t = \Ad(\Delta^{it}) = \Ad(e^{-it\bL})$, this is
+Since $\sigma_t = \Ad(\Delta^{it}) = \Ad(e^{-it\bL})$ (by
+(\ref{eq:norm_conv})), this is
 (\ref{eq:thm_flow}).  $\square$ (Step~ii)
 
 \textbf{(iii)} By Section~\ref{sec:analyticity}, $u \mapsto A(u)$ continues
@@ -1291,14 +1304,14 @@ parameter by $it$ on the infinite-volume algebra --- the lattice boost.  In
 the continuum limit this algebra becomes the wedge algebra $\cM_{\cR}$
 (Section~\ref{sec:refl_pos}), whose modular automorphism Bisognano and
 Wichmann~\cite{BisognanoWichmann75} identify with the Lorentz boost
-(Section~\ref{sec:tt}, eq.~(\ref{eq:bw})): $\Delta^{it} = e^{-2\pi t\bK}$.
+(Section~\ref{sec:tt}, eq.~(\ref{eq:bw})): $\Delta^{it} = e^{-2\pi i t\bK}$.
 This closes the chain
 \begin{equation}\label{eq:thm_chain}
   \underbrace{A(u) = \tau(u)e^{-u\bL}}_{\text{Euclidean CTM}}
   \;\xrightarrow{\;u = it\;}
   \underbrace{\Delta^{it} = e^{-it\bL}}_{\text{modular group}}
   \;\xrightarrow{\;N\to\infty\;}
-  \underbrace{\Delta^{it} = e^{-2\pi t\bK}}_{\text{Bisognano--Wichmann boost}} .
+  \underbrace{\Delta^{it} = e^{-2\pi i t\bK}}_{\text{Bisognano--Wichmann boost}} .
   \qquad\square
 \end{equation}
 \end{proof}
@@ -1306,7 +1319,7 @@ This closes the chain
 \begin{remark}[Normalisation and the rapidity convention]\label{rem:norm}
 The normalisation (\ref{eq:norm_conv}) fixes the CTM spectral parameter $u$
 to equal the modular time $t$.  The physics literature instead measures
-rapidity: $\bK = -i\partial_\alpha$ with $\Delta^{it} = e^{-2\pi t\bK}$
+rapidity: $\bK = -i\partial_\alpha$ with $\Delta^{it} = e^{-2\pi i t\bK}$
 (Section~\ref{sec:tt}).  The two conventions are related by
 $\bL = 2\pi\bK$ and $u = i\alpha$, $\alpha = 2\pi t$, which is the
 identification used in the master equation (\ref{eq:wick_master}) of
@@ -1341,17 +1354,19 @@ vacuum is a KMS state with respect to the boost
 \begin{lemma}[KMS condition for the CTM state]\label{lem:kms}
 Let $\rho_u = e^{-u\bL}/Z_u$ be the normalized CTM density matrix on the
 finite algebra $M_N$ and $\omega_u(X) = \tr(\rho_u X)$ the associated state.
-With respect to the boost flow $\sigma_t = \Ad(e^{it\bL})$, the state
+With respect to the modular automorphism
+$\sigma_t = \Ad(\Delta^{it}) = \Ad(e^{-it\bL})$
+(the boost flow, $\Delta = e^{-\bL}$ by (\ref{eq:norm_conv})), the state
 $\omega_u$ satisfies the KMS condition at inverse temperature $u$: for all
 $X, Y \in M_N$ the function $F_{XY}(z) = \omega_u(X\,\sigma_z(Y))$,
-$\sigma_z(Y) = e^{iz\bL}Ye^{-iz\bL}$, is entire and satisfies
+$\sigma_z(Y) = e^{-iz\bL}Ye^{iz\bL}$, is entire and satisfies
 \begin{equation}\label{eq:kms_ctm}
-  F_{XY}(t + iu) \;=\; \omega_u\bigl(\sigma_t(Y)\,X\bigr),
-  \qquad t \in \R .
+  F_{XY}(t - iu) \;=\; \omega_u\bigl(\sigma_t(Y)\,X\bigr),
+  \qquad t \in \R ,
 \end{equation}
-Equivalently, $\omega_u$ is KMS at $\beta = 1$ with respect to the modular
-automorphism $\sigma_t^\omega = \Ad(\rho_u^{it}) = \Ad(e^{-iut\bL})$ (up to
-reversing the direction of modular time).
+analytic in the strip $-u < \Im z < 0$.  (Equivalently, the reversed flow
+$\Ad(e^{it\bL}) = \Ad(\Delta^{-it})$ satisfies the standard form
+$F_{XY}(t+iu) = \omega_u(\sigma_t(Y)X)$ in the strip $0<\Im z<u$.)
 \end{lemma}
 
 \begin{proof}
@@ -1359,29 +1374,30 @@ Since $M_N$ is finite-dimensional, $\rho_u$ is invertible and $F_{XY}$ is
 entire.  Writing $Z_u = \tr(e^{-u\bL})$ and using that the exponentials in
 $\bL$ commute,
 \begin{align}
-  F_{XY}(t + iu)
+  F_{XY}(t - iu)
   &= Z_u^{-1}\,\tr\!\Bigl(e^{-u\bL}\,X\,
-      e^{i(t+iu)\bL}\,Y\,e^{-i(t+iu)\bL}\Bigr)
+      e^{-i(t-iu)\bL}\,Y\,e^{i(t-iu)\bL}\Bigr)
    = Z_u^{-1}\,\tr\!\Bigl(e^{-u\bL}\,X\,
-      e^{it\bL}e^{-u\bL}\,Y\,e^{-it\bL}e^{u\bL}\Bigr) \nonumber\\
-  &= Z_u^{-1}\,\tr\!\Bigl(e^{-u\bL}\,e^{it\bL}\,Y\,e^{-it\bL}\,X\Bigr)
+      e^{-it\bL}e^{-u\bL}\,Y\,e^{it\bL}e^{u\bL}\Bigr) \nonumber\\
+  &= Z_u^{-1}\,\tr\!\Bigl(e^{-u\bL}\,e^{-it\bL}\,Y\,e^{it\bL}\,X\Bigr)
    = \omega_u\bigl(\sigma_t(Y)\,X\bigr),
 \end{align}
-where the third equality uses cyclicity of the trace and
-$e^{u\bL}e^{-u\bL} = \mathbf{1}$.  $\square$
+where the third equality uses cyclicity of the trace and the commutativity
+of the exponentials in $\bL$ (with $e^{u\bL}e^{-u\bL} = \mathbf{1}$).
+$\square$
 \end{proof}
 
 The flow $\sigma_t$ is the CTM boost of Section~\ref{sec:ctm}: by the
 Hadamard series and the G\'omez--Ruiz-Altaba--Sierra relation
 (\ref{eq:grb}), $[\bL, T(u')] = dT/du'$, one has
 \begin{equation}\label{eq:kms_shift}
-  \sigma_t\bigl(T(u')\bigr) \;=\; e^{it\bL}\,T(u')\,e^{-it\bL}
-  \;=\; T(u'+t) .
+  \sigma_t\bigl(T(u')\bigr) \;=\; e^{-it\bL}\,T(u')\,e^{it\bL}
+  \;=\; T(u'-t) .
 \end{equation}
 The KMS identity (\ref{eq:kms_ctm}) is therefore the \textbf{thermal
 periodicity of the CTM state in the spectral parameter}: the two-point
 function is periodic in modular time with period $iu$, which is the
-analytic continuation $u' \mapsto u' + t$ along the Euclidean circle of
+analytic continuation $u' \mapsto u' - t$ along the Euclidean circle of
 Section~\ref{sec:continuation}.  In the thermodynamic limit this is
 precisely the statement that the vacuum is KMS at inverse temperature
 $\beta = 2\pi$ with respect to the boost
@@ -1399,8 +1415,15 @@ themselves}.
 \begin{lemma}[Euclidean realization of the CTM modular group]\label{lem:er}
 Let $\rho_u = e^{-u\bL}/Z_u$ be the CTM density matrix on the Fock space
 $\mathcal{F}$ and set $A = u\bL \ge 0$.  In the standard (two-sided)
-representation $\cH = \mathcal{F}\oplus\mathcal{F}$, whose modular group is
-$U^c_t = \Delta^{it} = e^{itA}\oplus e^{-itA}$, define the bounded operator
+representation $\cH = \mathcal{F}\oplus\mathcal{F}$ the modular group is
+$\Delta^{it} = e^{-itA}\oplus e^{itA}$ (by
+(\ref{eq:norm_conv}), $\Delta = e^{-A}\oplus e^{A}$); we realise the
+time-reversed group
+\begin{equation}
+  U^c_t \;=\; \Delta^{-it} \;=\; e^{itA}\oplus e^{-itA},
+\end{equation}
+which has the same Euclidean realization by time reversal, and define the
+bounded operator
 \begin{equation}
   j\;:\;\mathcal{F}\;\longrightarrow\;\cH,
   \qquad j(v) = \bigl(v,\; e^{-\pi A}v\bigr),
@@ -1471,7 +1494,9 @@ For the Ising CTM on $L\times L$ quadrants ($L = 3,4,5$; $K = 0.5, 0.8$),
 built by exact Boltzmann summation, the identities of
 Lemma~\ref{lem:kms} and Lemma~\ref{lem:er} were verified to machine
 precision: (a) the KMS identity (\ref{eq:kms_ctm}) holds with relative
-error $\le 6.5\times 10^{-15}$; (b) the RP kernel
+error $\le 1.4\times 10^{-15}$ (and its reversed-flow form
+$\Ad(e^{it\bL})$, $F(t+iu) = \omega_u(\sigma_t(Y)X)$, to
+$\le 6.5\times 10^{-15}$); (b) the RP kernel
 $Q(t_1,t_2) = \tr\,\phi(t_1+t_2)$ has smallest eigenvalue $\ge -1.5\times
 10^{-16}$ (positive semidefinite) and $\phi(2\pi-t)=\phi(t)$ holds
 exactly; (c) the analytic continuation $\psi(t) = \phi(-it)$ of the
@@ -1853,7 +1878,7 @@ limit.  The dictionary rests on the following converging lines of evidence.
 
 \begin{enumerate}
   \item \textbf{Exponential mapping.}
-    $A(u) = e^{-u\bL} \longleftrightarrow \Delta^{it} = e^{-2\pi t\bK}$ under
+    $A(u) = e^{-u\bL} \longleftrightarrow \Delta^{it} = e^{-2\pi i t\bK}$ under
     the Wick rotation $u = i\alpha$ (Sections~\ref{sec:continuation},
     \ref{sec:main}, Theorem~\ref{thm:main}).
 

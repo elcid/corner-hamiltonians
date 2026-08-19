@@ -107,3 +107,29 @@ the free-field wedge modular Hamiltonian); critical point -> quadratic
 (Virasoro L0 / conformal boost).  The spacing 2 sqrt(h^2-1) -> 0 as h -> 1+,
 so the levels become dense in the continuum (scaling) limit -> the
 continuum boost.
+
+## Convention audit (round 5): sign consistency fixed
+
+The paper now uses a single consistent convention (the standard one):
+    Delta = e^{-L} = e^{-H_Delta},  H_Delta = -log Delta = L = 2 pi K,
+    A(u) = tau(u) e^{-uL} = tau(u) Delta^u,   Delta^{it} = e^{-itL} = e^{-2 pi i t K},
+    sigma_t = Ad(Delta^{it}) = Ad(e^{-itL}),   sigma_t(T(u)) = T(u-it),
+    KMS: F(t-iu) = omega_u(sigma_t(Y) X)   (modular flow Ad(e^{-itL})).
+
+Fixes applied this round:
+- Sec 5.7 (eq. ctm_from_delta):  L = dGamma(log Delta_p)  ->  L = -dGamma(log Delta_p) = -log Delta = H_Delta
+- Thm 7.1 proof (i): the chain now reads L = -log Delta (with the distinct
+  one-particle operators Delta_p^{Palmer} and Delta_p^{Lledo} related by
+  log Delta_p^{Lledo} = -Delta_p^{Palmer}).
+- Thm 7.1(ii) + proof (ii): sigma_t(T(u)) = T(u-it) (Hadamard with e^{-itL}).
+- Lemma 7.4 (KMS) + proof + eq kms_shift: modular flow sigma_t = Ad(e^{-itL}),
+  KMS identity F(t-iu) = omega(sigma_t(Y)X), shift u' -> u'-t.
+  Verified numerically: max rel error 1.3e-15 (reversed form 6.5e-15).
+- Lemma 7.5: U^c_t = Delta^{-it} = e^{itA} (+) e^{-itA} (time-reversed modular
+  group; same Euclidean realization by time reversal).
+- Sec 2.2 (eq bw): Delta = e^{-2 pi K}, Delta^{it} = e^{-2 pi i t K},
+  alpha -> alpha - 2 pi t, H_Delta = 2 pi K.  All paper-wide occurrences of
+  'e^{-2 pi t K}' corrected to 'e^{-2 pi i t K}' (14 places).
+- Sec 3.5: 'Delta_N^{it} = Ad(rho_N^{it})' corrected to
+  'sigma_t = Ad(Delta_N^{it}) = Ad(rho_N^{it})'.
+- Sec 6.1 spectrum paragraph: e^{-2 pi i t alpha_r}, alpha = 2 pi t.
