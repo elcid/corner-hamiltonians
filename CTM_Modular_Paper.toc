@@ -60,14 +60,14 @@
 \contentsline {subsection}{\numberline {7.1}The lattice KMS condition}{23}{subsection.7.1}%
 \contentsline {subsection}{\numberline {7.2}Constructive Euclidean realization from CTM data}{23}{subsection.7.2}%
 \contentsline {subsection}{\numberline {7.3}The thermodynamic limit: equidistant spectrum and the Araki--Woods form}{25}{subsection.7.3}%
-\contentsline {section}{\numberline {8}$q$-Deformation as Lattice Regularization}{26}{section.8}%
-\contentsline {subsection}{\numberline {8.1}The deformation parameter}{26}{subsection.8.1}%
-\contentsline {subsection}{\numberline {8.2}The continuum limit}{26}{subsection.8.2}%
+\contentsline {section}{\numberline {8}$q$-Deformation as Lattice Regularization}{27}{section.8}%
+\contentsline {subsection}{\numberline {8.1}The deformation parameter}{27}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}The continuum limit}{27}{subsection.8.2}%
 \contentsline {section}{\numberline {9}CTMRG and Numerical Confirmation}{27}{section.9}%
 \contentsline {subsection}{\numberline {9.1}The corner transfer matrix renormalization group}{27}{subsection.9.1}%
-\contentsline {subsection}{\numberline {9.2}Connection to the modular dictionary}{27}{subsection.9.2}%
-\contentsline {paragraph}{(1) Exponential decay $\leftrightarrow $ equispaced spectrum.}{27}{section*.31}%
-\contentsline {paragraph}{(2) Infinite-lattice formulation.}{27}{section*.32}%
+\contentsline {subsection}{\numberline {9.2}Connection to the modular dictionary}{28}{subsection.9.2}%
+\contentsline {paragraph}{(1) Exponential decay $\leftrightarrow $ equispaced spectrum.}{28}{section*.31}%
+\contentsline {paragraph}{(2) Infinite-lattice formulation.}{28}{section*.32}%
 \contentsline {paragraph}{(3) Spectral polarisation as truncation.}{28}{section*.33}%
 \contentsline {subsection}{\numberline {9.3}Numerical precision and the infinite-volume limit}{28}{subsection.9.3}%
 \contentsline {section}{\numberline {10}Discussion}{29}{section.10}%

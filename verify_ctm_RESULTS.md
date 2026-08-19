@@ -86,3 +86,24 @@ CTM exponentials (eq. 65 in the paper).
     Peschel-Truong (Ising CTM levels epsilon_l = (2l+1) sqrt(h^2-1));
     Palmer Thm 1.2.2; Longo 1978 Lemma 3 (strong convergence
     ||Delta^it x - Delta_n^it x|| -> 0).
+
+## Definitive equidistant-spectrum verification (verify_peschel_truong.py)
+
+Truong-Peschel (IJMP B 4 (1990) 895, eq. 6, 13): the Ising CTM is
+A = exp(-u H_N) with single-fermion tridiagonal eigenvalue problem
+
+    (n-1) v_{n-1} + n v_{n+1} + h(2n-1) v_n = eps v_n   (n = 1..N)
+
+For h > 1 (massive regime) the levels are EXACTLY equidistant:
+
+    eps_l = (2l+1) sqrt(h^2-1),  l = 0,1,2,...
+
+verified to machine precision (1e-15) at N = 50..4000, h = 1.5, 2, 3
+(ratios eps_1:eps_2:eps_3 = 3:5:7 exactly).  At h = 1 (critical) the
+spectrum becomes quadratic (conformal limit): ratios 5.27, 12.95, 24.04.
+
+Physical content:  massive regime -> equidistant (Araki-Woods oscillator,
+the free-field wedge modular Hamiltonian); critical point -> quadratic
+(Virasoro L0 / conformal boost).  The spacing 2 sqrt(h^2-1) -> 0 as h -> 1+,
+so the levels become dense in the continuum (scaling) limit -> the
+continuum boost.
