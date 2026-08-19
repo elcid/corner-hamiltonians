@@ -1203,9 +1203,9 @@ algebra $M(q)$ with Fock vacuum $\Omega$ (Sections~\ref{sec:ising},
     \begin{equation}\label{eq:thm_lattice}
       A(u) \;=\; \tau(u)\,\Delta^{u},
     \end{equation}
-    i.e.\ the CTM Hamiltonian $\bL = d\Gamma(\log\Delta_p)$ is the
-    differential second quantisation of the one-particle modular
-    operator $\Delta_p$.
+    i.e.\ the CTM Hamiltonian $\bL = -d\Gamma(\log\Delta_p) = -\log\Delta$
+    is the differential second quantisation of the (negative logarithm of
+    the) one-particle modular operator $\Delta_p$.
   \item[\textbf{(ii)}] \textbf{(Boost flow.)}
     The modular automorphism group $\sigma_t = \Ad(\Delta^{it})$ acts on
     the transfer matrices by \emph{shifting the spectral parameter}:
@@ -1593,8 +1593,9 @@ one-particle levels (Section~\ref{sec:tt}, eq.~(\ref{eq:bw})).
 \begin{remark}[Continuum limit of the spectrum]
 As the lattice spacing vanishes ($L\to\infty$, $a\to 0$), the spacing
 $\Delta \to 0$ and the equidistant levels become dense: the one-particle
-operator $\Delta_p \to e^{-2\pi K_1}$, where $K_1$ is the one-particle
-boost, so that $\bL = d\Gamma(\log\Delta_p) \to 2\pi\bK$.  The spectral
+modular operator $\Delta_p \to e^{-2\pi K_1}$, where $K_1$ is the
+one-particle boost, so that
+$\bL = -d\Gamma(\log\Delta_p) \to 2\pi\bK$.  The spectral
 parameter $u$ plays the role of the rapidity through the elliptic
 uniformisation (Section~\ref{sec:continuation}): the real period $2K$ of
 the spectral curve is the Euclidean rotation and the imaginary period
@@ -1890,7 +1891,8 @@ limit.  The dictionary rests on the following converging lines of evidence.
   \item \textbf{Ising model: complete modular data.}
     Palmer's Clifford/Fock construction plus Lled\'o's CAR algebra framework
     provide the explicit modular operator $\Delta = \Gamma(\Delta_p)$, modular
-    conjugation $J$, and CTM Hamiltonian $\bL = d\Gamma(\log\Delta_p)$
+    conjugation $J$, and CTM Hamiltonian
+    $\bL = -d\Gamma(\log\Delta_p) = -\log\Delta$
     (Sections~\ref{sec:ising},~\ref{sec:ising_car}).
 
   \item \textbf{AFD limit (Longo--Witten).}
