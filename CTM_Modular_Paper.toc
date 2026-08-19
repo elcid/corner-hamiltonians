@@ -1,6 +1,6 @@
 \contentsline {section}{\numberline {1}Introduction}{2}{section.1}%
-\contentsline {section}{\numberline {2}Tomita--Takesaki Theory and the Bisognano--Wichmann Theorem}{3}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Modular theory}{3}{subsection.2.1}%
+\contentsline {section}{\numberline {2}Tomita--Takesaki Theory and the Bisognano--Wichmann Theorem}{4}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Modular theory}{4}{subsection.2.1}%
 \contentsline {subsection}{\numberline {2.2}Bisognano--Wichmann theorem and Rindler parametrization}{4}{subsection.2.2}%
 \contentsline {section}{\numberline {3}Baxter's Corner Transfer Matrix}{5}{section.3}%
 \contentsline {subsection}{\numberline {3.1}Definition and partition function}{5}{subsection.3.1}%
@@ -8,58 +8,65 @@
 \contentsline {subsection}{\numberline {3.3}Rigorous infinite-volume definition}{6}{subsection.3.3}%
 \contentsline {paragraph}{Palmer's Clifford/Fock construction (Ising model).}{6}{section*.2}%
 \contentsline {paragraph}{Kyoto School: vertex operator construction.}{7}{section*.3}%
-\contentsline {subsection}{\numberline {3.4}CTM as boost generator}{7}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.4}CTM as boost generator}{8}{subsection.3.4}%
 \contentsline {subsection}{\numberline {3.5}The trace inner product}{8}{subsection.3.5}%
-\contentsline {section}{\numberline {4}The Dictionary}{8}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Structural correspondence}{8}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Object-by-object map}{9}{subsection.4.2}%
-\contentsline {section}{\numberline {5}The Ising Model --- Explicit Demonstration}{9}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Transfer matrix in a spin representation}{9}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}Polarization from the transfer matrix spectrum}{9}{subsection.5.2}%
-\contentsline {subsection}{\numberline {5.3}Modular interpretation of the polarization}{10}{subsection.5.3}%
-\contentsline {subsection}{\numberline {5.4}Spectral curve and elliptic uniformization}{10}{subsection.5.4}%
-\contentsline {subsection}{\numberline {5.5}Magnetization as a trace}{11}{subsection.5.5}%
-\contentsline {subsection}{\numberline {5.6}Exchange symmetry as modular conjugation}{11}{subsection.5.6}%
-\contentsline {subsection}{\numberline {5.7}Explicit modular data via the CAR algebra}{11}{subsection.5.7}%
-\contentsline {paragraph}{The CAR framework.}{11}{section*.4}%
-\contentsline {paragraph}{Palmer's construction in CAR language.}{12}{section*.5}%
-\contentsline {paragraph}{Generic position and the spectral gap.}{12}{section*.6}%
-\contentsline {paragraph}{Explicit modular operator.}{12}{section*.7}%
-\contentsline {paragraph}{Explicit modular conjugation.}{12}{section*.8}%
-\contentsline {subsection}{\numberline {5.8}CTM characters and the GKO coset construction}{12}{subsection.5.8}%
-\contentsline {paragraph}{The A$_Q$ face models.}{13}{section*.9}%
-\contentsline {paragraph}{The local state probability.}{13}{section*.10}%
-\contentsline {paragraph}{The magic: CTM characters = GKO characters.}{13}{section*.11}%
-\contentsline {paragraph}{Modular-theoretic interpretation.}{13}{section*.12}%
-\contentsline {paragraph}{The Ising case ($k=1$, $Q=3$).}{14}{section*.13}%
-\contentsline {section}{\numberline {6}Analytic Continuation}{14}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Wick rotation: CTM $\to $ modular operator}{14}{subsection.6.1}%
-\contentsline {paragraph}{Generators.}{14}{section*.14}%
-\contentsline {paragraph}{Exponentials.}{15}{section*.15}%
-\contentsline {paragraph}{Spectrum.}{15}{section*.16}%
-\contentsline {subsection}{\numberline {6.2}The double periodicity: two sectors in one curve}{15}{subsection.6.2}%
-\contentsline {subsection}{\numberline {6.3}Summary diagram}{16}{subsection.6.3}%
-\contentsline {subsection}{\numberline {6.4}Domain of analyticity of the Wick rotation}{16}{subsection.6.4}%
-\contentsline {paragraph}{Ising model / free fermions.}{16}{section*.17}%
-\contentsline {paragraph}{Eight-vertex model.}{16}{section*.18}%
-\contentsline {paragraph}{General integrable models.}{17}{section*.19}%
-\contentsline {paragraph}{The thermodynamic limit.}{17}{section*.20}%
-\contentsline {paragraph}{Summary.}{17}{section*.21}%
-\contentsline {subsection}{\numberline {6.5}Reflection positivity and the OS quantization}{17}{subsection.6.5}%
-\contentsline {paragraph}{Reflection positive Hilbert spaces.}{18}{section*.22}%
-\contentsline {paragraph}{Reflection positivity on the circle.}{18}{section*.23}%
-\contentsline {paragraph}{Application to the CTM--modular bridge.}{18}{section*.24}%
-\contentsline {paragraph}{Connection to the elliptic double periodicity.}{18}{section*.25}%
-\contentsline {section}{\numberline {7}$q$-Deformation as Lattice Regularization}{19}{section.7}%
-\contentsline {subsection}{\numberline {7.1}The deformation parameter}{19}{subsection.7.1}%
-\contentsline {subsection}{\numberline {7.2}The continuum limit}{19}{subsection.7.2}%
-\contentsline {section}{\numberline {8}CTMRG and Numerical Confirmation}{19}{section.8}%
-\contentsline {subsection}{\numberline {8.1}The corner transfer matrix renormalization group}{19}{subsection.8.1}%
-\contentsline {subsection}{\numberline {8.2}Connection to the modular dictionary}{20}{subsection.8.2}%
-\contentsline {paragraph}{(1) Exponential decay $\leftrightarrow $ equispaced spectrum.}{20}{section*.26}%
-\contentsline {paragraph}{(2) Infinite-lattice formulation.}{20}{section*.27}%
-\contentsline {paragraph}{(3) Spectral polarisation as truncation.}{20}{section*.28}%
-\contentsline {subsection}{\numberline {8.3}Numerical precision and the infinite-volume limit}{20}{subsection.8.3}%
-\contentsline {section}{\numberline {9}Discussion}{21}{section.9}%
-\contentsline {subsection}{\numberline {9.1}What has been established}{21}{subsection.9.1}%
-\contentsline {subsection}{\numberline {9.2}Open questions}{22}{subsection.9.2}%
+\contentsline {subsection}{\numberline {3.6}The CTM algebra is approximately finite-dimensional}{8}{subsection.3.6}%
+\contentsline {paragraph}{Finite-dimensional CTM algebras.}{8}{section*.4}%
+\contentsline {paragraph}{AFD structure.}{9}{section*.5}%
+\contentsline {paragraph}{Longo's theorem (1978).}{9}{section*.6}%
+\contentsline {paragraph}{Application to the CTM.}{9}{section*.7}%
+\contentsline {paragraph}{Type classification.}{9}{section*.8}%
+\contentsline {section}{\numberline {4}The Dictionary}{9}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Structural correspondence}{10}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Object-by-object map}{10}{subsection.4.2}%
+\contentsline {section}{\numberline {5}The Ising Model --- Explicit Demonstration}{10}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Transfer matrix in a spin representation}{10}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Polarization from the transfer matrix spectrum}{11}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Modular interpretation of the polarization}{11}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Spectral curve and elliptic uniformization}{11}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Magnetization as a trace}{12}{subsection.5.5}%
+\contentsline {subsection}{\numberline {5.6}Exchange symmetry as modular conjugation}{12}{subsection.5.6}%
+\contentsline {subsection}{\numberline {5.7}Explicit modular data via the CAR algebra}{13}{subsection.5.7}%
+\contentsline {paragraph}{The CAR framework.}{13}{section*.9}%
+\contentsline {paragraph}{Palmer's construction in CAR language.}{13}{section*.10}%
+\contentsline {paragraph}{Generic position and the spectral gap.}{13}{section*.11}%
+\contentsline {paragraph}{Explicit modular operator.}{13}{section*.12}%
+\contentsline {paragraph}{Explicit modular conjugation.}{14}{section*.13}%
+\contentsline {subsection}{\numberline {5.8}CTM characters and the GKO coset construction}{14}{subsection.5.8}%
+\contentsline {paragraph}{The A$_Q$ face models.}{14}{section*.14}%
+\contentsline {paragraph}{The local state probability.}{14}{section*.15}%
+\contentsline {paragraph}{The magic: CTM characters = GKO characters.}{14}{section*.16}%
+\contentsline {paragraph}{Modular-theoretic interpretation.}{15}{section*.17}%
+\contentsline {paragraph}{The Ising case ($k=1$, $Q=3$).}{15}{section*.18}%
+\contentsline {section}{\numberline {6}Analytic Continuation}{16}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Wick rotation: CTM $\to $ modular operator}{16}{subsection.6.1}%
+\contentsline {paragraph}{Generators.}{16}{section*.19}%
+\contentsline {paragraph}{Exponentials.}{16}{section*.20}%
+\contentsline {paragraph}{Spectrum.}{16}{section*.21}%
+\contentsline {subsection}{\numberline {6.2}The double periodicity: two sectors in one curve}{17}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Summary diagram}{17}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Domain of analyticity of the Wick rotation}{17}{subsection.6.4}%
+\contentsline {paragraph}{Ising model / free fermions.}{17}{section*.22}%
+\contentsline {paragraph}{Eight-vertex model.}{18}{section*.23}%
+\contentsline {paragraph}{General integrable models.}{18}{section*.24}%
+\contentsline {paragraph}{The thermodynamic limit.}{18}{section*.25}%
+\contentsline {paragraph}{Summary.}{19}{section*.26}%
+\contentsline {subsection}{\numberline {6.5}Reflection positivity and the OS quantization}{19}{subsection.6.5}%
+\contentsline {paragraph}{Reflection positive Hilbert spaces.}{19}{section*.27}%
+\contentsline {paragraph}{Reflection positivity on the circle.}{19}{section*.28}%
+\contentsline {paragraph}{Application to the CTM--modular bridge.}{19}{section*.29}%
+\contentsline {paragraph}{Connection to the elliptic double periodicity.}{20}{section*.30}%
+\contentsline {section}{\numberline {7}The Main Theorem: the CTM is the Euclidean Modular Operator}{20}{section.7}%
+\contentsline {section}{\numberline {8}$q$-Deformation as Lattice Regularization}{22}{section.8}%
+\contentsline {subsection}{\numberline {8.1}The deformation parameter}{22}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}The continuum limit}{23}{subsection.8.2}%
+\contentsline {section}{\numberline {9}CTMRG and Numerical Confirmation}{23}{section.9}%
+\contentsline {subsection}{\numberline {9.1}The corner transfer matrix renormalization group}{23}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}Connection to the modular dictionary}{24}{subsection.9.2}%
+\contentsline {paragraph}{(1) Exponential decay $\leftrightarrow $ equispaced spectrum.}{24}{section*.31}%
+\contentsline {paragraph}{(2) Infinite-lattice formulation.}{24}{section*.32}%
+\contentsline {paragraph}{(3) Spectral polarisation as truncation.}{24}{section*.33}%
+\contentsline {subsection}{\numberline {9.3}Numerical precision and the infinite-volume limit}{24}{subsection.9.3}%
+\contentsline {section}{\numberline {10}Discussion}{25}{section.10}%
+\contentsline {subsection}{\numberline {10.1}What has been established}{25}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}Open questions}{26}{subsection.10.2}%

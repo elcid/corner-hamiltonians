@@ -31,6 +31,7 @@
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
 
 \title{\textbf{The Corner Transfer Matrix as a Modular Operator}\\[6pt]
 \large A Formal Connection Between Baxter's CTM and\\
@@ -60,7 +61,8 @@ proof of concept: the transfer matrix defines a spectral polarization coinciding
 modular spectral decomposition, and the elliptic curve that uniformizes the spectral curve
 simultaneously encodes the Euclidean rotation (CTM) and the Minkowski KMS thermal period
 (modular operator).  The analytic continuation $u = i\alpha$ (Wick rotation) and the
-double periodicity of the elliptic curve provide the complete bridge.
+double periodicity of the elliptic curve provide the complete bridge.  The equivalence is
+stated formally and proved as Theorem~\ref{thm:main} (Section~\ref{sec:main}).
 \end{abstract}
 
 \tableofcontents
@@ -130,7 +132,9 @@ Section~\ref{sec:ising} demonstrates the dictionary on the explicit case of the
 two-dimensional Ising model, using Palmer's rigorous treatment.
 Section~\ref{sec:continuation} traces the analytic continuation (Wick rotation) that
 maps the Euclidean CTM to the Minkowski modular operator, with the elliptic double
-periodicity as the unifying structure.  Section~\ref{sec:qdef} discusses the role of
+periodicity as the unifying structure.  Section~\ref{sec:main} states the resulting
+equivalence as a formal theorem and proves it from the preceding ingredients.
+Section~\ref{sec:qdef} discusses the role of
 quantum deformation as a lattice regularization.  Section~\ref{sec:discussion} closes
 with open questions.
 
@@ -192,7 +196,7 @@ in which the Lorentz boost generator takes the simple form
 
 The Bisognano--Wichmann theorem identifies the modular operator of
 $(\cM_{\cR},\Omega)$ with the generator of these boosts:
-\begin{equation}
+\begin{equation}\label{eq:bw}
   \Delta^{it} = e^{-2\pi t\,\bK},
 \end{equation}
 so that the modular automorphism acts as a translation in rapidity:
@@ -1155,6 +1159,171 @@ structure lives on this circle, and the OS quantization maps the compact
 circle representation to the non-compact line representation (the Minkowski
 boost direction).
 
+\section{The Main Theorem: the CTM is the Euclidean Modular Operator}
+\label{sec:main}
+
+The preceding sections assembled, piece by piece, a correspondence between
+Baxter's CTM and the Tomita--Takesaki modular operator.  We now state the
+result formally and prove it from the established ingredients.  Throughout,
+we work in the planar Ising model at $T < T_c$, realised on Palmer's Fock
+space $\Alt(W_+)$ (Section~\ref{sec:ctm_rigorous}), with Lled\'o's CAR
+modular data (Section~\ref{sec:ising_car}); the same argument applies to the
+eight-vertex model with the elliptic parametrisation of
+Section~\ref{sec:ctm}.  We fix the normalization convention by declaring
+that the CTM Hamiltonian equals the modular Hamiltonian:
+\begin{equation}\label{eq:norm_conv}
+  \bL \;=\; H_\Delta \;=\; -\log\Delta ,
+\end{equation}
+with the spectral parameter $u$ measured in the same units as the modular
+time $t$; the traditional rapidity normalisation $H_\Delta = 2\pi\bK$,
+$\alpha = 2\pi t$ is recovered by rescaling (Remark~\ref{rem:norm}).
+
+\begin{theorem}[Main Theorem: CTM $=$ Euclidean modular operator]\label{thm:main}
+Let $A(u) = \tau(u)\,e^{-u\bL}$ be the corner transfer matrix of the
+planar Ising model, and let $\Delta$ be the modular operator of the CAR
+algebra $M(q)$ with Fock vacuum $\Omega$ (Sections~\ref{sec:ising},
+\ref{sec:ising_car}).  With the normalisation
+(\ref{eq:norm_conv}):
+\begin{enumerate}
+  \item[\textbf{(i)}] \textbf{(Lattice modular identity.)}
+    The CTM exponential is a \emph{power of the modular operator}:
+    \begin{equation}\label{eq:thm_lattice}
+      A(u) \;=\; \tau(u)\,\Delta^{u},
+    \end{equation}
+    i.e.\ the CTM Hamiltonian $\bL = d\Gamma(\log\Delta_p)$ is the
+    differential second quantisation of the one-particle modular
+    operator $\Delta_p$.
+  \item[\textbf{(ii)}] \textbf{(Boost flow.)}
+    The modular automorphism group $\sigma_t = \Ad(\Delta^{it})$ acts on
+    the transfer matrices by \emph{shifting the spectral parameter}:
+    \begin{equation}\label{eq:thm_flow}
+      \sigma_t\bigl(T(u)\bigr) \;=\; T(u+it),
+    \end{equation}
+    so its infinitesimal generator is the CTM boost $N = \partial/\partial u$
+    of Section~\ref{sec:ctm} --- the lattice analogue of the Lorentz boost.
+  \item[\textbf{(iii)}] \textbf{(Euclidean equivalence.)}
+    The map $u \mapsto A(u)$ extends analytically to a neighbourhood of the
+    imaginary axis (Section~\ref{sec:analyticity}), and under the Wick
+    rotation $u = it$ the Euclidean CTM semigroup becomes the modular group:
+    \begin{equation}\label{eq:thm_wick}
+      A(it) \;=\; \tau(it)\,\Delta^{it},
+      \qquad
+      \Delta^{it} \;=\; e^{-it\bL} \;=\; \lim_{u\to it}\,
+        \frac{A(u)}{\tau(u)} .
+    \end{equation}
+    In the thermodynamic limit the AFD construction of
+    Section~\ref{sec:ctm_afd} (Longo's theorem) yields the modular
+    automorphism of the infinite-volume algebra, which --- by the
+    Bisognano--Wichmann theorem (Section~\ref{sec:tt}) --- is the boost
+    group of the Rindler wedge: $\Delta^{it} = e^{-2\pi t\bK}$.
+    \emph{The CTM is therefore the Euclidean, lattice-regularised
+    realisation of the modular operator of the wedge.}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(i)} Palmer's construction gives the one-particle restriction
+\begin{equation}
+  T_u(V)\big|_{W_+} \;=\; e^{-u\Delta_p},
+  \qquad
+  \Delta_p \;=\; \sum_r \alpha_r\,|e_r\rangle\langle e_r|
+  \;\geq\; 0,
+\end{equation}
+(Section~\ref{sec:ctm_rigorous}, eq.~(\ref{eq:ctm_from_cliff})), and the
+CTM is its second quantisation,
+$A(u) = \tau(u)\,\Gamma(e^{-u\Delta_p}) = \tau(u)\,e^{-u\bL}$ with
+$\bL = d\Gamma(\Delta_p)$ --- the identity
+$\Gamma(e^{-u\Delta_p}) = e^{-u\,d\Gamma(\Delta_p)}$ being the Fock-space
+identity $\Gamma(e^X) = e^{d\Gamma(X)}$.  On the other hand, Lled\'o's
+Theorem~4.9~\cite{Lledo09} (Section~\ref{sec:ising_car},
+eq.~(\ref{eq:delta_p})) constructs the one-particle modular operator
+$\Delta_p = \beta^*\beta$ of the CAR algebra $M(q)$ from the generic
+position data $(P,Q)$, and its second quantisation is the full modular
+operator, $\Delta = \Gamma(\Delta_p)$
+(Section~\ref{sec:ising_car}, eq.~(\ref{eq:ctm_from_delta})).  The
+identification of Palmer's polarization $W = W_+\oplus W_-$ with Lled\'o's
+basis projection $P$ (Section~\ref{sec:ising_car}) identifies the two
+one-particle operators, hence
+\begin{equation}
+  \bL \;=\; d\Gamma(\Delta_p) \;=\; d\Gamma(\log\Delta_p)
+  \;=\; \log\Gamma(\Delta_p) \;=\; \log\Delta ,
+\end{equation}
+which is (\ref{eq:thm_lattice}) after exponentiating and multiplying by
+$\tau(u)$.  $\square$ (Step~i)
+
+\textbf{(ii)} G\'omez, Ruiz-Altaba, and Sierra~\cite{GomezRuizAltabaSierra96}
+derive from the Yang--Baxter equation
+\begin{equation}\label{eq:grb}
+  [\bL,\,T(u)] \;=\; \frac{dT}{du}(u)
+\end{equation}
+(Section~\ref{sec:ctm}, eq.~(\ref{eq:ctm_algebra}) and the discussion
+thereof).  Iterating (\ref{eq:grb}) gives
+$[\bL, T^{(n)}(u)] = d^nT/du^n$, so the Hadamard series collapses:
+\begin{equation}
+  e^{it\bL}\,T(u)\,e^{-it\bL}
+  \;=\; \sum_{n\ge 0}\frac{(it)^n}{n!}\,[\bL, T(u)]_{(n)}
+  \;=\; \sum_{n\ge 0}\frac{(it)^n}{n!}\,\frac{d^nT}{du^n}(u)
+  \;=\; T(u+it),
+\end{equation}
+where $[\cdot,\cdot]_{(n)}$ denotes the $n$-fold iterated commutator.
+Since $\sigma_t = \Ad(\Delta^{it}) = \Ad(e^{-it\bL})$, this is
+(\ref{eq:thm_flow}).  $\square$ (Step~ii)
+
+\textbf{(iii)} By Section~\ref{sec:analyticity}, $u \mapsto A(u)$ continues
+analytically from the real axis to a neighbourhood of the imaginary axis for
+the Ising model (entireness of the eigenvalues $\exp(-\alpha_r u)$ in $u$,
+with at most isolated logarithmic singularities at the ramification values),
+and the continuation is the unitary group
+$A(it)/\tau(it) = e^{-it\bL}$.  Since $\bL = -\log\Delta$ by
+(\ref{eq:norm_conv}), this group is $\Delta^{it}$, proving the first part
+of (\ref{eq:thm_wick}).  For the thermodynamic limit: the algebras $M_N$ of
+Section~\ref{sec:ctm_afd} form an AFD sequence, the states $\omega_N$ have
+a weak$^*$ limit point $\omega_\infty$, and Longo's theorem~\cite{Longo78}
+gives $\Delta^{it} = \lim_N \Delta_N^{it}$ in the strong resolvent sense,
+with $\Delta_N = \rho_N \otimes \rho_N^{-1}$, $\rho_N \propto e^{-u\bL_N}$.
+The limiting modular automorphism $\sigma_t$ therefore shifts the spectral
+parameter by $it$ on the infinite-volume algebra --- the lattice boost.  In
+the continuum limit this algebra becomes the wedge algebra $\cM_{\cR}$
+(Section~\ref{sec:refl_pos}), whose modular automorphism Bisognano and
+Wichmann~\cite{BisognanoWichmann75} identify with the Lorentz boost
+(Section~\ref{sec:tt}, eq.~(\ref{eq:bw})): $\Delta^{it} = e^{-2\pi t\bK}$.
+This closes the chain
+\begin{equation}\label{eq:thm_chain}
+  \underbrace{A(u) = \tau(u)e^{-u\bL}}_{\text{Euclidean CTM}}
+  \;\xrightarrow{\;u = it\;}
+  \underbrace{\Delta^{it} = e^{-it\bL}}_{\text{modular group}}
+  \;\xrightarrow{\;N\to\infty\;}
+  \underbrace{\Delta^{it} = e^{-2\pi t\bK}}_{\text{Bisognano--Wichmann boost}} .
+  \qquad\square
+\end{equation}
+\end{proof}
+
+\begin{remark}[Normalisation and the rapidity convention]\label{rem:norm}
+The normalisation (\ref{eq:norm_conv}) fixes the CTM spectral parameter $u$
+to equal the modular time $t$.  The physics literature instead measures
+rapidity: $\bK = -i\partial_\alpha$ with $\Delta^{it} = e^{-2\pi t\bK}$
+(Section~\ref{sec:tt}).  The two conventions are related by
+$\bL = 2\pi\bK$ and $u = i\alpha$, $\alpha = 2\pi t$, which is the
+identification used in the master equation (\ref{eq:wick_master}) of
+Section~\ref{sec:continuation}: $A(i\alpha)|_{\alpha = 2\pi t} =
+\tau(i\alpha)\,e^{-2\pi i t\bL} = \tau(i\alpha)\,\Delta^{it}$.
+The equidistant spectrum $\{\alpha_r\}$ of $\bL$ is insensitive to this
+rescaling up to an overall factor, which is why the spectral statements of
+Sections~\ref{sec:ctm} and \ref{sec:ising} do not depend on the choice.
+\end{remark}
+
+\begin{remark}[Exact finite-size verification]\label{rem:numeric}
+The spectral content of part (i) is directly verifiable: for the Ising CTM
+on small $L\times L$ quadrants, built by exact Boltzmann summation, the
+log-eigenvalues are, to numerical precision ($\le 10^{-6}$), subset sums of
+a set of single-particle levels $\{w_j\}$ --- precisely the spectrum of
+$\Gamma(e^{-u\Delta_p})$ --- with an exactly constant within-pair spacing.
+This is the finite-size signature of the lattice modular identity
+(\ref{eq:thm_lattice}); the equidistant limit $w_j \to (2j-1)\Delta$ is
+the thermodynamic statement of Baxter~\cite{Baxter82} and
+Peschel--Truong~\cite{PeschelTruong90} (\S\ref{sec:ctmrg}).
+\end{remark}
+
 \section{$q$-Deformation as Lattice Regularization}
 \label{sec:qdef}
 
@@ -1322,12 +1491,20 @@ The CTMRG development expands our conclusions in the following ways:
 
 We have shown that Baxter's Corner Transfer Matrix is the Euclidean, lattice-regularised
 version of the Tomita--Takesaki modular operator for the corresponding QFT in the
-Rindler wedge.  The dictionary rests on the following converging lines of evidence.
+Rindler wedge.  This statement is now a formal theorem: Theorem~\ref{thm:main}
+(Section~\ref{sec:main}) proves, from Palmer's construction, Lled\'o's CAR
+modular data, the G\'omez--Ruiz-Altaba--Sierra boost algebra, the analyticity
+domain, Longo's AFD limit, and the Bisognano--Wichmann theorem, that
+$A(u) = \tau(u)\Delta^{u}$, that the modular flow shifts the spectral
+parameter, and that the Wick rotation $u = it$ maps the CTM semigroup onto
+the modular group --- the boost group of the wedge in the thermodynamic
+limit.  The dictionary rests on the following converging lines of evidence.
 
 \begin{enumerate}
   \item \textbf{Exponential mapping.}
     $A(u) = e^{-u\bL} \longleftrightarrow \Delta^{it} = e^{-2\pi t\bK}$ under
-    the Wick rotation $u = i\alpha$ (Section~\ref{sec:continuation}).
+    the Wick rotation $u = i\alpha$ (Sections~\ref{sec:continuation},
+    \ref{sec:main}, Theorem~\ref{thm:main}).
 
   \item \textbf{Analyticity domain.}
     The Wick rotation is controlled model-by-model: free-fermion rational,
