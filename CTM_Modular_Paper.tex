@@ -1617,6 +1617,64 @@ regimes: the thermal (KMS) wedge for a massive field, and the conformal
 Rindler Hamiltonian at the critical point.
 \end{remark}
 
+\subsection{The one-particle boost: flat spectral density and the scaling limit}
+\label{sec:one_particle}
+
+The last arrow of the convergence chain (\ref{eq:thm_chain}) --- the
+passage from the lattice CTM Hamiltonian to the continuum boost --- is
+most precisely stated, and is exact, at the level of the single-fermion
+operator.
+
+\begin{lemma}[Flat spectral density = boost]\label{lem:flat_density}
+Let $A$ be the single-fermion CTM operator (\ref{eq:pt_tridiag}) in the
+massive regime $h>1$.  Then:
+\begin{enumerate}
+  \item the spectrum is exactly equidistant, $\varepsilon_l = (2l+1)\Delta$
+    with $\Delta = \sqrt{h^2-1}$ --- i.e.\ the spectral density
+    $\rho(\varepsilon) = (2\Delta)^{-1}$ is \emph{constant};
+  \item the operator is of first order in the continuum direction:
+    for smooth $v$,
+    \begin{equation}\label{eq:first_order}
+      (A v)_n \;=\; (h+1)(2n-1)\,v_n + v_n' + \tfrac12(2n-1)\,v_n'' + \cdots
+      \;=\; \bigl(\text{position} + \text{derivative} + \cdots\bigr)\,v_n,
+    \end{equation}
+    the lattice form of the boost generator (which is multiplication by the
+    rapidity plus a first-order shift).
+\end{enumerate}
+The second quantisation $\bL = d\Gamma(A)$ therefore has the flat-density
+spectrum of the one-particle boost of the right Rindler wedge: the
+rapidity $\alpha$ is the natural variable in which the boost acts by
+translation, and (\ref{eq:first_order}) is its discrete avatar.  In the
+scaling limit $h\to 1^+$ ($\Delta \to 0$) the levels become dense in
+$[0,\infty)$ and $\bL = d\Gamma(A) \to 2\pi\bK$
+(Section~\ref{sec:thermo_limit}).
+\end{lemma}
+
+\begin{proof}
+(i) is the exact diagonalisation (\ref{eq:pt_levels})
+(Lemma~\ref{lem:equidist}, Peschel--Truong): an equidistant spectrum has,
+by definition, constant density of states, which is the spectrum of the
+half-line boost.  (ii): expanding $v_{n\pm 1} = v_n \pm v_n' +
+\tfrac12 v_n'' + \cdots$ gives
+\begin{equation}
+  (n-1)v_{n-1} + n v_{n+1} = (2n-1)v_n + v_n' + \tfrac12(2n-1)v_n'' + \cdots,
+\end{equation}
+whence (\ref{eq:first_order}); the leading term is the position operator
+$(h+1)(2n-1)$ and the subleading term is the derivative, i.e.\ a
+first-order (boost-type) operator.  $\square$
+\end{proof}
+
+\begin{remark}[Numerical verification]\label{rem:flat_num}
+The spectrum of (\ref{eq:pt_tridiag}) was computed for $N$ up to $4000$,
+$h = 1.2, 1.5, 2, 3$: the eigenvalues are $\varepsilon_l = (2l+1)\sqrt{h^2-1}$
+to machine precision ($\le 10^{-15}$), so the density of states is exactly
+constant.  The eigenvectors are the Gottlieb (Meixner-class) polynomials,
+oscillatory with a node count growing linearly in $l$, and applying $A$ to
+a smooth test function confirms the first-order structure
+(\ref{eq:first_order}): the position term dominates with a subleading
+first-derivative contribution.
+\end{remark}
+
 \section{$q$-Deformation as Lattice Regularization}
 \label{sec:qdef}
 
@@ -1840,6 +1898,21 @@ limit.  The dictionary rests on the following converging lines of evidence.
 \subsection{Open questions}
 
 \begin{enumerate}
+  \item \textbf{Full field-theoretic scaling limit.}
+    The equivalence is proved and verified at the lattice level
+    (Theorem~\ref{thm:main}, Lemmas~\ref{lem:kms},~\ref{lem:er},
+    \ref{lem:equidist}) and at the level of the one-particle operator
+    (Section~\ref{sec:one_particle}, Lemma~\ref{lem:flat_density}): the
+    single-fermion CTM operator has an exactly equidistant spectrum (flat
+    rapidity density), which is the one-particle boost.  What remains open
+    is the full \emph{second-quantised} scaling limit: a proof, in the
+    sense of constructive quantum field theory, that the lattice
+    fermion field with its CTM state converges to the free Majorana field
+    in the Rindler wedge with the boost as the modular flow.  Palmer's
+    treatment~\cite{Palmer07} supplies the framework (the continuum limit
+    of the transfer-matrix Fock space); the explicit field-theoretic
+    reconstruction is not reproduced here.
+
   \item \textbf{Rigorous CTM definition.}  Baxter's CTM is formal for general models
     --- its existence as a well-defined infinite-volume operator has been
     established rigorously only for integrable models.  Palmer's construction

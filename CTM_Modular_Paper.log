@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.3.8)  19 AUG 2026 20:42
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.3.8)  19 AUG 2026 20:47
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -747,7 +747,7 @@ Overfull \hbox (0.18773pt too wide) in paragraph at lines 180--180
 []\T1/cmr/bx/n/14.4 Bisognano--Wichmann the-o-rem and Rindler parametriza-
  []
 
-[4] [5]
+[4] [5] [6]
 Overfull \hbox (53.66754pt too wide) in paragraph at lines 298--303
 \T1/cmr/m/n/12 where $\OML/cmm/m/it/12 d\OT1/cmr/m/n/12 ^^@$ \T1/cmr/m/n/12 act
 s on occupation-number states as $\OML/cmm/m/it/12 d\OT1/cmr/m/n/12 ^^@(\OML/cm
@@ -757,12 +757,11 @@ MS/cmsy/m/n/12 i \OT1/cmr/m/n/12 = ([][] \OML/cmm/m/it/12 n[]\OMS/cmsy/m/n/12 h
 \OML/cmm/m/it/12 n[]; n[]; [] \OMS/cmsy/m/n/12 i$\T1/cmr/m/n/12 .
  []
 
-[6]
 LaTeX Font Info:    Trying to load font information for U+euf on input line 330
 .
- (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/ueuf.fd
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/ueuf.fd
 File: ueuf.fd 2013/01/14 v3.01 Euler Fraktur
-) [7{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}] [8] [9] [10] 
+) [7] [8{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}] [9] [10] 
 [11]
 Overfull \hbox (4.4096pt too wide) in paragraph at lines 639--649
 \T1/cmr/m/n/12 where $[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 u; k\OT1/cmr/m/n/12 )
@@ -815,47 +814,65 @@ ML/cmm/m/it/12 v\OT1/cmr/m/n/12 )\OML/cmm/m/it/12 A[]\OT1/cmr/m/n/12 (\OML/cmm/
 m/it/12 u\OT1/cmr/m/n/12 )$ \T1/cmr/m/it/12 (Bax-ter, eq. (13.5.9));
  []
 
-[25]
+[25] [26]
+Overfull \hbox (20.11847pt too wide) detected at line 1640
+[][][]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 Av\OT1/cmr/m/n/12 )[]  =  (\OML/cmm/m/i
+t/12 h \OT1/cmr/m/n/12 + 1)(2\OML/cmm/m/it/12 n \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m
+/n/12 1) \OML/cmm/m/it/12 v[] \OT1/cmr/m/n/12 + \OML/cmm/m/it/12 v[] \OT1/cmr/m
+/n/12 + [](2\OML/cmm/m/it/12 n \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 1) \OML/cmm
+/m/it/12 v[] \OT1/cmr/m/n/12 + []  =  [][] + [] + [] [] \OML/cmm/m/it/12 v[];
+ []
+
+
+Overfull \hbox (0.77081pt too wide) in paragraph at lines 1654--1659
+[]\T1/cmr/m/n/12 (i) is the ex-act di-ag-o-nal-i-sa-tion ([][]71[][]) (Lemma []
+[]7.8[][], Peschel--Truong): an equidis-
+ []
+
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1620.
+(hyperref)                removing `math shift' on input line 1678.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1620.
+(hyperref)                removing `math shift' on input line 1678.
 
-[26] [27] [28] [29] [30]
+[27] [28] [29] [30] [31]
 LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 1
-883.
+956.
 
 (/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
 File: t1cmtt.fd 2023/04/13 v2.5m Standard LaTeX font definitions
 )
-Underfull \hbox (badness 1194) in paragraph at lines 1904--1909
+Underfull \hbox (badness 1194) in paragraph at lines 1977--1982
 []\T1/cmr/m/n/12 C. Gómez, M. Ruiz-Altaba, and G. Sierra, \T1/cmr/m/it/12 Quan-
 tum Groups in Two-
  []
 
-[31]
-Underfull \hbox (badness 1270) in paragraph at lines 1964--1967
+[32]
+Underfull \hbox (badness 1270) in paragraph at lines 2037--2040
 []\T1/cmr/m/n/12 K.-H. Neeb and G. Ólaf-s-son, \T1/cmr/m/it/12 Re-flec-tion pos
 -i-tiv-ity for the cir-cle group\T1/cmr/m/n/12 ,
  []
 
-[32] [33] (./CTM_Modular_Paper.aux)
+[33] [34] (./CTM_Modular_Paper.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
 Package rerunfilecheck Info: File `CTM_Modular_Paper.out' has not changed.
-(rerunfilecheck)             Checksum: DE94D1E473A8EE50A32140F40AFB3482;10323.
+(rerunfilecheck)             Checksum: 4CDD0E0B92922CE44033F6DD4AA73D93;10743.
  ) 
 Here is how much of TeX's memory you used:
- 22109 strings out of 476033
- 402505 string characters out of 5791516
- 1942975 words of memory out of 5000000
- 43500 multiletter control sequences out of 15000+600000
- 585246 words of font info for 114 fonts, out of 8000000 for 9000
+ 22127 strings out of 476033
+ 402721 string characters out of 5791516
+ 1943975 words of memory out of 5000000
+ 43507 multiletter control sequences out of 15000+600000
+ 586619 words of font info for 116 fonts, out of 8000000 for 9000
  87 hyphenation exceptions out of 8191
  102i,19n,107p,554b,779s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
@@ -885,10 +902,10 @@ e1/public/cm-super/sfrm1095.pfb></usr/share/texmf/fonts/type1/public/cm-super/s
 frm1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1440.pfb></usr/sh
 are/texmf/fonts/type1/public/cm-super/sfti1200.pfb></usr/share/texmf/fonts/type
 1/public/cm-super/sftt1200.pfb>
-Output written on CTM_Modular_Paper.pdf (33 pages, 659626 bytes).
+Output written on CTM_Modular_Paper.pdf (34 pages, 664813 bytes).
 PDF statistics:
- 967 PDF objects out of 1000 (max. 8388607)
- 860 compressed objects within 9 object streams
- 249 named destinations out of 1000 (max. 500000)
- 357 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1001 PDF objects out of 1200 (max. 8388607)
+ 893 compressed objects within 9 object streams
+ 258 named destinations out of 1000 (max. 500000)
+ 365 words of extra memory for PDF output out of 10000 (max. 10000000)
 
