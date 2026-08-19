@@ -1138,11 +1138,12 @@ $\mathbb{T}_{2\pi}$ on a Hilbert space $(E, E_+, \theta)$ whose OS
 quantization recovers the modular group.  \textbf{The Euclidean semigroup}
 corresponding to this circle representation should be identified with the
 CTM exponential $A(u) = e^{-u\bL}$ for $u > 0$: under the inverse OS map,
-$\exp(-u\bL) \longleftrightarrow \Delta^{it}$.  A constructive verification
-of this identification --- explicitly building $(E, E_+, \theta)$ from the
-CTM data for the Ising model --- is work in progress; the theorem guarantees
-its existence but does not supply the concrete Hilbert space or the action
-of the circle group in closed form.
+$\exp(-u\bL) \longleftrightarrow \Delta^{it}$.  The construction is not
+merely existential: the proof of Theorem~3.4 supplies an explicit
+algorithm for $(E, E_+, \theta)$, which we carry out for the CTM data in
+Section~\ref{sec:er} (Lemma~\ref{lem:er}) and verify numerically
+(Remark~\ref{rem:er_num}): the Euclidean propagator is built directly from
+the CTM exponentials $e^{-t\bL} \propto A(t)$.
 
 The KMS condition at inverse temperature $\beta = 2\pi$ acquires a geometric
 meaning: it is the \textbf{reflection positivity condition} on the circle
@@ -1322,6 +1323,155 @@ This is the finite-size signature of the lattice modular identity
 (\ref{eq:thm_lattice}); the equidistant limit $w_j \to (2j-1)\Delta$ is
 the thermodynamic statement of Baxter~\cite{Baxter82} and
 Peschel--Truong~\cite{PeschelTruong90} (\S\ref{sec:ctmrg}).
+\end{remark}
+
+\subsection{The lattice KMS condition}
+\label{sec:lattice_kms}
+
+The state defined by the CTM is a \emph{thermal state with respect to the
+boost} already at the level of the finite lattice.  This is the precise
+lattice counterpart of the Bisognano--Wichmann statement that the Minkowski
+vacuum is a KMS state with respect to the boost
+(Section~\ref{sec:tt}).
+
+\begin{lemma}[KMS condition for the CTM state]\label{lem:kms}
+Let $\rho_u = e^{-u\bL}/Z_u$ be the normalized CTM density matrix on the
+finite algebra $M_N$ and $\omega_u(X) = \tr(\rho_u X)$ the associated state.
+With respect to the boost flow $\sigma_t = \Ad(e^{it\bL})$, the state
+$\omega_u$ satisfies the KMS condition at inverse temperature $u$: for all
+$X, Y \in M_N$ the function $F_{XY}(z) = \omega_u(X\,\sigma_z(Y))$,
+$\sigma_z(Y) = e^{iz\bL}Ye^{-iz\bL}$, is entire and satisfies
+\begin{equation}\label{eq:kms_ctm}
+  F_{XY}(t + iu) \;=\; \omega_u\bigl(\sigma_t(Y)\,X\bigr),
+  \qquad t \in \R .
+\end{equation}
+Equivalently, $\omega_u$ is KMS at $\beta = 1$ with respect to the modular
+automorphism $\sigma_t^\omega = \Ad(\rho_u^{it}) = \Ad(e^{-iut\bL})$ (up to
+reversing the direction of modular time).
+\end{lemma}
+
+\begin{proof}
+Since $M_N$ is finite-dimensional, $\rho_u$ is invertible and $F_{XY}$ is
+entire.  Writing $Z_u = \tr(e^{-u\bL})$ and using that the exponentials in
+$\bL$ commute,
+\begin{align}
+  F_{XY}(t + iu)
+  &= Z_u^{-1}\,\tr\!\Bigl(e^{-u\bL}\,X\,
+      e^{i(t+iu)\bL}\,Y\,e^{-i(t+iu)\bL}\Bigr)
+   = Z_u^{-1}\,\tr\!\Bigl(e^{-u\bL}\,X\,
+      e^{it\bL}e^{-u\bL}\,Y\,e^{-it\bL}e^{u\bL}\Bigr) \nonumber\\
+  &= Z_u^{-1}\,\tr\!\Bigl(e^{-u\bL}\,e^{it\bL}\,Y\,e^{-it\bL}\,X\Bigr)
+   = \omega_u\bigl(\sigma_t(Y)\,X\bigr),
+\end{align}
+where the third equality uses cyclicity of the trace and
+$e^{u\bL}e^{-u\bL} = \mathbf{1}$.  $\square$
+\end{proof}
+
+The flow $\sigma_t$ is the CTM boost of Section~\ref{sec:ctm}: by the
+Hadamard series and the G\'omez--Ruiz-Altaba--Sierra relation
+(\ref{eq:grb}), $[\bL, T(u')] = dT/du'$, one has
+\begin{equation}\label{eq:kms_shift}
+  \sigma_t\bigl(T(u')\bigr) \;=\; e^{it\bL}\,T(u')\,e^{-it\bL}
+  \;=\; T(u'+t) .
+\end{equation}
+The KMS identity (\ref{eq:kms_ctm}) is therefore the \textbf{thermal
+periodicity of the CTM state in the spectral parameter}: the two-point
+function is periodic in modular time with period $iu$, which is the
+analytic continuation $u' \mapsto u' + t$ along the Euclidean circle of
+Section~\ref{sec:continuation}.  In the thermodynamic limit this is
+precisely the statement that the vacuum is KMS at inverse temperature
+$\beta = 2\pi$ with respect to the boost
+(Section~\ref{sec:tt}, eq.~(\ref{eq:bw})).
+
+\subsection{Constructive Euclidean realization from CTM data}
+\label{sec:er}
+
+The Realization Theorem guarantees the \emph{existence} of a Euclidean
+realization of the modular group; its proof, however, is constructive, and
+for the CTM the construction can be carried out in closed form.  The result
+is that \emph{the Euclidean propagator is built from the CTM exponentials
+themselves}.
+
+\begin{lemma}[Euclidean realization of the CTM modular group]\label{lem:er}
+Let $\rho_u = e^{-u\bL}/Z_u$ be the CTM density matrix on the Fock space
+$\mathcal{F}$ and set $A = u\bL \ge 0$.  In the standard (two-sided)
+representation $\cH = \mathcal{F}\oplus\mathcal{F}$, whose modular group is
+$U^c_t = \Delta^{it} = e^{itA}\oplus e^{-itA}$, define the bounded operator
+\begin{equation}
+  j\;:\;\mathcal{F}\;\longrightarrow\;\cH,
+  \qquad j(v) = \bigl(v,\; e^{-\pi A}v\bigr),
+\end{equation}
+and $\psi(t) = j^*U^c_t j$.  Then:
+\begin{enumerate}
+  \item $\psi(t) = e^{itA} + e^{-(it+2\pi)A}$ is positive definite, and its
+    GNS representation is equivalent to $(\cH, U^c)$;
+  \item the Euclidean propagator
+    \begin{equation}\label{eq:eucl_prop}
+      \phi(t) \;:=\; \psi(-it) \;=\; e^{-tA} + e^{-(2\pi - t)A},
+      \qquad 0 \le t \le 2\pi,
+    \end{equation}
+    is reflection positive on $\mathbb{T}_{2\pi}$: $\phi(2\pi-t) = \phi(t)$,
+    and the kernel $Q(t_1,t_2) = \phi(t_1+t_2)$ is positive semidefinite on
+    $(0,\pi)\times(0,\pi)$;
+  \item the GNS representation of $\phi$ is a reflection positive
+    representation of the circle group whose OS quantization is exactly
+    $(\cH, U^c)$ --- i.e.\ the explicit Euclidean realization of the modular
+    group.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Items (i) and (iii) are the content of the proof of Theorem~3.4
+in~\cite{NeebOlafsson14}: $j(\mathcal{F})$ is cyclic because the range of
+$e^{-\pi A}$ is dense in $\mathcal{F}$ ($A \ge 0$), and the GNS
+representation of $\psi$ is equivalent to $(\cH, U^c)$ by
+Proposition~A.4 of~\cite{NeebOlafsson14}; the reflection positive function
+$\phi(t) = \psi(-it)$ then yields the Euclidean realization by (6) of
+\cite{NeebOlafsson14}.  For item (ii), the symmetry $\phi(2\pi-t) = \phi(t)$
+is immediate, and for $c_i \in \mathcal{F}$, $t_i \in (0,\pi)$,
+\begin{equation}\label{eq:rp_ineq}
+  \sum_{i,j}\bigl\langle c_i,\; \phi(t_i+t_j)\,c_j\bigr\rangle
+  \;=\;
+  \Bigl\|\sum_i e^{-t_i A} c_i\Bigr\|^2
+  \;+\;
+  \Bigl\|\sum_i e^{(t_i-\pi)A} c_i\Bigr\|^2
+  \;\ge\; 0,
+\end{equation}
+using $\phi(t) = e^{-tA} + e^{-(2\pi-t)A}$ and the self-adjointness of the
+exponentials in $A$.  $\square$
+\end{proof}
+
+\begin{remark}[The CTM exponential is the Euclidean propagator]\label{rem:er_ctm}
+Using $A = u\bL$ and Baxter's exponential form $A_{\mathrm{CTM}}(s) =
+\tau(s)e^{-s\bL}$, the Euclidean propagator (\ref{eq:eucl_prop}) reads
+\begin{equation}\label{eq:er_propagator_ctm}
+  \phi(t) \;=\;
+  \frac{A_{\mathrm{CTM}}(ut)}{\tau(ut)}
+  \;+\;
+  \frac{A_{\mathrm{CTM}}\bigl(u(2\pi-t)\bigr)}
+       {\tau\bigl(u(2\pi-t)\bigr)},
+\end{equation}
+so the Euclidean realization of the modular group is constructed directly
+from the CTM family $\{A(s)\}_{s>0}$: \emph{the CTM exponential is the
+Euclidean propagator}, and the second term is the same CTM family reflected
+across the KMS period $2\pi$.  The KMS periodicity
+(\ref{eq:kms_ctm}) is the reflection symmetry $\phi(2\pi-t)=\phi(t)$, and
+the reflection positivity (\ref{eq:rp_ineq}) is the statement that the CTM
+semigroup $\{e^{-tA}\}_{t>0}$ is a contraction semigroup of positive
+operators.  This closes, constructively, the identification announced in
+Section~\ref{sec:refl_pos}.
+\end{remark}
+
+\begin{remark}[Numerical verification]\label{rem:er_num}
+For the Ising CTM on $L\times L$ quadrants ($L = 3,4,5$; $K = 0.5, 0.8$),
+built by exact Boltzmann summation, the identities of
+Lemma~\ref{lem:kms} and Lemma~\ref{lem:er} were verified to machine
+precision: (a) the KMS identity (\ref{eq:kms_ctm}) holds with relative
+error $\le 6.5\times 10^{-15}$; (b) the RP kernel
+$Q(t_1,t_2) = \tr\,\phi(t_1+t_2)$ has smallest eigenvalue $\ge -1.5\times
+10^{-16}$ (positive semidefinite) and $\phi(2\pi-t)=\phi(t)$ holds
+exactly; (c) the analytic continuation $\psi(t) = \phi(-it)$ of the
+Neeb--\'Olafsson construction holds exactly.
 \end{remark}
 
 \section{$q$-Deformation as Lattice Regularization}
@@ -1526,7 +1676,11 @@ limit.  The dictionary rests on the following converging lines of evidence.
   \item \textbf{Reflection positivity.}
     The Neeb--\'Olafsson Realization Theorem guarantees a Euclidean realisation
     of the modular group from the existence of $J$, placing the Wick rotation on
-    functorial ground (Section~\ref{sec:refl_pos}).
+    functorial ground (Section~\ref{sec:refl_pos}); the realisation is made
+    constructive for the CTM data in Section~\ref{sec:er}, where the Euclidean
+    propagator is built from the CTM exponentials themselves
+    (Lemma~\ref{lem:er}, eq.~(\ref{eq:er_propagator_ctm})), and the lattice KMS
+    condition is proved explicitly (Lemma~\ref{lem:kms}).
 \end{enumerate}
 
 \subsection{Open questions}

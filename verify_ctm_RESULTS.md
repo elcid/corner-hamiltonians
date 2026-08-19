@@ -37,3 +37,28 @@ ill-conditioned, so K = 0.5 is the representative regime.
   (Palmer eq. 3.17–3.18) holds at the spectral level.
 - The free-fermion (CAR) structure underlying Lledó's modular data and the
   Araki–Woods equidistant oscillator.
+
+## Euclidean-realization verification (verify_euclid_realization.py)
+
+Verifies the identities of Lemma 7.4 (lattice KMS) and Lemma 7.5
+(constructive Euclidean realization) for the Ising CTM (exact Boltzmann
+summation, L = 3,4,5; K = 0.5, 0.8):
+
+    L   K  dim  u_fit  KMS rel err   RP min eig   phi(2pi-t)=phi(t)
+    3  0.5   4  1.000  6.47e-16     -1.459e-16       exact
+    3  0.8   4  1.000  8.89e-16      2.672e-17       exact
+    4  0.5   8  1.000  2.86e-16      3.863e-07       exact
+    4  0.8   8  1.000  1.11e-15      2.288e-07       exact
+    5  0.5  16  1.000  6.48e-15      1.098e-06       exact
+    5  0.8  16  1.000  2.38e-15      4.254e-07       exact
+
+(A) KMS:  omega_u is KMS at inverse temp u w.r.t. the boost flow
+    sigma_t = Ad(e^{itL}):  F(t+iu) = omega_u(sigma_t(Y)X),  err <= 6.5e-15.
+(B) Reflection positivity:  phi(t) = e^{-tA} + e^{-(2pi-t)A}, A = uL,
+    kernel Q(t1,t2) = tr phi(t1+t2) PSD on (0,pi);  phi(2pi-t) = phi(t) exact.
+(C) Analytic continuation psi(t) = phi(-it) of the Neeb-Olafsson
+    construction (psi(t) = j* U^c_t j = e^{itA} + e^{-(it+2pi)A}): exact.
+
+Key point:  phi(t) = A_CTM(ut)/tau(ut) + A_CTM(u(2pi-t))/tau(u(2pi-t)),
+i.e. the Euclidean propagator of the modular group is built from Baxter's
+CTM exponentials (eq. 65 in the paper).
