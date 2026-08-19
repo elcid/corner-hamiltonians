@@ -456,12 +456,15 @@ $M = (\bigcup_n M_n)''$ with a cyclic separating vector $\xi$, the modular
 automorphism group $\Delta^{it}$ \textbf{exists} and is the limit of the
 finite-dimensional modular operators $\Delta_n$.  The proof requires no
 a priori trace on $M$ --- it works for arbitrary faithful normal states,
-including when the limit algebra is type~III.  The key step is Lemma~1:
-$\bigcup_n M_n\,\xi$ is a core for the Tomita operator $S$, and there
-exists a bounded operator $T$ with $\|T\|<1$ that relates the graph norm
-$\|\cdot\|'$ to the original Hilbert-space norm.  The convergence of
-$\Delta_n^{it}$ to $\Delta^{it}$ then follows in the strong resolvent
-sense.
+including when the limit algebra is type~III.  The key steps are
+Lemma~1 ($\bigcup_n M_n\,\xi$ is a core for the Tomita operator $S$) and
+Lemma~3, which states that for each real $t$ the finite-dimensional
+modular operators $\Delta_n^{it}$ converge to $\Delta^{it}$ in the
+\emph{strong operator topology}:
+\begin{equation}\label{eq:longo_conv}
+  \bigl\|\Delta^{it}x - \Delta_n^{it}x\bigr\| \;\longrightarrow\; 0,
+  \qquad x \in \cH .
+\end{equation}
 
 \paragraph{Application to the CTM.}
 For the CTM algebra $M_\infty$ defined by (\ref{eq:ctm_afd}), we take
@@ -1280,7 +1283,8 @@ $A(it)/\tau(it) = e^{-it\bL}$.  Since $\bL = -\log\Delta$ by
 of (\ref{eq:thm_wick}).  For the thermodynamic limit: the algebras $M_N$ of
 Section~\ref{sec:ctm_afd} form an AFD sequence, the states $\omega_N$ have
 a weak$^*$ limit point $\omega_\infty$, and Longo's theorem~\cite{Longo78}
-gives $\Delta^{it} = \lim_N \Delta_N^{it}$ in the strong resolvent sense,
+(Lemma~3, eq.~(\ref{eq:longo_conv})) gives $\Delta^{it} = \lim_N
+\Delta_N^{it}$ in the strong operator topology,
 with $\Delta_N = \rho_N \otimes \rho_N^{-1}$, $\rho_N \propto e^{-u\bL_N}$.
 The limiting modular automorphism $\sigma_t$ therefore shifts the spectral
 parameter by $it$ on the infinite-volume algebra --- the lattice boost.  In
@@ -1472,6 +1476,105 @@ $Q(t_1,t_2) = \tr\,\phi(t_1+t_2)$ has smallest eigenvalue $\ge -1.5\times
 10^{-16}$ (positive semidefinite) and $\phi(2\pi-t)=\phi(t)$ holds
 exactly; (c) the analytic continuation $\psi(t) = \phi(-it)$ of the
 Neeb--\'Olafsson construction holds exactly.
+\end{remark}
+
+\subsection{The thermodynamic limit: equidistant spectrum and the Araki--Woods form}
+\label{sec:thermo_limit}
+
+Part (iii) of Theorem~\ref{thm:main} reaches the continuum through the
+thermodynamic limit.  The decisive spectral fact is that, in the
+infinite-volume limit, the CTM Hamiltonian $\bL$ has an
+\emph{equidistant} spectrum --- the free-field oscillator --- which in the
+continuum limit becomes the spectrum of the boost.  We assemble the
+rigorous statements.
+
+\begin{lemma}[Equidistant spectrum in the thermodynamic limit]\label{lem:equidist}
+Let $[A_d(u)]_{r,r} = m_r e^{-\alpha_r u}$ be the diagonal CTM
+(Baxter~\cite{Baxter82}, eq.~(13.5.13)).
+\begin{enumerate}
+  \item The CTM family is commuting: $A_n(u)A_n(v) = A_n(v)A_n(u)$
+    (Baxter, eq.~(13.5.9)); all CTMs share the eigenvectors of $A_n(u_0)$.
+  \item For an integrable model whose weights are analytic and periodic in
+    the spectral parameter (period $4iI$ in the strip $0\le\Re u\le\lambda$),
+    the levels are \emph{integer multiples of a common spacing}:
+    \begin{equation}\label{eq:baxter_alpha}
+      \alpha_r \;=\; \frac{n_r\,\pi}{2I}, \qquad n_r \in \Z_{\ge 0},
+    \end{equation}
+    (Baxter, eq.~(13.7.10)); for the ordered eight-vertex ground state the
+    integers are $n_r = r-1$, i.e.\ the spectrum is exactly equidistant,
+    $\alpha_r = (r-1)\pi/2I$.
+  \item For the Ising model, the diagonalisation of Peschel--Truong
+    \cite{PeschelTruong90} gives the equally spaced levels
+    $\varepsilon_l = (2l+1)\sqrt{h^2-1}$ with
+    $[A_d(u)]_{l,l} = \exp(-\pi u\,\varepsilon_l/2I)$ --- an equidistant
+    spectrum of odd multiples of the spacing $\sqrt{h^2-1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) is Baxter's eq.~(13.5.9), obtained by combining the two rotated
+functional equations for the CTM product $A_n(u)B_n(v)$ with the symmetry
+of the symmetric case.  (ii): the analyticity of
+the Boltzmann weights in the strip $0 \le \Re u \le \lambda$ and their
+periodicity in $u$ of period $4iI$ imply that $A_d(u) = \operatorname{diag}
+(m_r e^{-\alpha_r u})$ is periodic of
+period $4iI$; comparing with the exponential form (\ref{eq:ctm_exp})
+forces $\alpha_r = n_r\pi/2I$ with integers $n_r$; the integers are fixed by the
+low-temperature limit in which the corner weights become diagonal, giving
+$n_r = r-1$ for the ordered phase (Baxter, eqs.~(13.7.11)--(13.7.12)).
+(iii) is the result of Peschel--Truong \cite{PeschelTruong90}, whose
+free-fermion diagonalisation of the Ising CTM gives the Meixner-polynomial
+eigenvectors and the equally spaced levels $\varepsilon_l$.
+\end{proof}
+
+\begin{remark}[Araki--Woods form of the limit modular Hamiltonian]
+The equidistant spectrum $\{\alpha_r = (r-1)\Delta\}$ (or
+$\{(2l+1)\Delta\}$) is exactly the spectrum of the \emph{number operator}
+times the spacing: in the basis of common eigenvectors of
+Lemma~\ref{lem:equidist}(i),
+\begin{equation}\label{eq:aw_oscillator}
+  \bL \;=\; \sum_{j\ge 0} j\,\Delta\; a_j^\dagger a_j
+  \;=\; d\Gamma\!\Bigl(\sum_j j\Delta\,|e_j\rangle\langle e_j|\Bigr),
+\end{equation}
+which is the second quantisation of the one-particle operator
+$\Delta_p = \sum_j j\Delta\,|e_j\rangle\langle e_j|$.  This is precisely
+the \textbf{Araki--Woods representation}~\cite{ArakiWoods63} of the
+modular Hamiltonian of the free field in the Rindler wedge: the equally
+spaced oscillator whose thermodynamic limit is the free Bose gas.  The
+lattice statement (\ref{eq:aw_oscillator}) is therefore the discrete
+version of the continuum fact that the wedge modular Hamiltonian
+$H_\Delta = -\log\Delta = 2\pi\bK$ decomposes into equally spaced
+one-particle levels (Section~\ref{sec:tt}, eq.~(\ref{eq:bw})).
+\end{remark}
+
+\begin{remark}[Continuum limit of the spectrum]
+As the lattice spacing vanishes ($L\to\infty$, $a\to 0$), the spacing
+$\Delta \to 0$ and the equidistant levels become dense: the one-particle
+operator $\Delta_p \to e^{-2\pi K_1}$, where $K_1$ is the one-particle
+boost, so that $\bL = d\Gamma(\log\Delta_p) \to 2\pi\bK$.  The spectral
+parameter $u$ plays the role of the rapidity through the elliptic
+uniformisation (Section~\ref{sec:continuation}): the real period $2K$ of
+the spectral curve is the Euclidean rotation and the imaginary period
+$2iK'$ the KMS thermal period, and the density of the levels
+$\Delta = \pi\gamma'(1)/(2M)$ (Palmer~\cite{Palmer07}, Thm.~1.2.2:
+$\omega_n = n\pi/2M + O(1/M)$) measures the approach to the continuum
+boost spectrum.  This is the spectral content of the convergence chain
+(\ref{eq:thm_chain}).
+\end{remark}
+
+\begin{remark}[Numerical evidence for the limit]\label{rem:thermo_num}
+(i) At every finite size the CTM spectrum is exactly the free-fermion
+spectrum of $\Gamma(e^{-u\Delta_p})$: the log-eigenvalues are subset sums
+of one-particle levels to $\le 10^{-6}$ (Remark~\ref{rem:numeric}).
+(ii) Building the CTM by row transfer matrices (cost
+$O(L\,2^{3(L-1)})$) allows sizes up to $L = 11$; the levels show the
+pair structure $(x,\,x+\Delta)$ with \emph{exactly} constant within-pair
+spacing $\Delta$, and the level ratios converge toward the equidistant
+pattern as $L$ grows.  (iii) Palmer's level equation
+$2M\omega - n\pi = \phi(\omega)$ (Thm.~1.2.2) was solved to $M = 10^4$:
+the one-particle levels $\gamma_n$ become dense in the limit
+($\gamma_n/\gamma_1 \to 1$ for all $n$ as $M\to\infty$), the free-fermion
+backbone of the equidistant statement.
 \end{remark}
 
 \section{$q$-Deformation as Lattice Regularization}

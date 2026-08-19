@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.3.8)  19 AUG 2026 20:25
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.3.8)  19 AUG 2026 20:34
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -727,7 +727,13 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 (./CTM_Modular_Paper.toc [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/enc/
-dvips/cm-super/cm-super-t1.enc}])
+dvips/cm-super/cm-super-t1.enc}]
+Overfull \hbox (4.64626pt too wide) in paragraph at lines 62--62
+ [][] [][][]\T1/cmr/m/n/12 The ther-mo-dy-namic limit: equidis-tant spec-trum a
+nd the Araki--Woods 
+ []
+
+)
 \tf@toc=\write5
 \openout5 = `CTM_Modular_Paper.toc'.
 
@@ -758,7 +764,7 @@ LaTeX Font Info:    Trying to load font information for U+euf on input line 330
 File: ueuf.fd 2013/01/14 v3.01 Euler Fraktur
 ) [7{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}] [8] [9] [10] 
 [11]
-Overfull \hbox (4.4096pt too wide) in paragraph at lines 636--646
+Overfull \hbox (4.4096pt too wide) in paragraph at lines 639--649
 \T1/cmr/m/n/12 where $[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 u; k\OT1/cmr/m/n/12 )
 $ \T1/cmr/m/n/12 is the Ja-co-bian sn-function of mod-u-lus $\OML/cmm/m/it/12 k
  \OT1/cmr/m/n/12 = 1\OML/cmm/m/it/12 =\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 s[]s[]\
@@ -769,18 +775,18 @@ trizes
 [12] [13] [14] [15]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 882.
+(hyperref)                removing `math shift' on input line 885.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\to' on input line 882.
+(hyperref)                removing `\to' on input line 885.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 882.
+(hyperref)                removing `math shift' on input line 885.
 
 [16] [17] [18] [19]
-Overfull \hbox (11.08122pt too wide) in paragraph at lines 1156--1162
+Overfull \hbox (11.08122pt too wide) in paragraph at lines 1159--1165
  []\T1/cmr/bx/n/12 Connection to the el-lip-tic dou-ble pe-ri-od-ic-ity.[] \T1/
 cmr/m/n/12 The el-lip-tic curve $\OML/cmm/m/it/12 E \OT1/cmr/m/n/12 = \U/msb/m/
 n/12 C\OML/cmm/m/it/12 =\OT1/cmr/m/n/12 (2\OML/cmm/m/it/12 K\U/msb/m/n/12 Z \OT
@@ -788,7 +794,7 @@ n/12 C\OML/cmm/m/it/12 =\OT1/cmr/m/n/12 (2\OML/cmm/m/it/12 K\U/msb/m/n/12 Z \OT
  []
 
 [20]
-Overfull \hbox (12.69275pt too wide) in paragraph at lines 1232--1248
+Overfull \hbox (12.69275pt too wide) in paragraph at lines 1235--1251
 \T1/cmr/m/n/12 (Section [][]3.3[][], eq. ([][]18[][])), and the CTM is its sec-
 ond quan-ti-sa-tion, $\OML/cmm/m/it/12 A\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 u\OT1
 /cmr/m/n/12 ) = \OML/cmm/m/it/12 ^^\\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 u\OT1/cmr
@@ -796,54 +802,59 @@ ond quan-ti-sa-tion, $\OML/cmm/m/it/12 A\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 u\OT1
  []
 
 [21] [22]
-Overfull \hbox (32.76205pt too wide) detected at line 1365
+Overfull \hbox (32.76205pt too wide) detected at line 1369
 []
  []
 
-[23]
+[23] [24]
+Overfull \hbox (16.10797pt too wide) in paragraph at lines 1495--1497
+[]\T1/cmr/m/it/12 The CTM fam-ily is com-mut-ing: $\OML/cmm/m/it/12 A[]\OT1/cmr
+/m/n/12 (\OML/cmm/m/it/12 u\OT1/cmr/m/n/12 )\OML/cmm/m/it/12 A[]\OT1/cmr/m/n/12
+ (\OML/cmm/m/it/12 v\OT1/cmr/m/n/12 ) = \OML/cmm/m/it/12 A[]\OT1/cmr/m/n/12 (\O
+ML/cmm/m/it/12 v\OT1/cmr/m/n/12 )\OML/cmm/m/it/12 A[]\OT1/cmr/m/n/12 (\OML/cmm/
+m/it/12 u\OT1/cmr/m/n/12 )$ \T1/cmr/m/it/12 (Bax-ter, eq. (13.5.9));
+ []
+
+[25]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1477.
+(hyperref)                removing `math shift' on input line 1580.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1477.
+(hyperref)                removing `math shift' on input line 1580.
 
-[24] [25] [26] [27] [28]
+[26] [27] [28] [29]
 LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 1
-729.
-
-(/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
+832.
+ (/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
 File: t1cmtt.fd 2023/04/13 v2.5m Standard LaTeX font definitions
 )
-Underfull \hbox (badness 1194) in paragraph at lines 1750--1755
+[30]
+Underfull \hbox (badness 1194) in paragraph at lines 1853--1858
 []\T1/cmr/m/n/12 C. Gómez, M. Ruiz-Altaba, and G. Sierra, \T1/cmr/m/it/12 Quan-
 tum Groups in Two-
  []
 
-[29]
-Underfull \hbox (badness 1270) in paragraph at lines 1810--1813
+
+Underfull \hbox (badness 1270) in paragraph at lines 1913--1916
 []\T1/cmr/m/n/12 K.-H. Neeb and G. Ólaf-s-son, \T1/cmr/m/it/12 Re-flec-tion pos
 -i-tiv-ity for the cir-cle group\T1/cmr/m/n/12 ,
  []
 
-[30] [31] (./CTM_Modular_Paper.aux)
+[31] [32] (./CTM_Modular_Paper.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
 Package rerunfilecheck Info: File `CTM_Modular_Paper.out' has not changed.
-(rerunfilecheck)             Checksum: F33117FFBA55148481C5816447BBFDC0;9888.
+(rerunfilecheck)             Checksum: DE94D1E473A8EE50A32140F40AFB3482;10323.
  ) 
 Here is how much of TeX's memory you used:
- 22083 strings out of 476033
- 402183 string characters out of 5791516
+ 22102 strings out of 476033
+ 402424 string characters out of 5791516
  1942975 words of memory out of 5000000
- 43491 multiletter control sequences out of 15000+600000
+ 43498 multiletter control sequences out of 15000+600000
  585246 words of font info for 114 fonts, out of 8000000 for 9000
  87 hyphenation exceptions out of 8191
  102i,19n,107p,554b,779s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -874,10 +885,10 @@ e1/public/cm-super/sfrm1095.pfb></usr/share/texmf/fonts/type1/public/cm-super/s
 frm1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1440.pfb></usr/sh
 are/texmf/fonts/type1/public/cm-super/sfti1200.pfb></usr/share/texmf/fonts/type
 1/public/cm-super/sftt1200.pfb>
-Output written on CTM_Modular_Paper.pdf (31 pages, 645021 bytes).
+Output written on CTM_Modular_Paper.pdf (32 pages, 656015 bytes).
 PDF statistics:
- 909 PDF objects out of 1000 (max. 8388607)
- 804 compressed objects within 9 object streams
- 232 named destinations out of 1000 (max. 500000)
- 349 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 946 PDF objects out of 1000 (max. 8388607)
+ 840 compressed objects within 9 object streams
+ 244 named destinations out of 1000 (max. 500000)
+ 357 words of extra memory for PDF output out of 10000 (max. 10000000)
 

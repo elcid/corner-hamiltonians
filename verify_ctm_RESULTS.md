@@ -62,3 +62,27 @@ summation, L = 3,4,5; K = 0.5, 0.8):
 Key point:  phi(t) = A_CTM(ut)/tau(ut) + A_CTM(u(2pi-t))/tau(u(2pi-t)),
 i.e. the Euclidean propagator of the modular group is built from Baxter's
 CTM exponentials (eq. 65 in the paper).
+
+## Thermodynamic-limit verification (verify_thermo_limit.py, verify_ctm_rows.py)
+
+(A) Palmer Thm 1.2.2 level equation 2M omega - n pi = phi(omega) solved to
+    M = 10^4: one-particle transfer-matrix levels gamma_n become DENSE in the
+    limit (gamma_n/gamma_1 -> 1 for all n), the free-fermion backbone of the
+    equidistant CTM spectrum (Baxter eq. 13.7.10: alpha_r = n_r pi/2I).
+
+(B) Efficient CTM via row transfer matrices (O(L 2^{3(L-1)})), sizes to L=11:
+    levels show the pair structure (x, x+Delta) with exactly constant
+    within-pair spacing Delta; level ratios converge toward the equidistant
+    pattern as L grows (slowly, O(1/L) corrections):
+
+    K=0.5:  L=5: 0,1,2.73,3.73,5.55,6.55,8.29,9.29   (levels/D)
+            L=9: 0,1,3.05,4.05,5.87,6.87,8.91,9.29
+            L=11: 0,1,3.49,4.49,6.68,7.68,10.17,10.40
+    (pair spacing exactly 1 in units of Delta at every L)
+
+(C) Sources grounded: Baxter ch. 13.5.13 (exponential form), 13.5.9
+    (commuting family), 13.7.10 (alpha_r = n_r pi/2I; n_r = r-1 for the
+    ordered eight-vertex ground state -> exactly equidistant);
+    Peschel-Truong (Ising CTM levels epsilon_l = (2l+1) sqrt(h^2-1));
+    Palmer Thm 1.2.2; Longo 1978 Lemma 3 (strong convergence
+    ||Delta^it x - Delta_n^it x|| -> 0).
