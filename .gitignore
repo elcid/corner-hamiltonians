@@ -1,0 +1,10 @@
+# Reference papers, books and scanned pages are kept locally (see CTM/) and are
+# not part of the repository.  PDFs are local-only as a rule; force-add a
+# specific file with `git add -f <path>` if it must be versioned.
+CTM/
+*.pdf
+
+# Python bytecode caches.  Note: LaTeX build artifacts (*.aux, *.log, *.out,
+# *.toc, *.fls, *.fdb_latexmk, *.blg) are deliberately NOT listed here yet --
+# 33 of them are already tracked, so ignoring them would hide the cleanup.
+__pycache__/
