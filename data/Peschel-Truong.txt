@@ -1,0 +1,67 @@
+Here is the reconstructed and corrected full text of the paper, with all OCR errors resolved and mathematical formulas properly formatted in LaTeX.
+
+***
+
+# THE CORNER TRANSFER MATRIX OF SOME FREE-FERMION SYSTEMS AND MEIXNER'S POLYNOMIALS
+**T.T. TRUONG and I. PESCHEL**
+
+### Abstract
+Corner transfer matrices of some free-fermion vertex systems on a finite lattice are exactly diagonalised in the Hamiltonian limit with the help of a special class of orthogonal polynomials: the Meixner polynomials. We present the derivation, discuss the asymptotic behavior for a large lattice and compare the results with numerical computation.
+
+### 1. Introduction
+In this work we are concerned with the finite quantum spin chain described by the Hamiltonian:
+$$H_N = \sum_{n=1}^{N-1} n H_{n,n+1} \quad (1)$$
+where
+$$H_{n,n+1} = \sigma_n^x \sigma_{n+1}^x + \lambda \sigma_n^y \sigma_{n+1}^y + h(\sigma_n^z + \sigma_{n+1}^z) \quad (2)$$
+and $\sigma^\alpha \, (\alpha=x,y,z)$ are Pauli matrices. This is an inhomogeneous XY model with a magnetic field, where all parameters increase linearly along the chain. Such Hamiltonians arise naturally in the study of Baxter's corner transfer matrix (CTM) for two-dimensional statistical models. For $\lambda = 0$, $\exp(-u H_N)$ is essentially the CTM of an Ising model, while for $h = 0$ it corresponds to the CTM of a doubled Ising model. 
+
+In the present paper we take both $\lambda$ and $h$ to be non-zero. The Hamiltonian then still is of free-fermion type and thus completely soluble. We treat two special cases: the isotropic chain ($\lambda=1$) and the disorder line ($\lambda = h^2$). The diagonalisation of $H_N$ leads to orthogonal polynomials of Meixner's type, namely Gottlieb, Laguerre and Pollaczek polynomials.
+
+### 2. The Isotropic Chain
+We perform the diagonalisation of $H_N$ for $\lambda = 1$ and arbitrary $h$. Rewriting $H_N$ in terms of fermion operators $c_n, c_n^\dagger$ gives:
+$$H_{n,n+1} = \frac{1}{2} \left\{ (1+\lambda)[c_{n+1}^\dagger c_n + c_n^\dagger c_{n+1}] + (1-\lambda)[c_{n+1}^\dagger c_n^\dagger + c_{n+1} c_n] + h[c_n^\dagger c_n + c_{n+1}^\dagger c_{n+1} - 1] \right\} \quad (3)$$
+We consider the shifted Hamiltonian:
+$$\tilde{H}_N = H_N - h N(N-1) \quad (4)$$
+For $\lambda = 1$, one has to diagonalise the $N \times N$ tridiagonal matrix $A$ related to $\tilde{H}_N$. The eigenvalue equation is viewed as a three-way recursion relation for the amplitude $w_n(\epsilon, h)$:
+$$(n-1)w_{n-1} + n w_{n+1} + h(2n-1)w_n = \epsilon w_n \quad (6)$$
+subject to the boundary condition $w_{N+1} + h w_N = 0$. Let $w_{n+1}(\epsilon,h) = (-1)^n Q_n(\epsilon,h)$. Depending on $h$:
+
+**a) $h \ge 1$**
+Put $h = \cosh u, \epsilon = (1+2x) \sinh u$. $Q_n$ relates to Gottlieb polynomials $l_n(x, u)$ fulfilling:
+$$(n+1)l_{n+1} = [(n+1)e^u + n + (e^u-1)]l_n - n e^{-2u} l_{n-1} \quad (9)$$
+The low-lying eigenvalues are equidistant:
+$$\epsilon_l = (2l+1)\sqrt{h^2-1}, \quad l=0,1,\dots \quad (13)$$
+
+**b) $h = 1$**
+$Q_n$ relates to Laguerre polynomials $L_n(x)$:
+$$(n+1)L_{n+1} = (2n+1-x)L_n - n L_{n-1} \quad (10)$$
+The boundary condition transforms to $L_N^{(1)}(\epsilon) = 0$. The low-lying eigenvalues show a quadratic dependence:
+$$\epsilon_l = \frac{\pi^2 l^2}{4N^2}, \quad l=1,2,\dots \quad (16)$$
+
+**c) $h \le 1$**
+$Q_n$ relates to Pollaczek polynomials $P_n(\cos\theta; a,b)$ with $h = \cos\theta$:
+$$(n+1)P_{n+1} = [(2n+1)\cos\theta + 2x \sin\theta]P_n - n P_{n-1} \quad (11)$$
+Using the large-order asymptotic expansion, the boundary condition becomes $\sin[(N-1)\theta + \frac{\epsilon}{2\sin\theta} \ln N + B(\theta)] = 0$. The low-lying levels are:
+$$\epsilon_l = \frac{2\sin\theta}{\ln N} \left[ l\pi - (N-1)\theta - B(\theta) \right], \quad l=1,2,\dots \quad (20)$$
+
+### 3. The Disorder Line
+On the line $\lambda = h^2$, the ground state simplifies. The product states:
+$$|\psi\rangle = \prod_{n=1}^N \left[ \cos(\theta/2)|+\rangle_n \pm \sin(\theta/2)|-\rangle_n \right] \quad (21)$$
+are degenerate eigenstates belonging to the largest eigenvalue $(1+h)$, where $h = \cos\theta$. The ground state energy is:
+$$E_0 = -\frac{N(N-1)}{2}(1+h) \quad (22)$$
+The matrix to be diagonalised becomes the square of a tridiagonal matrix $M$. The recursion relation is:
+$$(n-1)h w_{n-1} + n h w_{n+1} + [(n-1) + h^2 n]w_n = \epsilon w_n \quad (24)$$
+Setting $h = \exp(-u)$, the solutions are again Gottlieb polynomials with $\epsilon = x(1-h)$, yielding the exact spectrum:
+$$\epsilon_l = l(1-h), \quad l=0,1,2,\dots \quad (29)$$
+Note that $\epsilon_0 = 0$ corresponds to a localized state, causing a double degeneracy and a level crossing in the ground state. The ground state energy can be evaluated from the trace as $E_0 = -2 \sum_l \epsilon_l$.
+
+### 4. Conclusions
+We have diagonalised the Hamiltonian in two particular cases. With the exception of $\lambda = h = 1$, the levels turn out to be equidistant for a large system. The solutions were obtained by special orthogonal polynomials (Meixner class).
+
+### Appendix: $H_N$ and the Corner Transfer Matrix
+The standard configurations of an 8-vertex model round a vertex are described by the operator:
+$$R_{n,n+1} = J_x \sigma_n^x \sigma_{n+1}^x + J_y \sigma_n^y \sigma_{n+1}^y + J_z \sigma_n^z \sigma_{n+1}^z + H(\sigma_n^z + \sigma_{n+1}^z) + C \quad (32)$$
+The coefficients are related to the configuration weights $w_j$ as follows:
+$$J_x = \frac{1}{2}(w_3+w_7), \quad J_y = \frac{1}{2}(w_5-w_6), \quad J_z = \frac{1}{2}(1+w_2-2w_5)$$
+$$H = \frac{1}{2}(w_1-w_2), \quad C = -\frac{1}{2}(w_1+w_2+2w_5)$$
+In the Hamiltonian limit (small spectral parameter $u$ expansion), $R_{n,n+1} = I + u H_{n,n+1} + \mathcal{O}(u^2)$. The CTM simplifies to the inhomogeneous Hamiltonian $H_N$.

@@ -1,0 +1,520 @@
+
+== PAGE 01 ==
+
+International Journal of Modern Physics B, Vol. 4, No. 5 (1990) 895 —905
+© World Scientific Publishing Company
+
+THE CORNER TRANSFER MATRIX OF SOME
+FREE-FERMION SYSTEMS AND MEIXNER’S
+POLYNOMIALS
+
+T.T. TRUONG and I. PESCHEL
+
+Fachbereich Physik, Freie Universitat Berlin, Arnimallee 14, D-1000 Berlin 38,
+West-Germany.
+
+Corner transfer matrices of some free-fermion vertex systems on a finite lattice,
+are exactly diagonalised in the Hamiltonian limit with the help of a special class
+of orthogonal polynomials: the Meixner polynomials. We present the derivation,
+
+discuss the asymptotic behavior for a large lattice and compare the results with
+numerical computation.
+
+1. . Introduction
+
+In this work we are concerned with the finite quantum spin chain described by the
+Hamiltonian:
+
+N-1
+Hy = —- ar Wnt (1)
+n=1
+where
+Hamer = 080%, + odor, + h(x + o%41) (2)
+
+and of(a = x,y,z) are Pauli matrices. This is an inhomogeneous XY model with a
+magnetic field, where all parameters increase linearly along the chain. Such Hamil-
+tonians arise naturally in the study of Baxter’s corner tranfer matrix (CTM) for
+two-dimensional statistical models. For \ = 0,exp(—uHwy),u being a constant, is
+essentially the CTM of an Ising model, while for h = 0 it corresponds to the CTM
+of a doubled Ising model [1,2]. Previous studies have been done mostly on infinite
+systems, but recently systems of finite size also have been treated [2]. They are of
+particular interest at the critical point where conformal invariance predicts the stuc-
+ture of the low-lying eigenvalues of Hy [3]. In the two cases mentioned, we found
+that Hy can be diagonalised with the help of special polynomials, namely the Carlitz
+polynomials. The eigenvalues of Hy are then related to the zeros of these polyno-
+mials. The characteristic feature is that the low-lying levels are equidistant for large
+systems (i.e. N — oo), confirming a theorem established long ago by Baxter [4].
+
+In the present paper we take both \ and h to be non-zero. The Hamiltonian then
+still is of free-fermion type and thus completely soluble, but it exhibits some new
+
+195
+
+== PAGE 02 ==
+
+896 T. T. Truong & I. Peschel
+
+features. It can be related to the CTM of an eight-vertex model with an electric field
+proportional to h. This connection is outlined in the appendix.
+
+Here we shall treat two special cases. The first is the isotropic chain (\ = 1) which
+is critical for |h| < 1 and shows a band filling and a Fermi velocity depending on h
+in the homogeneous case. We will find the analogous phenomena here. The second
+is the so-called disorder line for \ = h?. This line arises from a particular interplay
+between the anisotropy parameter \ and the field h. In the homogeneous chain,
+it separates the oscillatory and non-oscillatory regimes of the spatial spin correlation
+functions [5]. Moreover, on this line the solution simplifies remarkably and we shall see’
+that this feature carries over to the inhomogeneous chain. The diagonalisation of Hy
+is relatively easy in both cases and requires no use of elliptic functions. We find that
+it leads to orthogonal polynomials of Meixner’s type namely Gottlieb, Laguerre and
+Pollaczek polynomials. The resulting eigenvalues of Hy are discussed and illustrated
+by numerical calculations. On the critical line, the predictions of conformal invariance
+are verified.
+
+2. The Isotropic Chain
+
+In this section we perform the diagonalisation of Hy for \ = 1 and arbitrary h,
+thereby generalising a previous work [6]. The method is to rewrite Hy in terms of
+fermion operators cf ,c, which gives:
+
+Hei = 2{(1+A)[eh ener + hyren) + (1 — AMR ar + ents Onl
++ Alen en + Chanter — LU} (3)
+
+In the following we consider:
+— 1
+Ay = btw ~ ANN 1)] ()
+
+and denote its single-fermion eigenvalues by e«. Without loss of generality we will
+assume h > 0.
+
+For \ = 1 only the ctc-terms remain and one has just to diagonalise the N x N
+tridiagonal matrix A related to Hy:
+
+od Bigs Bs ag 0
+
+Lore 2 0 0
+
+0 2 5h 0 0
+
+oi? (5)
+0 . (2N-3)h (N—-1)
+
+0. ee NY (Nae
+It is useful to view the eigenvalue equation
+
+(n —1)}n-a + nvngi + h(2n — dn = evn (6)
+
+196
+
+
+== PAGE 03 ==
+
+Free-Fermion Systems & Meixner’s Polynomials 897
+
+as a three-way recursion relation for the amplitude #,(e,h), subject to the boundary
+condition:
+
+nti + hw =0 (7)
+This condition follows from the last of the equations and selects the eigenvalues
+EeE= €1,1 = Peeicc gine
+A recursion of this type suggests that 7, is essentially an orthogonal polynomial [7]
+and this is indeed the case. Let
+
+nti (€,h) =(—1)"Qnle,h), n20 (8)
+
+Depending on the value of h, we have the following cases:
+a)h>1
+Put h =coshy,e = (1+ 2z) sinh p, Qn(e,h) = e™,(x, uw). Then 1, fulfills:
+
+(n+1)Ing1 = [(n + 1)?" +n 4+ (74 —1)]l, — ne" Ins. (9)
+
+This is the recursion relation of the Gottlieb polynomials [8].
+jefe tl
+With z = €,Qn(e, h) = Ln(x) one finds:
+
+(n+1)LQnp1 = (2n+1—c2)L, —nLn4 (10)
+
+which defines the Laguerre polynomials [9].
+Chad
+With h = cos,Q,(¢, h) = P, (a, 0) one has
+
+(n+ 1)Pryi = [(2n — 1) cos 6 + 2z sin O|P, — nPp-1 (11)
+
+which is the definition of the Pollaczek polynomials [10].
+
+All three types of polynomials belong to Meixner’s class [11] and have been studied
+in detail in the cited literature. What we need here are the expressions for large n
+which allow us to determine the eigenvalues ¢, for a large but finite system. This
+gives the following results:
+
+a)h>1
+
+The Gottlieb polynomials have the asymptotic form, valid for bounded z [8]
+
+r(1+2)
+
+In(z,) = (-1)"G + 2ujit+2) NIT(1 + ¢ — N)
+
+(12)
+
+Thus J, has zeros at the integer values z = x; = | > 0. At these points also (7) is
+fulfilled, so the low-lying eigenvalues are:
+
+ep=(2l+1)V—1, 1=0,1,... (13)
+
+The ¢; are therefore equidistant with a spacing dependent on h. The values in (13)
+can be easily checked by diagonalising numerically the matrix A. Results for a chain
+
+197
+
+== PAGE 04 ==
+
+898 T. T. Truong & I. Peschel
+
+10 :
+be 7
+
+7 x
+a) ees Sani ee rsa antiga pas f l
+Ee SE a fe 8 Pau a ik as
+
+oe a,
+Figure 1. Smallest eigenvalues €; of Hy in the tsotropic case, A = 1, for a chain of 20 sites.
+
+The eigenvalues are numbered according to their magnitude. The curves are guides for the
+eye.
+
+of N = 20 sites are shown in Fig. 1. Note that at higher values of ¢ there is a break
+in the curves coming from the reduced field (i.e.(N — 1)h instead of (2N — 1)h) at
+the right end of the chain.
+
+bye
+
+Using the properties of the Laguerre polynomials [9], equation (7) can be trans-
+formed into the equivalent condition:
+
+eLY .(c) =0 (14)
+
+where L® is a generalised Laguerre polynomial [9]. One solution is the zero mode
+€, = 0 with the amplitude w,41 = (—1)". The other solutions may obtained from
+Fejer’s formula for LY) (x), (see p.233 of [12])
+
+LO) (2) ~ Vret a? 74 cos[2V Na — > = : (15)
+
+198
+
+
+== PAGE 05 ==
+
+. Free-Fermion Systems & Meixner’s Polynomials 899
+
+The corresponding low-lying eigenvalues are given by:
+
+wot Py 1=1,2,.0. (16)
+
+They have an unusual quadratic dependence on I. This is also seen in numerical
+calculations (see Fig. 1).
+
+chh = 1
+
+To obtain the necessary asymptotic expression we reexpress 7,4; in terms of
+another class of Pollaczek polynomials: the P,,(cos 6; a, b) [13] for which a large order
+(n — oo) expansion has been readily worked out by G. Szego [14]. Note however that
+his work [12] uses the original parameters a and 6 of Pollaczek [13] but (1.7) of his
+appendix in [12] fails to be consistent with the rest of the text. In any case we have
+
+Ej =
+
+P, cos 0; a,b elias woe Seah, N+ B(0 17
+VN 2sin 0
+
+where A(@) and B(@) are known functions of 6 independent of N. The passage to the
+P,,(cos 0; a, b) is given by (4.4) in the appendix of [12]:
+
+€
+
+Wa = (-1)"Pa( seg, 0) = (—1)"P, (cos 4,8) (18)
+with «€ = —(acos4+6). Inspection shows that one may choose a > |6| for € as required
+
+by the definition of P,. Then the boundary condition (7) is asymptotically equivalent
+to:
+
+sin[(N —1)6 ae ey | ca In N + B(A)] = 0 (19)
+The low-lying levels are then:
+2sin 0
+oe Taw lt — (N — 1/8 — B(8)] bad 2 etx s (20)
+
+This formula contains two features which are also apparent in the curves of Fig. 1.
+Firstly, the whole spectrum is shifted (via the term (N —1)6) if one changes h = cos 0.
+This is analogous to the shift of the cosine band of eigenvalues e(q) = 4 say )+2h in
+the homogeneous chain. Secondly, the level spacing for small ¢ is Ae = 24 V1 — 1?,
+it changes also with the field. The factor 1 — h? is precisely ec oportanel to ts
+Fermi velocity in the homogeneous case. Dividing it out, one obtains from (20) the
+conformal result [3]. One can also check this by numerical calculations but one has
+to use much larger systems or modified chains with some sites on the left end cut-off
+eS]
+
+A last remark on this case concerns the filling of the negative energy levels in the
+construction of the ground state and the excited states. Depending on the strength
+of the field h, the magnitude of the first excited state may be less, equal or larger
+than the Ae spacing. Thus by manipulating h one may bring the excited states to
+the zero level each time generating a double degeneracy of the spectrum.
+
+199
+
+== PAGE 06 ==
+
+900 T. T. Truong & I. Peschel
+
+3. The Disorder Line
+
+The special role of the line \ = h? was first noted by E. Barouch and B. McCoy [5]
+in their study of the homogeneous spin chain. They found that for 4 > h? the
+correlation functions oscillate while for \ < h? they are monotonic. At A = h? they
+become constant, for example < o70%, >= (1—h?). Such a phenomenon occurs also in
+the triangular Ising model and the corresponding line was called by J. Stephenson [16]
+a disorder line. Both problems are esentially the same and there is also a connection
+to Glauber’s kinetic Ising model [17]. Disorder lines have been found and studied in
+various systems (see [18] for the latest works on disorder lines.).
+
+A typical feature of these lines is the simple structure of the ground state. In our
+case, it was noted previously [17] that the product states:
+
+n+1
+
+|) = [Tleos $+)s sin $1) (21)
+
+are degenerate eigenstates of Hnnti for \ = h? < 1 belonging to the largest eigenvalue
+
+(1+ 47). Here h = cos@ and |+); are the eigenfunctions of 07. The spins in (21) are
+
+parallel and form an angle @ with the z-axis in the xz-plane. Extending the product
+
+over all sites, one obtains two states which are the ground states of Hy (and also for
+its homogeneous counterpart). The resulting ground state energy is:
+
+aa +) (22)
+
+A simple ground state does not imply that the whole problem is simple, but here
+
+it is the case. If one seeks to diagonalise Hy by the standard procedure [19] one
+
+has to find the eigenvalues <? of an N x N matrix (A — B)(A +B). In general this
+
+matrix is a pentadiagonal matrix and quite complicated. However on the line \ = h’,
+it turns out to be the square of the following tridiagonal matrix M:
+
+h? h 0 tee 0 0
+hac ARR, DA 0 0
+2h he) as 0 0
+a ees | , (23)
+gong 0 s+ (N—2)4(N—1)? (N-J)h
+7 eaty ee (N —1)h (N —1)
+
+We remark that the same feature exists in the homogeneous chain. The associated
+recursion relation for the components 7, of the eigenvectors is:
+
+(rn —1)hyna + nhogr + [(n — 1) + nbn = edn (24)
+
+with the boundary condition:
+
+bnyi t hyn =0 ~ (25)
+
+
+== PAGE 07 ==
+
+Free-Fermion Systems & Meixner’s Polynomials 901
+
+10- fi
+
+Oe pepe
+
+Figure 2. Smallest eigenvalues €; of Hy on the disorder line, \ = h? for a chain of 20 sites.
+The curves are guides for the eye.
+
+Since we can map the case h > 1 onto the case h < 1 by factorising out h in Hy and
+exchanging the réles of 07 with o¥ we can choose h = exp(—y) with py > 0 and set
+
+Ynt1 = (—1)"e™l,(z, 1) (26)
+Thus ~, is given by the Gottlieb polynomials of Sect. 2 with the relation:
+e = 2(1—/h?) (27)
+The eigenvalues €; are determined by the equation
+ly (x, p) = &¥lw-1(2, 1) (28)
+which for large N using (12) yields the spectrum:
+esti ewy T=O,17.- (29)
+
+This can be easily seen in numerical calculations. In Fig. 2 we have illustrated the
+situation for a chain of 20 sites. One observes that for fixed N, the linear region
+of the spectrum becomes smaller with increasing h. Equation (29) shows that one
+eigenvalue €) is zero. This is exactly true for all N. The eigenvector in this case
+is given by tny1 = (—h)”, ie. its corresponds to a localised state. Because of this
+
+201
+
+== PAGE 08 ==
+
+902 T.T. Truong & I. Peschel
+
+fact, all eigenstates of Hy and in particular the ground state, are at least doubly
+degenerate. Thus there is a level crossing in the ground state on the disorder line.
+We also see that all eigenvalues are positive. Therefore in the ground state all single
+particle levels are occupied and one obtains the ground state energy as
+
+= oe (30)
+!
+
+This can be evaluated from the trace of the matrix M without the knowledge of the
+individual e; and one recovers exactly the result of (22) in this way.
+Finally we would like to point out that the matrix M can be associated with a
+Hamiltonian of the form:
+N-1
+Hn = 9S nfoto%,, totot,, tho +h“ o7,,] (31)
+
+n=1
+
+corresponding to an isotropic spin chain. There may be a direct way of relating the
+original Hamiltonian to this one on the disorder line.
+
+4. Conclusions
+
+We have diagonalised the Hamiltonian (1) in two particular cases and found its low-
+lying eigenvalues. With the exception of \ = h = 1, which is at the end point of a
+critical line, the levels turn out to be equidistant for a large system, as found previ-
+ously in other cases. The solutions were obtained by special orthogonal polynomials.
+In Fig. 3 we have collected all the cases solved so far and indicated the correspond-
+ing polynomials. It is also possible to treat the problem for arbitrary A and h, but
+this leads to elliptic functions and will be deferred to a future work. There are two
+other interesting open points. One is the possible connection of Hy to the CTM of a
+triangular Ising model. This is strongly suggested by the appearance of the disorder
+line in Hy. The other is the calculation of the ground state energy Ho. We have seen
+that it is easy to obtain it on the disorder line, but an analytical calculation on the
+critical line would be more relevant in view of the conformal predictions.
+
+Appendix: Hy and the Corner Transfer Matrix
+
+The standard configurations of an 8-vertex model round a vertex (see Fig. 4) may be
+described conveniently by the operator Rant [20]:
+
+Rami = Jeo%0%,, + Jyotots, + Jeon Or + Alon + On) + C.
+
+Its matrix elements are labelled by the two sets of variables on,0n41 and igs Tat
+as shown in Fig. 4. The coefficients J;,Jy,Jz,H and C are related to the set of
+configuration weights w;,j =1,...,8 where ws = uy, Ws = ue, W7 = We, as follows:
+
+1 i
+lees gles + wz), Jy = 5 (Ws —ur), J,= ie + w, — 2us),
+
+202
+
+
+== PAGE 09 ==
+
+Free-Fermion Systems & Meixner’s Polynomials 903
+
+POLLACZEK— GOTTLIEB
+
+1.0
+LAGUERRE
+
+CARLITZ
+f
+
+= GOTTLIEB
+
+——
+0 T
+
+0 1.0
+
+K—
+
+Figure 3. Parameter space of the Hamiltonian Hy. Indicated are the polynomials which
+occur in the solution on various special lines.
+
+Figure 4, The wedge-shaped portion of an eight-vertex model which gives rise to the Corner
+Transfer Matrix connected with the Hamiltonian Hy. Nearby an individual vextex is also
+shown.
+
+== PAGE 10 ==
+
+904 T. T. Truong & I. Peschel
+
+1 1 :
+H = 5(u1 — 4»), C= Fler + 2 + 2s)
+
+For simplicity we shall argue first with a 6-vertex free fermion system in a field
+defined by the canonical parametrisation: u, = cos ue™™*,u, = cosue?“*u, =
+sin u,ws = 1,w,; = 0. We consider now the so-called Hamiltonian limit which corre-
+sponds here to a small u expansion; we obtain:
+
+Rani =I+ Oa beget ates
+
+Now a Corner Transfer Matrix V is built up by a product of Rr operators
+anchored at the sites of a triangular array shown in Fig. 4. Its structure is thus quite
+complicated, however at small u it simplifies greatly because one collects only terms
+linear in u and obtains precisely the Hy with \ = 1, (it is easy to see that the factor
+nin Hy is simply the number of times Hpi occurs“vertically” in this limit).
+
+Finally in going to an 8-vertex free fermion model in a field one needs an elliptic
+parametrisation [21]. But in the end only an anisotropy between o707,, and o%o4,,
+emerges and this may be absorbed in a factor A as originally writen down.
+
+Acknowledgments
+
+One of the author (T.T.) would like to thank B. Davies and the participants of the
+Workshop on Conformal Invariance, the Yang-Baxter equations and Integrability in
+Canberra for discussions.
+
+References
+
+1. B. Davies, Physica A154 (1988) 1.
+2. T.T. Truong and I. Peschel, Zeit.f.Phys. B75 (1989) 119.
+3. I. Peschel and T.T. Truong, Zeit.f.Phys. B69 (1987) 385.
+
+4. R.J. Baxter in “Fundamental Problems in Statistical Mechanics V” Ed. by E.G.D.
+Cohen, North-holland Publishing Co., Amsterdam (1980)
+
+5. E. Barouch and B. Mc Coy, Phys.Rev A3 (1971) 786.
+6. T.T. Truong and I. Peschel, J.Phys.:Math.Gen. A21 (1988) L 1029.
+
+7. T.S. Chihara, “An Introduction to Orthogonal Polynomials”, Gordon and Breach,
+New York (1978)
+
+8. M. Gottlieb, Amer.J.Math. 60 (1938) 453.
+
+204
+
+
+== PAGE 11 ==
+
+905 T. T. Truong & I. Peschel
+
+9. E.D. Rainville, “Special Functions” chap.12, The Macmillan Company, New york
+(1960)
+
+10. F. Pollaczek, Compt. Rend.Acad.Sci.Paris 230 (1950) 1563.
+11. J. Meixner, J.London Math.Soc. 9 (1934) 6.
+
+12. G. Szegd, “Orthogonal Polynomials”, Amer.Math.Soc. Collog. Publications 23
+(1959) pp.233.
+
+13. F. Pollaczek, Compt. Rend. Acad.Sci.Paris 228 (1949) 1363.
+
+14. G. Szegé, Proc. Amer.Math.Soc. 1 (1950) 731.
+
+15. I. Peschel, J.Phys.:Math.Gen A21 (1988) L185.
+
+16. J. Stephenson, J.Math, Phys. 11 (1970) 420.
+
+17. I. Peschel and V. Emery, Zeit.f.Phys. B43 (1981) 241.
+
+18. M.T. Batchelor and J.M.J. van Leeuwen, Physica A 154 (1989) 365.
+19. E.H. Lieb, T. Schultz and D. Mattis, Ann.Phys.(N.Y.) 16 (1961) 407.
+20. I. Peschel and F. Rys, Phys.Lett. 91A (1982) 187.
+
+21. B. Felderhof, Physica 66 (1973) 279.
+
+205
+
+== PAGE 12 ==
+
