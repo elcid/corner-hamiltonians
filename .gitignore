@@ -8,3 +8,8 @@ CTM/
 # *.toc, *.fls, *.fdb_latexmk, *.blg) are deliberately NOT listed here yet --
 # 33 of them are already tracked, so ignoring them would hide the cleanup.
 __pycache__/
+
+# Local agent and Obsidian vault state (not repository content).
+.codewhale/
+.obsidian/
+.trash/
