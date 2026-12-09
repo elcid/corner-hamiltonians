@@ -991,7 +991,7 @@ insensitive to this rescaling up to an overall factor.
 \begin{remark}[Exact finite-size verification]\label{rem:numeric}
 The spectral content of part (i) is directly verifiable: for the Ising CTM on
 small $L\times L$ quadrants, built by exact Boltzmann summation, the
-log-eigenvalues are, to numerical precision ($\le4\times10^{-6}$ over the tested
+log-eigenvalues are, to numerical precision ($\le7\times10^{-6}$ over the tested
 range $K\le0.8$, $L\le6$), subset sums of a set
 of single-particle levels $\{w_j\}$ --- precisely the spectrum of
 $\Gamma(e^{-u\Delta_p})$ --- with an exactly constant within-pair spacing.  This
@@ -1121,10 +1121,12 @@ operators.
 For the Ising CTM on $L\times L$ quadrants ($L=3,4,5$; $K=0.5,0.8$), built by
 exact Boltzmann summation, the identities of Lemmas~\ref{lem:kms} and
 \ref{lem:er} hold to machine precision: the KMS identity (\ref{eq:kms_ctm})
-with relative error $\le1.7\times10^{-15}$ at $L=4$, $K=0.5$ (over the wider
-grid of the earlier run, $\le6.5\times10^{-15}$);
-the reflection-positivity kernel $Q(t_1,t_2)=\tr\,\phi(t_1+t_2)$ with smallest
-eigenvalue $\ge-1.5\times10^{-16}$; and $\phi(2\pi-t)=\phi(t)$ exactly.
+with relative error $\le3.5\times10^{-15}$ at $L=4$, $K=0.5$ (over the wider
+grid of an earlier run, $\le6.5\times10^{-15}$);
+the reflection-positivity kernel $Q(t_1,t_2)=\tr\,\phi(t_1+t_2)$ is positive
+semidefinite, with smallest eigenvalue $3.9\times10^{-7}$ at $L=4$, $K=0.5$ and
+never below $-1.6\times10^{-16}$ in any run; and $\phi(2\pi-t)=\phi(t)$
+exactly.
 \end{remark}
 
 \subsection{Equidistant spectrum and the Araki--Woods form}
@@ -1180,7 +1182,7 @@ Hamiltonian of a free field in the Rindler wedge: an equally spaced oscillator.
 \begin{remark}[Numerical evidence]
 At every finite size the CTM spectrum is exactly the free-fermion spectrum of
 $\Gamma(e^{-u\Delta_p})$: the log-eigenvalues are subset sums of one-particle
-levels to $\le4\times10^{-6}$.  The level equation of Palmer (Theorem~1.2.2), solved to
+levels to $\le7\times10^{-6}$.  The level equation of Palmer (Theorem~1.2.2), solved to
 $M=10^4$, shows the one-particle transfer-matrix levels becoming dense in the
 limit --- the free-fermion backbone of the equidistant statement.
 \end{remark}
@@ -1360,8 +1362,8 @@ eigenvectors.  In particular:
 The matrix identity (\ref{eq:iso_su11}) holds entry-wise at rounding level
 ($\le1.5\times10^{-14}$) for $h=1.2,1.5,2,3,6$; the $\mathfrak{su}(1,1)$
 relations hold to $10^{-15}$; the
-conjugacy (\ref{eq:su11_conj}) reproduces $A_h$ on interior blocks to
-$1.1\times10^{-12}$;
+conjugacy (\ref{eq:su11_conj}) reproduces $A_h$ on interior blocks of $N=400$
+to $1.6\times10^{-12}$;
 the eigenvalues are $1,3,5,7,9,11$ times $\sqrt{h^2-1}$ to six decimal places; the ground
 state is geometric with $\langle n\rangle_0=h/(2\Delta)+\tfrac12$ to five digits; and
 the slope of $\langle n\rangle_l$ in $l$ equals $h/\Delta$ to $9\times10^{-15}$.
