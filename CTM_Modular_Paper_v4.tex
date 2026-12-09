@@ -359,6 +359,7 @@ $[K,H^{(n)}]=H^{(n+1)}$ whose Poincar\'e subalgebra $[K,P]=H$ is
 (ii) of the main theorem.
 
 \subsection{The trace inner product and the type of the limit algebra}
+\label{sec:trace_type}
 
 Expectation values are traces over the CTM Hilbert space,
 \begin{equation}
@@ -390,15 +391,17 @@ operators,
 \end{equation}
 Since the eigenvalue ratios of $\rho_N$ are $\{e^{-n\delta\,u}\}$ (with
 $\delta$ the common level spacing) and
-these accumulate at $0$ and $1$ rather than converging to a single value, the
-Connes invariant $S(M_\infty)$ contains $(0,\infty)$; together with
-hyperfiniteness this gives, by Witten's criterion~\cite{Witten18} --- whose
-type~III$_1$ conclusion requires the Connes invariant to be $[0,\infty)$, not
-merely accumulation at $0$ and $1$ --- that $M_\infty$ is the
-\textbf{hyperfinite type~III$_1$ factor}, the Araki--Woods factor describing the
-wedge algebra of a free field.  We take the Connes invariant to be the full
-half-line, as it is for the free-fermion corner; accumulation alone would only
-imply type~III$_\lambda$ for some $\lambda\in(0,1)$.  The apparent contradiction, that the CTM is
+these accumulate at $0$ and $1$ rather than converging to a single value, so
+the multiplicative group they generate in the Connes invariant $S(M_\infty)$
+contains $\{e^{-n\delta u}\}$, a discrete subgroup, and not a continuum.
+Witten's criterion~\cite{Witten18} reaches type~III$_1$ only when the Connes
+invariant is the whole half-line $[0,\infty)$; accumulation at $0$ and $1$
+alone implies only type~III$_\lambda$ for some $\lambda\in(0,1)$.  We
+therefore \emph{take} the Connes invariant to be the full half-line, as it is
+for the free-fermion corner, and record this as a hypothesis rather than a
+consequence.  Under that hypothesis, together with hyperfiniteness, Witten's
+criterion gives that $M_\infty$ is the \textbf{hyperfinite type~III$_1$
+factor}, the Araki--Woods factor describing the wedge algebra of a free field.  The apparent contradiction, that the CTM is
 defined by a trace while type~III algebras admit none, is resolved precisely by
 Longo's theorem: the trace regularises the inner product at finite $N$, and the
 modular automorphism survives the limit although the trace diverges.
@@ -606,10 +609,13 @@ logarithm is the \emph{negative} of the one-particle CTM operator of
 \begin{equation}\label{eq:ctm_from_delta}
   \bL \;=\; -\,d\Gamma\bigl(\log \Delta_p^{\mathrm{mod}}\bigr)
       \;=\; -\log\Gamma(\Delta_p^{\mathrm{mod}}) \;=\; -\log\Delta
-      \;=\; H_\Delta ,
+      \;=\; H_\Delta .
 \end{equation}
-so that the CTM Hamiltonian is the modular Hamiltonian, and the exponential
-form (\ref{eq:ctm_exp}) follows directly.
+The first equality here follows from the construction of
+$\Delta_p^{\mathrm{mod}}$; identifying it with Palmer's one-particle CTM
+operator is the separate statement (H) of Theorem~\ref{thm:main}, and is not
+derived here.  \emph{Given} (H), the CTM Hamiltonian is the modular
+Hamiltonian and the exponential form (\ref{eq:ctm_exp}) follows directly.
 
 \paragraph{Explicit modular conjugation.}
 The modular conjugation acts on dense vectors as
@@ -861,8 +867,10 @@ consistency checks.}
 \end{table}
 
 \begin{theorem}[Main Theorem: CTM = Euclidean modular operator]\label{thm:main}
-Let $A(u)=\tau(u)e^{-u\bL}$ be the corner transfer matrix of the planar Ising
-model and let $\Delta_p\ge0$ be its one-particle operator
+Let $A(u)=\tau(u)e^{-u\bL}$ be the corner transfer matrix of the free-fermion
+($\lambda=1$) corner of the planar Ising model --- the tridiagonal single-fermion
+problem of Lemma~\ref{lem:su11_rep}; the $\lambda=0$ Ising corner is not treated
+here --- and let $\Delta_p\ge0$ be its one-particle operator
 (\ref{eq:tp_restriction}), so that $\bL=d\Gamma(\Delta_p)$.  \emph{Hypothesis
 (H):} the one-sided one-particle modular operator of the CAR algebra $M(q)$
 with Fock vacuum $\Omega$ is $\rho_p=e^{-\Delta_p}$; the \emph{one-sided}
@@ -905,10 +913,14 @@ and with the normalisation (\ref{eq:norm_conv}):
       \Delta^{it} \;=\; e^{-it\bL} \;=\; \lim_{u\to it}\frac{A(u)}{\tau(u)} .
     \end{equation}
     In the thermodynamic limit the AFD construction gives the modular
-    automorphism of the infinite-volume algebra, which by the
-    Bisognano--Wichmann theorem is the boost group of the Rindler wedge,
-    $\Delta^{it}=e^{-2\pi i t\bK}$.  \emph{The CTM is the Euclidean,
-    lattice-regularised realisation of the modular operator of the wedge.}
+    automorphism of the infinite-volume algebra.  \emph{If} that algebra is
+    identified with the Rindler wedge algebra of the free field --- an
+    identification which follows from Bisognano--Wichmann once the lattice net is
+    shown to converge to the continuum net, and which is assumed here rather than
+    proved (see the proof of (iii)) --- \emph{then} the modular automorphism is
+    the boost group of the wedge, $\Delta^{it}=e^{-2\pi i t\bK}$.  Under that
+    identification the CTM is the Euclidean, lattice-regularised realisation of
+    the modular operator of the wedge.
 \end{enumerate}
 \end{theorem}
 
@@ -1617,11 +1629,12 @@ For every $f\in C_c(\R)$,
 i.e. the normalised spectral measure of the one-particle modular Hamiltonian
 converges to Lebesgue measure on $\R_+$: the flat spectral density of the
 half-line boost.  Hence the spectrum of $\bL=d\Gamma(A_h)$ converges to
-$[0,\infty)$ with Lebesgue measure, the eigenvalue ratios of
-$\rho_u\propto e^{-u\bL}$ accumulate at $0$ and $1$, and the Connes invariant of
-the limit is the full half-line; by Witten's criterion~\cite{Witten18} (see also
-the discussion in \S\ref{sec:ctm}) the limit algebra is the hyperfinite
-type~III$_1$ factor.  Equivalently, the modular parameter conjugate to the corner rotation,
+$[0,\infty)$ with Lebesgue measure and the eigenvalue ratios of
+$\rho_u\propto e^{-u\bL}$ accumulate at $0$ and $1$.  Subject to the
+Connes-invariant hypothesis stated in \S\ref{sec:trace_type} --- that the invariant
+be the full half-line, which accumulation alone does not give --- Witten's
+criterion~\cite{Witten18} (see also the discussion in \S\ref{sec:ctm}) then
+identifies the limit algebra as the hyperfinite type~III$_1$ factor.  Equivalently, the modular parameter conjugate to the corner rotation,
 which on the lattice is discrete with spacing $\sim\Delta_h$ (so that the
 corresponding period diverges as $1/\Delta_h$), becomes continuous: the compact
 rotation becomes the non-compact boost, the spectral counterpart of the Wick
@@ -1664,7 +1677,11 @@ Theorem~\ref{thm:su11}.  Then:
     Corollary~\ref{cor:densify} (the fixed-$j$ modes collapse to the horizon, so
     a statement on a fixed lattice space is possible only in this rescaled
     sense): $e^{-u\bL_a}\to e^{-u\bL}$ strongly on the corresponding
-    finite-particle vectors, $\Delta_a^{it}\to\Delta^{it}$ strongly,
+    finite-particle vectors, in the rescaled sense of (\ref{eq:densify}) (on a
+    fixed lattice subspace $\bL_a=(2j+1)\Delta_h\to0$ and
+    $e^{-u\bL_a}\to\mathbf 1$, so the statement is about matrix elements along
+    the relabelled modes, not about a fixed lattice space),
+    $\Delta_a^{it}\to\Delta^{it}$ strongly,
     $J_a\to J$ strongly, and the KMS states converge weak$^*$.  (The convergence
     of $J$ and of the KMS states uses the standard continuity of modular data
     under strong convergence of $\Delta^{it}$ together with convergence of the
@@ -1889,22 +1906,16 @@ Definition~\ref{def:ctm} coincides with:
     the tridiagonal operator of Lemma~\ref{lem:su11_rep};
   \item Baxter's finite-lattice CTM (Boltzmann sum over the quadrant) in the
     Hamiltonian limit, i.e. $\exp(-uH_N)$ with $H_N$ of (\ref{eq:pt_ham})
-    (Appendix of~\cite{PeschelTruong90});
-  \item the Kyoto-school vertex-operator expression (\ref{eq:ctm_voa}) in its
-    domain of validity (XXZ, eight-vertex, RSOS): by construction both families
-    are the analytic continuation of the same corner rotation --- the
-    vertex-operator CTM is defined as the trace of the same rotated weights ---
-    so they agree as one-parameter families.  (A common spectrum alone would not
-    suffice; the identification of the rotation is the fact of the Kyoto
-    construction, not proved here.)
+    (Appendix of~\cite{PeschelTruong90}).
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(i) By Theorem~\ref{thm:main}(i), $A(u)=\tau(u)\Delta^u$ with
-$\Delta=e^{-\bL}$; by Corollary~\ref{cor:aw_exact}, $\bL=d\Gamma(A_h)$ with $A_h$ the
-tridiagonal operator, i.e. $\Delta=\Gamma(e^{-A_h})$, so
-$A(u)=\tau(u)\Gamma(e^{-uA_h})$: Palmer's form with $\Delta_p=A_h$.  On the other
+(i) By Corollary~\ref{cor:aw_exact}, $\bL=d\Gamma(A_h)$ with $A_h$ the
+tridiagonal operator; hence $\Delta=e^{-\bL}=\Gamma(e^{-A_h})$ and
+$A(u)=\tau(u)e^{-u\bL}=\tau(u)\Gamma(e^{-uA_h})$, which is Palmer's form
+(\ref{eq:ctm_from_cliff}) with $\Delta_p=A_h$.  This uses no hypothesis: the
+corollary diagonalises $\bL$ exactly.  On the other
 hand Definition~\ref{def:ctm} gives $A(u)=\tau(u)e^{-u\bL}$ directly, so the two
 agree; moreover $\bL\ge0$ holds because $A_h\ge\sqrt{h^2-1}>0$
 (Theorem~\ref{thm:su11}), which is also the positivity required in (C2).
@@ -1913,12 +1924,20 @@ of~\cite{PeschelTruong90}: $R_{n,n+1}=\mathbf{1}+uH_{n,n+1}+O(u^2)$ and the CTM
 is the product of the $R$'s over the quadrant, whence
 $\mathrm{CTM}=\exp(-u\sum_n nH_{n,n+1})=e^{-uH_N}$; by
 (\ref{eq:pt_ham})--(\ref{eq:iso_su11}) the single-fermion sector of $H_N$ is $A_h$,
-so $e^{-uH_N}=\Gamma(e^{-uA_h})$, agreeing with (i).  (iii) Both constructions
-are the analytic continuation of the same corner rotation to the same GNS space,
-hence define the same one-parameter family up to a scalar, which is fixed by the
-normalisation $\tau(0)=1$ of Definition~\ref{def:ctm}.  (Agreement of spectra
-alone is not used: it would not determine the operator.)
+so $e^{-uH_N}=\Gamma(e^{-uA_h})$, agreeing with (i).
 \end{proof}
+
+\begin{remark}[Relation to the Kyoto vertex-operator CTM, and what this is not]
+The Kyoto-school vertex-operator expression (\ref{eq:ctm_voa}) is the analytic
+continuation of the same corner rotation: the vertex-operator CTM is defined as
+the trace of the same rotated weights, so the two families are the same family
+up to the scalar fixed by $\tau(0)=1$.  This is a consistency of constructions
+--- an identification of the rotated weights, not an independent proof that the
+Kyoto object, transported to the GNS space of the corner state, has generator
+$\bL$.  It is stated here rather than as part of Theorem~\ref{thm:agreement} for
+that reason.  (Agreement of spectra alone is not used anywhere: it would not
+determine the operator.)
+\end{remark}
 
 \begin{remark}[The half-space formulation]
 Definition~\ref{def:ctm} also gives the half-space formulation of the corner
