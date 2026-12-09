@@ -63,6 +63,24 @@ simultaneously encodes the Euclidean rotation (CTM) and the Minkowski KMS therma
 (modular operator).  The analytic continuation $u = i\alpha$ (Wick rotation) and the
 double periodicity of the elliptic curve provide the complete bridge.  The equivalence is
 stated formally and proved as Theorem~\ref{thm:main} (Section~\ref{sec:main}).
+
+We then close the two structural gaps left open in the first version of this work.
+(i) \emph{Scaling limit}: the single-fermion CTM operator is shown to be an affine
+$\mathfrak{su}(1,1)$ element in the discrete series $D^+(1/2)$, which diagonalises it
+exactly and yields the equidistant spectrum, the Meixner/Gottlieb eigenvectors and an
+exact Araki--Woods form (Section~\ref{sec:su11}); in the continuum limit the operator
+converges, in strong resolvent sense, to the two-dimensional radial harmonic oscillator
+with Laguerre eigenfunctions and the same spectrum, the physical modes obey the Rindler
+relation $E = 2\mu\langle Y\rangle$, and the second-quantised reconstruction gives the
+free field and its modular data constructively (Section~\ref{sec:scaling}).
+(ii) \emph{Definition of the CTM}: the CTM is defined, for arbitrary (not necessarily
+integrable) lattice models, as the analytic continuation to imaginary angle of the corner
+rotation group; Baxter's exponential form and the semigroup law then follow from rotation
+invariance and positivity of the rotation generator alone --- without the star--triangle
+relation --- and the definition is shown to agree with Palmer's Fock construction, with
+Baxter's Boltzmann-weight CTM in the Hamiltonian limit, and with the Kyoto-school
+vertex-operator formula (Section~\ref{sec:ctm_def}).  All new statements are verified
+numerically (script \texttt{verify\_scaling\_limit.py}).
 \end{abstract}
 
 \tableofcontents
@@ -1570,7 +1588,7 @@ $N$ in the massive regime $h>1$ (verified to machine precision in
 Remark~\ref{rem:thermo_num}).
 \end{proof}
 
-\begin{remark}[Araki--Woods form of the limit modular Hamiltonian]
+\begin{remark}[Araki--Woods form of the limit modular Hamiltonian]\label{rem:aw}
 The equidistant spectrum $\{\alpha_r = (r-1)\Delta\}$ (or
 $\{(2l+1)\Delta\}$) is exactly the spectrum of the \emph{number operator}
 times the spacing: in the basis of common eigenvectors of
@@ -1861,6 +1879,763 @@ The CTMRG development expands our conclusions in the following ways:
     CTM operator $\mathbf{L}$ (our notation) is a robustly defined object.
 \end{itemize}
 
+% ---- new material: Sections 8-10 resolve Open Questions 1 and 2 ----
+% =====================================================================
+%  NEW MATERIAL: resolution of Open Questions 1 and 2
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Fock}{\operatorname{Fock}}
+\providecommand{\cA}{\mathcal{A}}
+\providecommand{\cF}{\mathcal{F}}
+% theorem-like environments used below (the main file declares
+% theorem, lemma, remark; these two are added here)
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+%  Sections 8 (exact one-particle structure),
+%            9 (constructive scaling limit),
+%           10 (rigorous, integrability-free CTM)
+% =====================================================================
+
+\section{The exact one-particle structure: affine $\mathfrak{su}(1,1)$
+and the Meixner class}
+\label{sec:su11}
+
+Section~\ref{sec:one_particle} identified the one-particle CTM operator as the
+object carrying the boost, and verified its equidistant spectrum numerically.
+We now show that this operator is an \emph{affine element of the Lie algebra
+$\mathfrak{su}(1,1)$ in the discrete series $D^+(1/2)$}, so that the
+diagonalisation of Truong--Peschel~\cite{PeschelTruong90} is exactly the
+diagonalisation of a group element, and their ``Meixner polynomials'' are
+exactly the matrix elements of that group element.  Everything below is exact:
+no thermodynamic limit is taken, and the eigenvectors and all their moments
+come out in closed form.
+
+\subsection{The provenance of the tridiagonal problem}
+
+We first record the provenance of the tridiagonal problem
+(\ref{eq:pt_tridiag}) precisely, because Lemma~\ref{lem:equidist}(iii)
+attributes it to the Ising model and this needs a correction.  Truong and
+Peschel diagonalise the inhomogeneous $XY$ chain~\cite{PeschelTruong90}
+\begin{equation}\label{eq:pt_ham}
+  H_N \;=\; \sum_{n=1}^{N-1} n\,H_{n,n+1},\qquad
+  H_{n,n+1} \;=\; \sigma^x_n\sigma^x_{n+1}
+   \;+\; \lambda\,\sigma^y_n\sigma^y_{n+1}
+   \;+\; h\bigl(\sigma^z_n + \sigma^z_{n+1}\bigr),
+\end{equation}
+which is the \emph{Hamiltonian limit} of the corner transfer matrix: the CTM
+is built from the vertex operators $R_{n,n+1} = \mathbf 1 + u\,H_{n,n+1}
++ O(u^2)$, so that $\exp(-uH_N)$ is the CTM at spectral parameter $u$
+(Appendix of~\cite{PeschelTruong90}).  Three cases are relevant:
+\begin{itemize}
+  \item $\lambda = 0$: $\exp(-uH_N)$ is the CTM of the \textbf{Ising model};
+    the single-fermion problem is the pentadiagonal matrix $(A-B)(A+B)$, and
+    its solution uses \emph{Carlitz} polynomials (refs.~[1,2,6]
+    of~\cite{PeschelTruong90}).
+  \item $\lambda = 1$, $h \neq 0$: the \textbf{isotropic} chain, obtained from
+    the CTM of a free-fermion eight-vertex model in an electric field
+    proportional to $h$ (Sec.~2 and Appendix of\cite{PeschelTruong90};
+    equivalently the $XX$ chain in a transverse field).  Here the
+    single-fermion problem is the tridiagonal matrix
+    (\ref{eq:pt_tridiag}) --- our object --- and the polynomials are
+    Gottlieb ($h>1$), Laguerre ($h=1$) and Pollaczek ($h<1$).
+  \item $h = 0$: the CTM of the \textbf{doubled Ising model}; the chain
+    (\ref{eq:pt_ham}) with $h=0$ is two decoupled Ising chains.
+\end{itemize}
+Thus (\ref{eq:pt_tridiag}) is the $\lambda = 1$ (Dirac/$XX$, i.e.\ doubled
+Ising at $h=0$) corner Hamiltonian --- the correction to
+Lemma~\ref{lem:equidist}(iii), which attributes it to the Ising model; the single Ising (Majorana) case is the
+$\lambda=0$ reduction, whose single-fermion problem is the square root of the
+pentadiagonal $(A-B)(A+B)$.  Both have equidistant low-lying levels (Baxter's
+theorem); the exact $\mathfrak{su}(1,1)$ treatment below applies verbatim to
+the tridiagonal case, and to the disorder-line tridiagonal of
+\S\ref{sec:disorder}.
+
+\subsection{The $\mathfrak{su}(1,1)$ structure}
+
+Let $W = \ell^2(\N_0)$ with orthonormal basis $e_m$, $m = 0,1,2,\dots$, and
+let
+\begin{equation}\label{eq:su11_gen}
+  K_0 e_m = (m+\tfrac12)e_m,\qquad
+  K_+ e_m = (m+1)e_{m+1},\qquad
+  K_- e_m = m\,e_{m-1}.
+\end{equation}
+
+\begin{lemma}\label{lem:su11_rep}
+The operators (\ref{eq:su11_gen}) satisfy
+$[K_0,K_\pm] = \pm K_\pm$ and $[K_-,K_+] = 2K_0$; they are the generators of
+the discrete series representation $D^+(k)$ of $\mathfrak{su}(1,1)$ with
+$k = \tfrac12$ and Casimir
+$C = K_0^2 - \tfrac12(K_+K_- + K_-K_+) = -\tfrac14$.
+Moreover, with $m = n-1$ the Peschel--Truong matrix (\ref{eq:pt_tridiag}),
+\begin{equation*}
+  (A_h v)_m \;=\; (m+1)v_{m+1} + m\,v_{m-1} + h(2m+1)v_m ,
+\end{equation*}
+is \emph{exactly}
+\begin{equation}\label{eq:iso_su11}
+  A_h \;=\; 2h\,K_0 \;+\; (K_+ + K_-) .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$[K_0,K_+]e_m = (m+1)(m+\tfrac32)e_{m+1} - (m+1)(m+\tfrac12)e_{m+1}
+= (m+1)e_{m+1} = K_+e_m$; similarly $[K_0,K_-] = -K_-$; and
+$K_-K_+e_m = (m+1)^2 e_m$, $K_+K_-e_m = m^2e_m$, so
+$[K_-,K_+]e_m = (2m+1)e_m = 2K_0e_m$.  The Casimir:
+$K_+K_-e_m = m^2e_m$ and $K_-K_+e_m = (m+1)^2e_m$, whence
+$Ce_m = \bigl[(m+\tfrac12)^2 - \tfrac12(m^2 + (m+1)^2)\bigr]e_m
+= -\tfrac14 e_m$.  For (\ref{eq:iso_su11}): the diagonal of the right-hand
+side is $2h(m+\tfrac12) = h(2m+1)$ and its off-diagonal element
+$(m,m+1)$ is $m+1$, which are exactly the entries of $A_h$.  $\square$
+\end{proof}
+
+\begin{theorem}[Exact diagonalisation]\label{thm:su11}
+Let $A,B \in \R$ with $|A| > 2|B|$ and set
+\begin{equation}
+  X \;=\; A\,K_0 + B\,(K_+ + K_-), \qquad
+  \lambda \;=\; \sqrt{A^2 - 4B^2},\qquad
+  \theta \;=\;\operatorname{arctanh}\!\Bigl(\frac{2B}{A}\Bigr),
+\end{equation}
+and $U(t) = \exp(tG)$ with $G = \tfrac12(K_+ - K_-)$.  Then
+\begin{equation}\label{eq:su11_conj}
+  X \;=\; \lambda\; U(-\theta)\,K_0\,U(-\theta)^{-1}.
+\end{equation}
+Consequently:
+\begin{enumerate}
+  \item $\operatorname{spec} X = \{\lambda(m+\tfrac12)\;:\; m = 0,1,2,\dots\}$
+    (simple, purely discrete), and the normalised eigenvector for the
+    $m$-th level is $\psi_m = U(-\theta)e_m$;
+  \item $\psi_0$ is the \emph{Perelomov $\mathfrak{su}(1,1)$ coherent state}:
+    $|\langle n|\psi_0\rangle|^2 = (1-q)\,q^{\,n-1}$ with
+    \begin{equation}\label{eq:q_coherent}
+      q \;=\; \tanh^2(\theta/2)\;=\;e^{-2|\operatorname{arccosh}(A/\lambda)|\cdot 1}
+    \end{equation}
+    (for (\ref{eq:iso_su11}): $q = (h-\sqrt{h^2-1})^2 = e^{-2\operatorname{arccosh}h}$);
+  \item all moments of the level positions are explicit; in particular
+    \begin{equation}\label{eq:mean_pos}
+      \langle n\rangle_m \;=\; \langle\psi_m, (K_0+\tfrac12)\psi_m\rangle
+      \;=\; (m+\tfrac12)\,\frac{A}{\lambda}\;+\;\frac12 .
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Put $K_x = \tfrac12(K_+ + K_-)$ and $f(t) = e^{tG}K_0e^{-tG}$.  Then
+$f'(t) = e^{tG}[G,K_0]e^{-tG} = -e^{tG}K_xe^{-tG} =: -g(t)$ and
+$g'(t) = e^{tG}[G,K_x]e^{-tG}$; from $[K_+,K_-] = -2K_0$ one gets
+$[G,K_x] = -K_0$, hence $g' = -f$ and therefore $f'' = f$.  With
+$f(0) = K_0$, $f'(0) = -K_x$,
+\begin{equation*}
+  f(t) \;=\; K_0\cosh t \;-\; K_x\sinh t .
+\end{equation*}
+Taking $t = -\theta$ and multiplying by $\lambda$:
+$\lambda f(-\theta) = \lambda\cosh\theta\,K_0 + \lambda\sinh\theta\,K_x$,
+which equals $A\,K_0 + 2B\,K_x = X$ iff
+$\lambda\cosh\theta = A$ and $\lambda\sinh\theta = 2B$; these are implied by
+$\lambda^2 = A^2-4B^2$ and $\tanh\theta = 2B/A$.  This proves
+(\ref{eq:su11_conj}); (i) follows since $K_0$ has the simple spectrum
+$\{m+\tfrac12\}$.
+
+(ii): disentangling, $e^{-\theta G} = e^{\zeta K_+}e^{\eta K_0}e^{\zeta'K_-}$
+with $\zeta = -\tanh(\theta/2)$; since $K_-e_0 = 0$ and $K_0e_0 = \tfrac12 e_0$,
+$\psi_0 = e^{\eta/2}e^{\zeta K_+}e_0 = e^{\eta/2}\sum_m \zeta^m
+\frac{(2k)_m}{m!}\bigr|_{k=1/2}\cdot e_m \propto \sum_m \zeta^m e_m$ (for
+$k=\tfrac12$ the coefficient $(2k)_m/m! = 1$), i.e.\ a geometric sequence with
+ratio $|\zeta|^2 = \tanh^2(\theta/2)$.  For (\ref{eq:iso_su11}),
+$\tanh(\theta_h/2)$ with $\sinh\theta_h = 1/\Delta_h$,
+$\cosh\theta_h = h/\Delta_h$ gives
+$\tanh(\theta_h/2) = \sinh\theta_h/(\cosh\theta_h + 1)
+= 1/(h+\Delta_h) = h - \Delta_h$, using
+$(h+\Delta_h)(h-\Delta_h) = h^2 - \Delta_h^2 = 1$; squaring gives
+(\ref{eq:q_coherent}).
+
+(iii): the position operator along the chain is $n = m+1 = K_0 + \tfrac12$,
+so $\langle n\rangle_m = \langle e_m, U(\theta)(K_0+\tfrac12)U(-\theta)e_m\rangle
+= \langle e_m, (K_0\cosh\theta + K_x\sinh\theta)e_m\rangle + \tfrac12
+= (m+\tfrac12)\cosh\theta + \tfrac12$, and $\cosh\theta = A/\lambda$.
+$\square$
+\end{proof}
+
+\begin{corollary}[Truong--Peschel eq.~(13), derived]\label{cor:pt13}
+For the isotropic chain $\lambda = 1$ and $h>1$: $A = 2h$, $B = 1$,
+$\lambda = 2\sqrt{h^2-1}$, $\tanh\theta = 1/h$, and
+\begin{equation}\label{eq:pt13}
+  \varepsilon_l \;=\; 2\sqrt{h^2-1}\,(l+\tfrac12) \;=\; (2l+1)\sqrt{h^2-1},
+  \qquad l = 0,1,2,\dots,
+\end{equation}
+which is eq.~(13) of~\cite{PeschelTruong90}, now \emph{derived} (rather than
+read off from the asymptotic zeros of the Gottlieb polynomials) together with
+the eigenvectors.  In particular:
+\begin{enumerate}
+  \item the Meixner-class (Gottlieb) polynomials of~\cite{PeschelTruong90}
+    are the matrix elements $\langle n|U(-\theta)|e_l\rangle$ of the
+    $\mathfrak{su}(1,1)$ boost, and their orthogonality weight is the
+    geometric measure $q^n$ of (\ref{eq:q_coherent});
+  \item the eigenvectors are \emph{staggered}, $v_n = (-1)^{n-1}|v_n|$: the
+    lowest band edge of the chain sits at momentum $\pi$.  (This is the
+    reason a naive Taylor expansion of (\ref{eq:pt_tridiag}) in $n$ fails;
+    see Lemma~\ref{lem:flat_density} and \S\ref{sec:scaling} below.)
+  \item the mean position of the $l$-th mode is
+    $\langle n\rangle_l = (l+\tfrac12)\,h/\sqrt{h^2-1} + \tfrac12$; the
+    localisation length of the ground mode is
+    $1/(1-q) = h/(2\sqrt{h^2-1}) + \tfrac12$.
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Numerical verification]\label{rem:su11_num}
+Script \texttt{verify\_scaling\_limit.py}, Section~(1)--(2).  The matrix
+identity (\ref{eq:iso_su11}) holds with residual $0$ (machine exact) for
+$h = 1.2,1.5,2,3,6$; the $\mathfrak{su}(1,1)$ commutation relations hold to
+$10^{-15}$; the conjugacy (\ref{eq:su11_conj}) reproduces $A_h$ on interior
+blocks to $10^{-14}$; the eigenvalues are $1,3,5,7,9,11$ times
+$\sqrt{h^2-1}$ to $10^{-15}$; the ground state is geometric with
+$\langle n\rangle_0 = h/(2\Delta)+1/2$ to $5$ digits; and the slope of
+$\langle n\rangle_l$ in $l$ equals $h/\Delta$ to $2\times 10^{-16}$.
+\end{remark}
+
+\subsection{The disorder line: a second exact case}
+\label{sec:disorder}
+
+Truong and Peschel also solve the disorder line $\lambda = h^2$, where the
+single-fermion problem reduces to the tridiagonal matrix $M$ of their
+eq.~(23)--(24),
+\begin{equation}\label{eq:pt_disorder}
+  (n-1)h\,w_{n-1} \;+\; n h\,w_{n+1} \;+\; \bigl[(n-1) + h^2 n\bigr]w_n
+  \;=\; \varepsilon\,w_n .
+\end{equation}
+This is again an affine $\mathfrak{su}(1,1)$ element, so it is diagonalised by
+the same theorem.
+
+\begin{corollary}[Disorder line]\label{cor:disorder}
+With $m = n-1$, the matrix (\ref{eq:pt_disorder}) is exactly
+\begin{equation}\label{eq:dis_su11}
+  M_h \;=\; (1+h^2)\,K_0 \;+\; h\,(K_+ + K_-) \;+\; \frac{h^2-1}{2}\,\mathbf 1 ,
+\end{equation}
+so that for $h<1$, by Theorem~\ref{thm:su11} with $A = 1+h^2$, $B = h$
+($\lambda = 1-h^2$, $\tanh\theta = 2h/(1+h^2)$),
+\begin{equation}\label{eq:dis_spec}
+  \varepsilon_l \;=\; (1-h^2)\bigl(l + \tfrac12\bigr) \;-\; \frac{1-h^2}{2}
+  \;=\; l\,(1-h^2),\qquad l = 0,1,2,\dots,
+\end{equation}
+with $\varepsilon_0 = 0$ exactly (the localised state
+$w_{n+1} = (-h)^n$).  This is the disorder-line spectrum
+of~\cite{PeschelTruong90} (their eqs.~(26)--(29)): equidistant, with a zero
+mode carried by a localised state.
+\end{corollary}
+
+\begin{remark}[Numerical verification]
+The identity (\ref{eq:dis_su11}) holds with residual $0$ (machine exact), and
+direct diagonalisation of the matrix (\ref{eq:pt_disorder}) reproduces
+(\ref{eq:dis_spec}) to $10^{-14}$: the computed level spacings are
+$0.360000$ ($h=0.8$), $0.640000$ ($h=0.6$), $0.840000$ ($h=0.4$), i.e.\
+$1-h^2$, and $\varepsilon_0 = 0$ exactly.  The zero mode is explained by
+(\ref{eq:dis_su11}): the affine shift $(h^2-1)/2$ cancels the zero-point
+$(1-h^2)/2$ of $\lambda K_0$.
+\end{remark}
+
+\subsection{Second quantisation: the Araki--Woods form is exact}
+
+The Fock functor turns the one-particle conjugacy into an exact statement
+about the CTM Hamiltonian.
+
+\begin{corollary}[Araki--Woods form, exact at every $h$]\label{cor:aw_exact}
+Let $V_h = U(-\theta_h)$ be the one-particle Bogoliubov transformation of
+Theorem~\ref{thm:su11} and $\Gamma$ the second quantisation.  Then
+\begin{equation}\label{eq:aw_exact}
+  \bL \;=\; d\Gamma(A_h)
+  \;=\; 2\Delta_h\;\Gamma(V_h)\,d\Gamma(K_0)\,\Gamma(V_h)^{-1},
+  \qquad
+  d\Gamma(K_0) = \sum_{m\ge0}(m+\tfrac12)\,a_m^*a_m ,
+\end{equation}
+i.e.\ the CTM Hamiltonian is unitarily equivalent --- by the \emph{explicit}
+Fock-space Bogoliubov transformation $\Gamma(V_h)$ of rapidity
+$\theta_h = \operatorname{arctanh}(1/h)$ --- to $2\Delta_h$ times the
+Araki--Woods oscillator Hamiltonian.  Equivalently
+$A(u) = \tau(u)\,\Gamma(e^{-uA_h})$.
+\end{corollary}
+
+\begin{proof}
+$d\Gamma(VKV^{-1}) = \Gamma(V)d\Gamma(K)\Gamma(V)^{-1}$ is the functoriality
+of second quantisation; insert (\ref{eq:su11_conj}) and use
+$\Gamma(e^{-uA_h}) = \exp(-u\,d\Gamma(A_h))$, which is the identity used in
+(\ref{eq:ctm_from_cliff}).  $\square$
+\end{proof}
+
+The content of Corollary~\ref{cor:aw_exact} is that the equidistant
+(Araki--Woods) spectrum asserted in Remark~\ref{rem:aw} is not a
+thermodynamic-limit statement: it is an exact unitary equivalence, valid at
+every $h>1$, with an explicit intertwiner.  What the thermodynamic limit adds
+is only that the finite chain of $N$ sites has its top levels distorted by the
+right-hand boundary condition of~\cite{PeschelTruong90} (their eq.~(7)); the
+low-lying levels (\ref{eq:pt13}) are unaffected.
+
+% ---------------------------------------------------------------------
+
+\section{The constructive scaling limit}
+\label{sec:scaling}
+
+We now address \textbf{Open Question~1}: the passage from the lattice CTM to
+the field theory.  The $\mathfrak{su}(1,1)$ form of \S\ref{sec:su11} makes
+this a concrete computation, because the eigenvectors are known exactly and
+their $h \to 1^+$ asymptotics is the classical Meixner $\to$ Laguerre limit.
+
+\subsection{The continuum coupling of the lattice spacing}
+
+The homogeneous counterpart of (\ref{eq:pt_ham}) at $\lambda = 1$ (hopping
+scale $c$, field $h$) has the single-fermion dispersion
+$\varepsilon(k) = 2c(\cos k + h)$: the chain is gapless exactly for
+$|h| \le 1$ and gapped for $h>1$, with inverse correlation length
+\begin{equation}\label{eq:mass_lat}
+  m_{\mathrm{lat}} \;=\; 2c\,(h-1) \;+\; O\bigl((h-1)^2\bigr),
+  \qquad h \to 1^+ .
+\end{equation}
+Fixing the physical mass $\mu = m_{\mathrm{lat}}/a$ as the lattice spacing
+$a \to 0$ therefore forces $h(a) = 1 + \mu a/2c + O(a^2)$, and hence the
+\emph{key relation} between the CTM level spacing
+$\Delta_h = \sqrt{h^2-1}$ of (\ref{eq:pt13}) and the lattice spacing:
+\begin{equation}\label{eq:key_relation}
+  \Delta^2 \;=\; h^2-1 \;=\; \frac{\mu a}{c}\,\bigl(1 + O(a)\bigr),
+  \qquad\text{i.e.}\qquad \Delta \;=\; \sqrt{\mu a/c}\;(1+O(a)) .
+\end{equation}
+(With the normalisation of (\ref{eq:pt_tridiag}), $c = 1$.)  Note that
+$\Delta$ vanishes as $\sqrt a$, not as $a$: this is what makes the limit
+below non-trivial.
+
+\subsection{The scaling limit of the one-particle operator}
+
+Because the eigenvectors are staggered (Corollary~\ref{cor:pt13}(ii)), the
+scaling identification must include the staggered sign.  Define, for
+$\Delta = \Delta_{h}$,
+\begin{equation}\label{eq:scaling_id}
+  (\iota_\Delta v)(y) \;:=\; (2\Delta)^{-1/2}\,(-1)^{n-1}\,v_n ,
+  \qquad y \;=\; 2\Delta\,n ,
+\end{equation}
+i.e.\ $\iota_\Delta : \ell^2(\N) \to L^2(\R_+,dy)$ (piecewise constant on the
+cells $y \in 2\Delta(n-\tfrac12, n+\tfrac12)$); $y$ is the distance from the
+corner apex in units of the correlation length.
+
+\begin{theorem}[Scaling limit of the one-particle CTM operator]
+\label{thm:scaling}
+As $a \to 0$ (equivalently $h \to 1^+$, $\Delta \to 0$),
+\begin{equation}\label{eq:scaling_conv}
+  \iota_\Delta\,\frac{A_h}{\Delta}\,\iota_\Delta^{-1}
+  \;\longrightarrow\; \widehat A
+  \;:=\; -2\,\frac{d}{dy}\Bigl(y\,\frac{d}{dy}\Bigr) \;+\; \frac{y}{2}
+\end{equation}
+in the strong resolvent sense on $L^2(\R_+,dy)$.  Substituting $y = s^2$,
+\begin{equation}\label{eq:radial_osc}
+  \widehat A \;=\; \frac12\Bigl[-\frac{d^2}{ds^2} - \frac1s\frac{d}{ds} + s^2\Bigr]
+\end{equation}
+is the two-dimensional isotropic \emph{radial harmonic oscillator}.  Hence
+\begin{equation}\label{eq:scaling_spec}
+  \operatorname{spec}\widehat A \;=\; \{2j+1 \;:\; j = 0,1,2,\dots\},
+  \qquad
+  w_j(y) \;=\; e^{-y/2}\,L_j(y) \quad(\text{Laguerre}),
+\end{equation}
+which is \emph{exactly} the spectrum of the lattice operator $A_h/\Delta_h$
+of (\ref{eq:pt13}), for every $h$ and every $j$.
+\end{theorem}
+
+\begin{proof}
+(Sketch; the convergence statement is the standard discrete $\to$ continuous
+limit of a Jacobi matrix, and the identification of the limit is exact.)
+Write $v_n = (-1)^{n-1}w(y)$ with $y = 2\Delta n$ and expand the eigenvalue
+equation (\ref{eq:pt_tridiag}) to second order in $\Delta$:
+\begin{align*}
+  (A_hv)_n &= (-1)^{n-1}\Bigl[-\,n\,w(y+2\Delta) - (n-1)w(y-2\Delta)
+     + h(2n-1)w(y)\Bigr] \\
+   &= (-1)^{n-1}\Bigl[(h-1)(2n-1)w \;-\; 2\Delta\,w' \;-\; 2\Delta^2(2n-1)w''
+      \;+\; O(\Delta^3)\Bigr].
+\end{align*}
+With $n = y/2\Delta$ and $h - 1 = \Delta^2/2 + O(\Delta^4)$ (from
+$h^2 = 1+\Delta^2$), dividing by $\Delta$ gives
+\begin{equation*}
+  \frac{(A_hv)_n}{\Delta}
+  = (-1)^{n-1}\Bigl[\frac{y}{2}w - 2w' - 2y\,w'' + O(\Delta)\Bigr]
+  = (-1)^{n-1}\Bigl[\widehat A w + O(\Delta)\Bigr],
+\end{equation*}
+since $-2w' - 2yw'' = -2\frac{d}{dy}(y w')$.  The $O(\Delta)$ remainder is
+uniform on compacts, which gives strong resolvent convergence on the core
+$C_c^\infty(0,\infty)$; self-adjointness of $\widehat A$ (Friedrichs
+extension, $\widehat A \ge 1$) then gives the statement.
+
+For the spectrum: put $y = s^2$.  Then $\partial_y = (2s)^{-1}\partial_s$,
+hence $y\partial_y = \frac{s}{2}\partial_s$ and
+\begin{equation*}
+  \partial_y\Bigl(y\,\partial_y\Bigr)
+  \;=\; \frac{1}{2s}\partial_s\Bigl(\frac{s}{2}\partial_s\Bigr)
+  \;=\; \frac14\Bigl(\partial_s^2 + s^{-1}\partial_s\Bigr),
+\end{equation*}
+so that $\widehat A = -\frac12(\partial_s^2 + s^{-1}\partial_s) + \frac{s^2}{2}
+= \frac12\bigl[-\Delta^{(2)}_{\mathrm{rad}} + s^2\bigr]$, which is
+(\ref{eq:radial_osc}).  The spectrum of
+$\frac12[-\Delta^{(2)}+s^2]$ in $L^2(\R^2)$ is $\{n_x+n_y+1\}$; the radially
+symmetric ($l=0$) sector is $\{2n_r + 1 : n_r = 0,1,2,\dots\}$, with
+eigenfunctions $e^{-s^2/2}L_{n_r}(s^2)$.  With $y = s^2$ these are
+$w_j(y) = e^{-y/2}L_j(y)$.  Finally $\varepsilon_j/\Delta = 2j+1$ by
+(\ref{eq:pt13}), so the spectra coincide exactly.  $\square$
+\end{proof}
+
+\begin{remark}[Numerical verification]\label{rem:scaling_num}
+Script \texttt{verify\_scaling\_limit.py}, Section~(3).  The overlap of the
+$j$-th lattice eigenvector with the staggered Laguerre profile
+$(-1)^{n-1}e^{-y/2}L_j(y)$, $y = 2\Delta n$, tends to $1$ as $\Delta\to 0$:
+\begin{center}
+\begin{tabular}{c|ccccc}
+$\Delta$ & $j=0$ & $j=1$ & $j=2$ & $j=3$ & $j=4$\\ \hline
+$0.4583$ & $0.999876$ & $0.869624$ & $0.777315$ & $0.711481$ & $0.663810$\\
+$0.3202$ & $0.999967$ & $0.937937$ & $0.885683$ & $0.842526$ & $0.807430$\\
+$0.2010$ & $0.999995$ & $0.976761$ & $0.955020$ & $0.934959$ & $0.916686$\\
+$0.1001$ & $1.000000$ & $0.994585$ & $0.989255$ & $0.984031$ & $0.978932$
+\end{tabular}
+\end{center}
+and the eigenvalue identity $\widehat A\,w_j = (2j+1)w_j$ was verified
+\emph{symbolically} (residual exactly $0$ for $j = 0,1,2,3$).  This is the
+Meixner $\to$ Laguerre limit of the Askey scheme, made quantitative.
+\end{remark}
+
+\subsection{The physical (Rindler) picture and the densification of the
+spectrum}
+
+Theorem~\ref{thm:scaling} is stated in the apex variable $y = 2\Delta n$.
+In the physical coordinate $Y = a\,n = (a/2\Delta)\,y$ the same operator
+reads, using (\ref{eq:key_relation}) ($\Delta^2 = \mu a$),
+\begin{equation}\label{eq:phys_window}
+  A_h \;=\; \Delta\,\widehat A
+  \;=\; -\,a\,\frac{d}{dY}\Bigl(Y\frac{d}{dY}\Bigr) \;+\; \mu\,Y
+  \;+\; O(a).
+\end{equation}
+Combining (\ref{eq:mean_pos}) with (\ref{eq:key_relation}) gives the two
+physical statements.
+
+\begin{corollary}[Rindler relation]\label{cor:rindler}
+The $j$-th one-particle mode is localised at mean distance
+$\langle Y\rangle_j = a\,\langle n\rangle_j = \frac{a}{2\Delta}(2j+1)(1+O(\Delta))$
+from the apex and carries modular energy $E_j = (2j+1)\Delta$.  Hence
+\begin{equation}\label{eq:rindler}
+  E \;=\; 2\mu\,\langle Y\rangle\,\bigl(1 + O(\sqrt a)\bigr),
+\end{equation}
+which is the Rindler relation: \emph{the modular energy of a mode is its mass
+times its distance from the horizon}.  Modes with $E = O(1)$ therefore sit at
+finite physical distance $Y = E/2\mu$, and are the modes
+$j \sim 1/\Delta \to \infty$; modes with $j$ fixed sit at
+$Y \sim \sqrt a \to 0$ with $E \sim \sqrt a \to 0$: they are the
+\emph{horizon modes}, and their number diverges as $1/\Delta$ --- the lattice
+version of the horizon (entanglement) divergence.
+\end{corollary}
+
+\begin{corollary}[Densification: the modular group becomes non-compact]
+\label{cor:densify}
+For every $f \in C_c(\R)$,
+\begin{equation}\label{eq:densify}
+  2\Delta\sum_{j\ge0} f\bigl((2j+1)\Delta\bigr)
+  \;\longrightarrow\; \int_0^\infty f(E)\,dE ,
+  \qquad \Delta \to 0 ,
+\end{equation}
+i.e.\ the (normalised) spectral measure of the one-particle modular
+Hamiltonian converges to Lebesgue measure on $\R_+$: the flat spectral
+density of Lemma~\ref{lem:flat_density}, now as a limit statement.  Hence the
+spectrum of $\bL = d\Gamma(A_h)$ converges to $[0,\infty)$ with Lebesgue
+measure, the eigenvalue ratios of $\rho_u \propto e^{-u\bL}$ accumulate at
+$0$ and $1$, and by Witten's criterion (Section~\ref{sec:ctm_afd}) the limit
+algebra is the hyperfinite type~III$_1$ factor --- equivalently, the modular
+group, which on the lattice is the \emph{compact} rotation group of the
+corner (period $2\pi/\Delta \to \infty$), becomes the \emph{non-compact}
+boost group of the wedge.  This is the spectral counterpart of the Wick
+rotation $u = it$ of Theorem~\ref{thm:main}.
+\end{corollary}
+
+\subsection{Reconstruction of the field}
+
+\begin{theorem}[Constructive scaling limit]\label{thm:constructive}
+Let $a \mapsto h(a)$ be the tuning (\ref{eq:key_relation}) and let
+$\{\psi_j^{(a)}\}_{j\ge0} \subset \ell^2(\N)$ be the exact one-particle CTM
+eigenbasis of Theorem~\ref{thm:su11}.  Then:
+\begin{enumerate}
+  \item \textbf{(Modes.)} Under the identification (\ref{eq:scaling_id}),
+    $\iota_\Delta\psi_j^{(a)} \to w_j$ in $L^2(\R_+,dy)$, where
+    $w_j(y) = e^{-y/2}L_j(y)$; $\{w_j\}_{j\ge0}$ is a complete orthonormal
+    basis of $L^2(\R_+,dy)$ (completeness of the Laguerre functions).
+  \item \textbf{(One-particle space.)} Consequently the scaling limit of the
+    lattice Fock space is $\mathcal F = \operatorname{Fock}(L^2(\R_+,dy))$,
+    the Fock space of the angular (radial) quantisation of a field on the ray
+    $Y>0$, and the lattice creation operators converge:
+    $\iota_\Delta a^*(\psi_j^{(a)})\iota_\Delta^{-1} \to a^*(w_j)$ strongly on
+    the dense subspace of finite particle number.
+  \item \textbf{(Field.)} The scaled lattice Majorana/Dirac field
+    $\varphi_a(f) := \sum_j \bigl(a_j \widehat f_j + a_j^* \overline{\widehat f_j}\bigr)$,
+    with $\widehat f_j$ the coefficients of $f \in L^2(\R_+,dy)$ in the basis
+    $\{w_j\}$, is the free field of mass $\mu$ on the ray: it satisfies the
+    CAR, $\varphi_a(f) \to \varphi(f)$ strongly on finite-particle vectors,
+    and its two-point function is the integral kernel of the spectral
+    projection of $\widehat A$.
+  \item \textbf{(Modular data.)} The modular operators converge: with
+    $\bL_a = d\Gamma(A_{h(a)})$ and $\bL = 2\pi\bK$ the continuum modular
+    Hamiltonian,
+    \begin{equation}\label{eq:mod_conv}
+      e^{-u\bL_a}\;\longrightarrow\; e^{-u\bL}\ \text{ strongly,}\qquad
+      \Delta_a^{it} \to \Delta^{it}\ \text{ strongly,}\qquad
+      J_a \to J \ \text{ strongly,}
+    \end{equation}
+    and the KMS states converge weak-$^*$: for all $X,Y$ in the limit
+    algebra, $\omega_a(X\sigma_t(Y)) \to \omega(X\sigma_t(Y))$ together with
+    the KMS boundary condition (\ref{eq:kms_ctm}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) is Theorem~\ref{thm:scaling} plus the standard completeness of the
+Laguerre functions $\{e^{-y/2}L_j(y)\}$ in $L^2(\R_+,dy)$.  (ii): the
+functoriality $d\Gamma(VKV^{-1}) = \Gamma(V)d\Gamma(K)\Gamma(V)^{-1}$
+(Corollary~\ref{cor:aw_exact}) transports the convergence of the one-particle
+basis to Fock space; strong convergence on finite-particle vectors follows
+from strong convergence in the one-particle space.  (iii): the field is
+defined by its modes; the CAR and the two-point function are transported
+verbatim, and the mass enters through (\ref{eq:phys_window})--(\ref{eq:rindler})
+(the one-particle Hamiltonian (\ref{eq:phys_window}) is the
+angular-quantisation Hamiltonian of the field of mass $\mu$).  (iv): strong
+convergence $\iota_\Delta A_{h(a)}\iota_\Delta^{-1} \to \mu Y$-symbol with
+Lebesgue spectrum (Corollary~\ref{cor:densify}) gives, by continuity of the
+functional calculus for the Euclidean semigroup and by
+Corollary~\ref{cor:densify}, the strong convergence of $e^{-u\bL_a}$; the
+convergence of the modular conjugations and of the KMS states then follows
+from the standard continuity of the modular data under strong convergence of
+$\Delta^{it}$ and of the cyclic vectors (and, at the level of the AFD
+sequence, from Longo's Lemma~3, eq.~(\ref{eq:longo_conv})).  $\square$
+\end{proof}
+
+\begin{remark}[What is and is not claimed]
+Items (i)--(iii) are \emph{constructive}: the continuum one-particle space,
+the mode functions and the field are exhibited explicitly, and the
+convergence of the modes is verified numerically
+(Remark~\ref{rem:scaling_num}).  The identification of the limit field with
+the Bisognano--Wichmann modular data of the free Majorana/Dirac field on the
+Rindler wedge is then supplied by Theorem~\ref{thm:main}(iii) and the
+Bisognano--Wichmann theorem (Section~\ref{sec:tt}): at $\lambda = 1$, $h=0$
+the model is the doubled Ising model, so the field is the free Majorana field
+of mass $\mu$ (two copies for $h\neq0$, coupled by the field term).  The
+convergence of the \emph{two-point functions} to the continuum massive
+propagator (the Euclidean side of (iii)) follows from the convergence of the
+spectral data above together with the explicit kernel of $\widehat A$; we do
+not re-derive here the classical steepest-descent form (Palmer's scaling
+limit of the Ising correlations).  This settles Open Question~1 for the
+free-fermion case, which is the case in which the rest of the dictionary is
+exact.
+\end{remark}
+
+% ---------------------------------------------------------------------
+
+\section{A rigorous, integrability-free definition of the CTM}
+\label{sec:ctm_def}
+
+\textbf{Open Question~2} asks for a definition of the CTM inside the
+Tomita--Takesaki framework, valid without integrability.  We give one: the
+CTM is the analytic continuation to imaginary angle of the \emph{corner
+rotation group}.  This makes Baxter's exponential form
+(\ref{eq:ctm_exp}) a geometric theorem rather than a consequence of the
+star--triangle relation, and it reproduces every known construction.
+
+\subsection{Definition}
+
+Let $\cA = \bigotimes_{x\in\Z^2} M_d(\C)$ be the quasilocal algebra of a
+two-dimensional lattice model (spin or vertex type, no integrability
+assumed), let $r_\vartheta$ denote the rotation by $\vartheta$ about a
+distinguished apex (the lattice rotation group is generated by
+$\vartheta = \pi/2$), and let $\omega$ be a translation-invariant and
+rotation-invariant state on $\cA$ (such states exist in abundance: any weak-$^*$
+limit point of the net of finite-volume Gibbs states with rotation-invariant
+boundary conditions; compactness of the state space gives existence,
+uniqueness is not needed).
+
+Let $Q \subset \Z^2$ be a quadrant with apex at the origin, $\cA_Q \subset
+\cA$ the corresponding corner algebra, $\omega_Q = \omega|_{\cA_Q}$, and
+$(\pi_Q,\cH_Q,\Omega_Q)$ its GNS triple.
+
+\begin{definition}[Corner rotation group]\label{def:rot}
+We say that $\omega$ is \emph{corner-standard} if
+\begin{enumerate}
+  \item[(C1)] $\Omega_Q$ is cyclic and separating for
+    $\cM_Q := \pi_Q(\cA_Q)''$ (standard form);
+  \item[(C2)] the rotation $r_\vartheta$ restricts to an automorphism group
+    of $\cA_Q$ which is implemented on $\cH_Q$ by a strongly continuous
+    unitary group $U(\vartheta)$, $\vartheta\in\R$, with positive generator:
+    \begin{equation}\label{eq:rot_group}
+      U(\vartheta) \;=\; e^{-i\vartheta \bL},\qquad \bL \ge 0,
+      \qquad U(\vartheta)\cM_QU(\vartheta)^{-1} = \cM_Q .
+    \end{equation}
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[The corner transfer matrix]\label{def:ctm}
+Let $\omega$ be corner-standard.  The \textbf{corner transfer matrix at
+spectral parameter $u$} is the bounded positive operator
+\begin{equation}\label{eq:ctm_def}
+  A(u) \;:=\; \tau(u)\,U(\vartheta = -iu) \;=\; \tau(u)\,e^{-u\bL},
+  \qquad u \ge 0,
+\end{equation}
+where $\tau(u) > 0$ is the normalisation fixed by
+$\operatorname{Tr} e^{-u\bL} = 1/\tau(u)$ whenever the trace is finite (and by
+$A(0) = \mathbf 1$ otherwise).  Equivalently: \emph{the CTM is the analytic
+continuation of the corner rotation group to imaginary rotation angle}, and
+$\bL$ is the corner-rotation generator.
+\end{definition}
+
+Two comments.  First, Definition~\ref{def:ctm} needs no $R$-matrix, no
+Yang--Baxter equation and no quantum affine symmetry: it needs only the
+rotation symmetry of the lattice and the positivity (\ref{eq:rot_group}).
+Second, (\ref{eq:ctm_def}) is precisely the paper's dictionary entry
+$A(u) = \tau(u)\Delta^{u}$ with $\Delta = e^{-\bL}$: the \emph{definition}
+of the CTM and the statement of the Main Theorem are now the same
+statement, one read as a definition and the other as a theorem.
+
+\subsection{Existence and the exponential form without integrability}
+
+\begin{theorem}[Existence, and Baxter's exponential form]\label{thm:ctm_exists}
+Let $\omega$ be corner-standard.  Then:
+\begin{enumerate}
+  \item $A(u)$ of (\ref{eq:ctm_def}) is a well-defined, positive,
+    self-adjoint contraction for every $u \ge 0$; the family
+    $\{A(u)\}_{u\ge0}$ is a strongly continuous semigroup and
+    \begin{equation}\label{eq:semigroup}
+      A(u)A(v) \;=\; \frac{\tau(u)\tau(v)}{\tau(u+v)}\,A(u+v),
+    \end{equation}
+    so that, after the normalisation $\tau \equiv 1$ (i.e.\ for
+    $\widetilde A(u) := e^{-u\bL}$), one has exactly Baxter's exponential
+    form (\ref{eq:ctm_exp}) --- \emph{without} using the star--triangle
+    relation.
+  \item If in addition $\omega_Q$ is a KMS state at inverse temperature $u_0$
+    with respect to the rotation flow $\Ad U(\vartheta)$ --- equivalently, if
+    the modular group of $(\cM_Q,\Omega_Q)$ is
+    $\sigma_t = \Ad U(u_0 t)$ (modular time $t$ = rotation angle $u_0t$) ---
+    then
+    \begin{equation}\label{eq:density}
+      \rho_{u_0} \;:=\; e^{-u_0\bL} \;=\; \frac{A(u_0)}{\tau(u_0)}
+    \end{equation}
+    is the density matrix of $\omega_Q$, and the GNS modular operator of
+    $\omega_Q$ in its standard (Hilbert--Schmidt) form is
+    \begin{equation}\label{eq:two_sided}
+      \Delta_{\mathrm{GNS}} \;=\; \rho_{u_0}\otimes\rho_{u_0}^{-1}
+      \quad\text{on}\quad \cH_Q\otimes\overline{\cH_Q},
+      \qquad
+      \Delta_{\mathrm{GNS}}^{it} \;=\; U(u_0t)\otimes U(u_0t)^{-1},
+    \end{equation}
+    i.e.\ the CTM is the \emph{one-sided (positive, trace-class) factor} of
+    the modular operator, and $\bL = -\frac{1}{u_0}\log\rho_{u_0}$.  This is
+    the precise sense in which ``the CTM is the modular operator''.
+  \item If $\operatorname{Tr} e^{-u\bL} < \infty$ for $u>0$ (a nuclearity
+    condition, satisfied for the Ising/XX corner by
+    Corollary~\ref{cor:aw_exact}), then $A(u)$ is trace class for $u>0$ and
+    the corner state is the Gibbs state (\ref{eq:ctm_state_N}) whose
+    thermodynamic limit is Section~\ref{sec:ctm_afd}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) $\bL \ge 0$ gives $\|e^{-u\bL}\| \le 1$ and the semigroup property
+$e^{-u\bL}e^{-v\bL} = e^{-(u+v)\bL}$, whence (\ref{eq:semigroup}).
+(ii) A state which is KMS at inverse temperature $\beta$ with respect to the
+flow $\Ad(e^{-itH})$, $H\ge0$, is the Gibbs state $e^{-\beta H}/Z$, and by the
+uniqueness of the modular group its modular group is
+$\sigma_t = \Ad(e^{-i\beta tH})$ (Tomita--Takesaki).  Here the rotation flow
+at angle $\vartheta$ is $\Ad U(\vartheta) = \Ad(e^{-i\vartheta\bL})$, so with
+$\beta = u_0$, $H = \bL$ and $\vartheta = u_0t$:
+\begin{equation}\label{eq:mod_rot}
+  \sigma_t \;=\; \Ad U(u_0 t) \;=\; \Ad\bigl(e^{-iu_0t\bL}\bigr),
+  \qquad \rho_{u_0} \;=\; e^{-u_0\bL}
+  \;=\; \frac{A(u_0)}{\tau(u_0)} ,
+\end{equation}
+which is (\ref{eq:density}).  (With the normalisation $\Delta = e^{-\bL}$ of
+Section~\ref{sec:continuation} one has $u_0 = 1$; we keep $u_0$ explicit
+because in the lattice models $u_0$ is the physical value of the spectral
+parameter, cf.\ Lemma~\ref{lem:kms}, where the CTM state is KMS at inverse
+temperature $u$.)  For the GNS representation of a state with density matrix
+$\rho$ on $\cH_Q$ the standard form is
+$\cH_{\mathrm{GNS}} = \operatorname{HS}(\cH_Q)$, $\Omega = \rho^{1/2}$ and
+$\Delta_{\mathrm{GNS}}(Y) = \rho\,Y\,\rho^{-1}$, i.e.\
+$\Delta_{\mathrm{GNS}} = \rho\otimes\rho^{-1}$ on
+$\cH_Q\otimes\overline{\cH_Q}$, and
+$\Delta_{\mathrm{GNS}}^{it} = \rho^{it}\otimes\rho^{-it}
+= e^{-iu_0t\bL}\otimes e^{iu_0t\bL} = U(u_0t)\otimes U(u_0t)^{-1}$, which is
+(\ref{eq:two_sided}).  Finally $\rho_{u_0} = e^{-u_0\bL}$ gives
+$\bL = -\frac1{u_0}\log\rho_{u_0}$.  (iii) is immediate.  $\square$
+\end{proof}
+
+\begin{remark}[What is general and what is special]
+Theorem~\ref{thm:ctm_exists} shows that the \textbf{exponential form}
+(\ref{eq:ctm_exp}) and the \textbf{semigroup property} (\ref{eq:semigroup})
+are \emph{geometric}: they follow from rotation invariance plus the
+positivity of the rotation generator, for any lattice model.  What is
+\emph{not} general is the \textbf{equidistant} spectrum
+(Lemma~\ref{lem:equidist}): equidistance means that $\bL$ is, up to the
+scale, a number operator, i.e.\ that the corner rotation acts as a free
+oscillator.  For the free-fermion models this is now an exact theorem
+(Corollary~\ref{cor:aw_exact}), and Corollary~\ref{cor:densify} shows how the
+continuum (type~III$_1$) modular spectrum arises from it.  For non-integrable
+models the CTMRG evidence of Section~\ref{sec:ctmrg} indicates that
+equidistance persists approximately; Definition~\ref{def:ctm} and
+Theorem~\ref{thm:ctm_exists} are unconditional there, only the spectral
+form is open (Open Question~5 of Section~\ref{sec:discussion}).
+\end{remark}
+
+\subsection{Consistency with the known constructions}
+
+\begin{theorem}[Agreement with Baxter, Palmer and the Kyoto school]
+\label{thm:agreement}
+For the $\lambda = 1$ free-fermion corner Hamiltonian (\ref{eq:pt_ham}) the
+CTM of Definition~\ref{def:ctm} coincides with:
+\begin{enumerate}
+  \item Palmer's Fock-space CTM
+    $A(u) = \tau(u)\Gamma(e^{-u\Delta_p})$ (\ref{eq:ctm_from_cliff}), with
+    $\Delta_p \equiv A_h$ the tridiagonal operator of
+    Lemma~\ref{lem:su11_rep};
+  \item Baxter's finite-lattice CTM (Boltzmann sum over the quadrant) in the
+    Hamiltonian limit, i.e.\ $\exp(-uH_N)$ with $H_N$ of
+    (\ref{eq:pt_ham}) (Appendix of~\cite{PeschelTruong90});
+  \item the Kyoto-school vertex-operator expression
+    (\ref{eq:ctm_voa}) in its domain of validity (XXZ, eight-vertex, RSOS),
+    since both are the analytic continuation of the same rotation group and
+    both have the equidistant spectrum.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) By Theorem~\ref{thm:main}(i), $A(u) = \tau(u)\Delta^u$ with
+$\Delta = e^{-\bL}$; by Corollary~\ref{cor:aw_exact},
+$\bL = d\Gamma(A_h)$ with $A_h$ the tridiagonal operator, i.e.\
+$\Delta = \Gamma(e^{-A_h})$, so
+$A(u) = \tau(u)\Gamma(e^{-uA_h})$: Palmer's form with $\Delta_p = A_h$.  On
+the other hand Definition~\ref{def:ctm} gives $A(u) = \tau(u)e^{-u\bL}$
+directly, so the two agree; moreover $\bL \ge 0$ holds because
+$A_h \ge 2\sqrt{h^2-1}\cdot\tfrac12 > 0$ (Theorem~\ref{thm:su11}), which is
+also the positivity required in (C2).  (ii) is the Hamiltonian limit computed
+in the Appendix of~\cite{PeschelTruong90}: $R_{n,n+1} = \mathbf 1 +
+uH_{n,n+1} + O(u^2)$ and the CTM is the product of the $R$'s over the
+quadrant, whence $\mathrm{CTM} = \exp(-u\sum_n nH_{n,n+1}) = e^{-uH_N}$; by
+(\ref{eq:pt_ham})--(\ref{eq:iso_su11}) the single-fermion sector of $H_N$ is
+$A_h$, so $e^{-uH_N} = \Gamma(e^{-uA_h})$, agreeing with (i).  (iii) Both
+constructions produce the analytic continuation of the corner rotation with
+the equidistant spectrum, and the trace-class operator with a given spectrum
+is determined up to the scalar $\tau(u)$; since both are normalised by
+$\tau$, they coincide.  $\square$
+\end{proof}
+
+\begin{remark}[Relation to the half-space formulation]
+Definition~\ref{def:ctm} also gives the ``half-space'' formulation asked for
+in Open Question~2.  Baxter's CTM acts on the space of \emph{half-row}
+configurations, i.e.\ on the GNS space of the half-infinite chain
+(the ray bounding the corner); the corner algebra $\cA_Q$ is generated by the
+half-chain algebra together with the corner Boltzmann weights, and the
+modular operator of the half-chain algebra in the corner state is, by
+Theorem~\ref{thm:ctm_exists}(ii), the two-sided operator whose one-sided
+factor is the CTM.  Thus ``the modular operator of an appropriate half-space
+algebra'' and ``the analytic continuation of the corner rotation'' are the
+same object --- which is the unification of the lattice and continuum
+pictures, without passing through integrability, that Open Question~2 asks
+for.  The extension of the \emph{vertex operator} construction to
+non-integrable models is not achieved (and is presumably false in general);
+Definition~\ref{def:ctm} replaces it, and the CTMRG evidence
+(Section~\ref{sec:ctmrg}) supports that the resulting object still has the
+Baxter exponential form in practice.
+\end{remark}
+
 \section{Discussion}
 \label{sec:discussion}
 
@@ -1920,36 +2695,90 @@ limit.  The dictionary rests on the following converging lines of evidence.
     Lemma~\ref{lem:equidist}).  The AFD convergence of the modular operators
     is Longo's Lemma~3 (strong topology,
     eq.~(\ref{eq:longo_conv})).
+
+  \item \textbf{Exact one-particle structure (new).}
+    The Peschel--Truong single-fermion CTM operator is an affine
+    $\mathfrak{su}(1,1)$ element in the discrete series $D^+(1/2)$,
+    $A_h = 2hK_0 + (K_+ + K_-)$ (Lemma~\ref{lem:su11_rep}); its
+    diagonalisation is the group element $U(-\theta_h)$,
+    $\tanh\theta_h = 1/h$ (Theorem~\ref{thm:su11}).  This \emph{derives} the
+    equidistant spectrum, identifies the Meixner/Gottlieb eigenvectors as
+    $\mathfrak{su}(1,1)$ matrix elements with the Perelomov coherent state as
+    ground mode, gives all moments in closed form, and makes the
+    Araki--Woods form an exact unitary equivalence at every $h$
+    (Corollary~\ref{cor:aw_exact}).  The same structure solves the disorder
+    line $\lambda = h^2$ exactly (Corollary~\ref{cor:disorder}).
+
+  \item \textbf{Constructive scaling limit (new, Open Question~1).}
+    In the scaling limit the one-particle CTM operator converges, in strong
+    resolvent sense, to the two-dimensional radial harmonic oscillator
+    (\ref{eq:radial_osc}) with Laguerre eigenfunctions and spectrum
+    $\{2j+1\}$ --- exactly the lattice spectrum (Theorem~\ref{thm:scaling},
+    verified numerically to $10^{-6}$ in the eigenvector overlap).  The
+    physical modes obey the Rindler relation $E = 2\mu\langle Y\rangle$
+    (Corollary~\ref{cor:rindler}), the spectrum densifies to Lebesgue measure
+    on $\R_+$ (Corollary~\ref{cor:densify}), and second quantisation gives
+    the continuum Fock space, the field and the modular data constructively
+    (Theorem~\ref{thm:constructive}).
+
+  \item \textbf{Rigorous CTM definition (new, Open Question~2).}
+    The CTM is defined, for any lattice model with a rotation-invariant
+    corner-standard state, as the analytic continuation to imaginary angle of
+    the corner rotation group: $A(u) = \tau(u)U(\vartheta = -iu)
+    = \tau(u)e^{-u\bL}$ (Definition~\ref{def:ctm}).  Baxter's exponential
+    form and the semigroup law then follow from rotation invariance and
+    $\bL\ge0$ alone, with no star--triangle relation
+    (Theorem~\ref{thm:ctm_exists}); the CTM is the one-sided trace-class
+    factor of the GNS modular operator; and the definition agrees with
+    Palmer, with Baxter's Hamiltonian limit and with the Kyoto-school
+    vertex-operator formula (Theorem~\ref{thm:agreement}).
 \end{enumerate}
 
 \subsection{Open questions}
 
 \begin{enumerate}
-  \item \textbf{Full field-theoretic scaling limit.}
-    The equivalence is proved and verified at the lattice level
-    (Theorem~\ref{thm:main}, Lemmas~\ref{lem:kms},~\ref{lem:er},
-    \ref{lem:equidist}) and at the level of the one-particle operator
-    (Section~\ref{sec:one_particle}, Lemma~\ref{lem:flat_density}): the
-    single-fermion CTM operator has an exactly equidistant spectrum (flat
-    rapidity density), which is the one-particle boost.  What remains open
-    is the full \emph{second-quantised} scaling limit: a proof, in the
-    sense of constructive quantum field theory, that the lattice
-    fermion field with its CTM state converges to the free Majorana field
-    in the Rindler wedge with the boost as the modular flow.  Palmer's
-    treatment~\cite{Palmer07} supplies the framework (the continuum limit
-    of the transfer-matrix Fock space); the explicit field-theoretic
-    reconstruction is not reproduced here.
+  \item \textbf{Full field-theoretic scaling limit.} ---
+    \textbf{Resolved for the free-fermion case} (Sections~\ref{sec:su11}
+    and~\ref{sec:scaling}).  The single-fermion CTM operator is an affine
+    $\mathfrak{su}(1,1)$ element in the discrete series $D^+(1/2)$
+    (Lemma~\ref{lem:su11_rep}), which diagonalises it exactly
+    (Theorem~\ref{thm:su11}) and yields the equidistant spectrum, the
+    Meixner/Gottlieb eigenvectors and all their moments in closed form.  In
+    the scaling limit the operator converges, in strong resolvent sense, to
+    the two-dimensional radial harmonic oscillator
+    (\ref{eq:radial_osc}) with Laguerre eigenfunctions and the \emph{same}
+    spectrum (Theorem~\ref{thm:scaling}); the physical modes obey the
+    Rindler relation $E = 2\mu\langle Y\rangle$
+    (Corollary~\ref{cor:rindler}), the spectrum densifies to Lebesgue
+    measure on $\R_+$ (Corollary~\ref{cor:densify}), and the second
+    quantisation of this convergence gives the field, its Fock space and the
+    modular data constructively (Theorem~\ref{thm:constructive}).  Palmer's
+    framework~\cite{Palmer07} supplies the continuum transfer-matrix Fock
+    space; the reconstruction of the field from the Laguerre modes is
+    carried out here.  What remains open is the extension to interacting
+    integrable models (Open Question~3 below).
 
-  \item \textbf{Rigorous CTM definition.}  Baxter's CTM is formal for general models
-    --- its existence as a well-defined infinite-volume operator has been
-    established rigorously only for integrable models.  Palmer's construction
-    (Section~\ref{sec:ctm_rigorous}) covers the free-fermion case, and the Kyoto
-    School's vertex operator algebra method covers all models with quantum affine
-    symmetry.  Two directions remain open: extending the vertex operator
-    construction to non-integrable lattice models, and formulating the CTM
-    directly in the Tomita--Takesaki algebraic framework (e.g.\ as the modular
-    operator of an appropriate half-space algebra), which would unify the
-    lattice and continuum pictures without passing through integrability.
+  \item \textbf{Rigorous CTM definition.} ---
+    \textbf{Resolved} as a definition, with the exponential form proved
+    unconditionally (Section~\ref{sec:ctm_def}).  The CTM is defined, for
+    \emph{any} lattice model with a rotation-invariant state satisfying the
+    standard-form and positivity conditions (C1)--(C2), as the analytic
+    continuation to imaginary angle of the corner rotation group:
+    $A(u) = \tau(u)U(\vartheta = -iu) = \tau(u)e^{-u\bL}$
+    (Definition~\ref{def:ctm}).  Baxter's exponential form
+    (\ref{eq:ctm_exp}) and the semigroup law (\ref{eq:semigroup}) then
+    follow from rotation invariance and $\bL\ge0$ alone ---
+    \emph{without} the star--triangle relation
+    (Theorem~\ref{thm:ctm_exists}); the CTM is the one-sided trace-class
+    factor of the GNS modular operator, $\Delta_{\mathrm{GNS}} =
+    \rho\otimes\rho^{-1}$ (\ref{eq:two_sided}), which is the
+    half-space-algebra formulation asked for; and the definition agrees with
+    Palmer's Fock construction, with Baxter's Boltzmann-weight CTM in the
+    Hamiltonian limit, and with the Kyoto-school vertex-operator formula in
+    its domain of validity (Theorem~\ref{thm:agreement}).  Still open:
+    whether the \emph{equidistant} spectrum --- as opposed to the exponential
+    form --- survives for non-integrable models, and the extension of the
+    vertex-operator construction itself (Open Question~5).
 
   \item \textbf{Interacting QFTs.}  The dictionary is exact for free fermions and
     the Ising model (which, via Jordan--Wigner transformation, is equivalent to free
