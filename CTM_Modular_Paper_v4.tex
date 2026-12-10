@@ -35,6 +35,7 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
 
@@ -79,9 +80,9 @@ follow with no thermodynamic limit.  In the continuum limit the operator
 converges, in strong resolvent sense, to the two-dimensional radial harmonic
 oscillator (up to one form-domain identification, made explicit below), with Laguerre eigenfunctions and the same spectrum; the physical
 modes obey the Rindler relation $E=2\mu\langle Y\rangle$, the spectrum
-densifies to Lebesgue measure on $\R_+$, and, subject to convergence of the one-particle kernels, which is not proved
-here, second quantisation
-reconstructs the field and its modular data.  \emph{The definition of the CTM.}
+densifies to Lebesgue measure on $\R_+$, and second quantisation
+reconstructs the field and its modular data, the one-particle kernels
+converging in the topology of smeared two-point functions.  \emph{The definition of the CTM.}
 We define it as the
 analytic continuation to imaginary angle of the corner rotation group,
 $A(u):=\tau(u)e^{-u\bL}$.  Baxter's exponential form then holds by
@@ -1751,6 +1752,56 @@ and of the cyclic vectors and, at the level of the AFD sequence, from the
 convergence hypothesis (\ref{eq:longo_conv}).
 \end{proof}
 
+\begin{proposition}[Kernel convergence]\label{prop:kernels}
+Assume the strong resolvent convergence (\ref{eq:scaling_conv}) of
+Theorem~\ref{thm:scaling} and put
+$H_a=\iota_\Delta(A_h/\Delta_h)\iota_\Delta^{-1}$.  Then for every
+$f\in C_b(\R)$,
+\begin{equation}\label{eq:kernel_conv}
+  f(H_a)\;\longrightarrow\;f(\widehat A)\qquad\text{strongly on }L^2(\R_+,dy),
+\end{equation}
+and consequently, for all $\psi,\chi\in L^2(\R_+,dy)$,
+\begin{equation}\label{eq:kernel_matrix}
+  \sum_{j\ge0} f\bigl(2j+1\bigr)\,
+  \langle\psi,\psi^{(a)}_j\rangle\langle\psi^{(a)}_j,\chi\rangle
+  \;\longrightarrow\;
+  \sum_{j\ge0} f\bigl(2j+1\bigr)\,\langle\psi,w_j\rangle\langle w_j,\chi\rangle .
+\end{equation}
+The two-point function of any gauge-invariant quasi-free state whose
+one-particle density is $f(H_a)$ therefore converges, as a distribution in two
+points, to the corresponding continuum two-point function.  In particular the
+passage from the convergence of the spectral data to the convergence of the
+one-particle kernels --- the step left open in
+Theorem~\ref{thm:constructive}(iii) --- requires no further analytic input.
+\end{proposition}
+\begin{proof}
+By (\ref{eq:pt13}) and (\ref{eq:scaling_spec}) both $H_a$ and $\widehat A$ have
+spectrum contained in $[1,\infty)$.  Extend $f$ to $\R$ by $f(x)=f(1)$ for
+$x<1$: then $f\in C_b(\R)$ and $f(H_a)$, $f(\widehat A)$ are unchanged, and
+strong resolvent convergence together with a common lower bound implies
+$f(H_a)\to f(\widehat A)$ strongly for every bounded continuous $f$
+\cite[Thm.~VIII.20]{ReedSimon1}.  The matrix element (\ref{eq:kernel_matrix}) is
+the spectral representation of $f(H_a)$ in the lattice eigenbasis
+$\{\psi^{(a)}_j\}$ and of $f(\widehat A)$ in the Laguerre basis $\{w_j\}$ of
+(\ref{eq:scaling_spec}).
+\end{proof}
+
+\begin{remark}[What the kernel convergence does not give]
+\label{rem:kernel_scope}
+Equation~(\ref{eq:kernel_conv}) is not pointwise convergence of the kernel
+$K_a(y,y')\to K(y,y')$.  The lattice eigenfunctions themselves do converge at
+fixed mode number and fixed $y$, and they do so linearly in the spacing: for
+$j=0,1,2$ the sup-norm deviation
+$\sup_{y\in[0.6,3]}|\psi^{(a)}_j(y)-w_j(y)|$ follows $\Delta_h^{1.0}$ over
+$\Delta_h\in[0.06,0.32]$, while the spectra agree exactly
+(\texttt{tests/verify\_kernel\_convergence.py}).  But the number of modes per
+unit $y$ grows as $1/(2\Delta_h)$ --- the diagonal of the resolution of the
+identity is $\sum_j|\psi^{(a)}_j(y)|^{2}=1/(2\Delta_h)$ exactly --- so the
+kernel has no pointwise limit and is a distribution in two points.  That is the
+topology in which a Wightman two-point function is defined, and it is the
+topology in which the statement is used below.
+\end{remark}
+
 \begin{remark}[What is and is not claimed]
 Items (i)--(iii) are \emph{constructive}: the continuum one-particle space, the
 mode functions and the field are exhibited explicitly, and the convergence of
@@ -1762,16 +1813,17 @@ is established here is that the $\lambda=1$ chain is the doubled Ising
 (free-fermion) model, gapless at $h=0$ and massive for $h>1$, and that the tuning
 (\ref{eq:key_relation}) places it in the massive regime, so that \emph{if} the
 limit algebra is the wedge algebra the limit field is the free Majorana field of
-mass $\mu$.  The convergence of the \emph{two-point}
-functions to the continuum massive propagator \emph{would} follow from the
-convergence of the spectral data above together with the explicit kernel of
-$\widehat A$; the passage from spectral convergence to convergence of kernels is
-the remaining analytic step, and the classical steepest-descent form of the
-scaling limit of the Ising correlations is not re-derived here.  This settles the passage to the continuum for the
+mass $\mu$.  The convergence of the \emph{two-point} functions to the continuum
+massive propagator follows from the spectral data above in the sense of
+Proposition~\ref{prop:kernels}: the one-particle kernels converge in the
+operator topology of smeared two-point functions, which is the topology in
+which a Wightman distribution is defined.  Pointwise kernel convergence is not
+claimed, and is false in the limit (Remark~\ref{rem:kernel_scope}); the
+classical steepest-descent form of the scaling limit of the Ising correlations
+is not re-derived here.  This settles the passage to the continuum for the
 free-fermion case --- the case in which the rest of the correspondence is exact
---- up to two steps, one assumed and one unproved: the identification of the
-limit algebra with the wedge algebra (assumed) and the passage from spectral
-convergence to convergence of kernels (open).
+--- up to one assumed step: the identification of the limit algebra with the
+wedge algebra.
 \end{remark}
 
 \section{The CTM as the analytic continuation of the corner rotation}
@@ -2039,8 +2091,9 @@ diverges as the lattice spacing shrinks, and the spectral measure converges to
 Lebesgue measure on $\R_+$ --- the flat density of the half-line boost, and the
 spectral counterpart of the passage from the compact rotation group of the
 corner to the non-compact boost group of the wedge.  Second quantisation then
-reconstructs the field, its Fock space and its modular data, subject to the
-convergence of the one-particle kernels, which is not proved here.
+reconstructs the field, its Fock space and its modular data; the one-particle
+kernels converge in the operator topology of Proposition~\ref{prop:kernels},
+which is the topology of smeared two-point functions.
 
 Separately, the corner transfer matrix was defined, for arbitrary lattice
 models, as the analytic continuation to imaginary angle of the corner rotation
@@ -2134,11 +2187,12 @@ as a candidate analytic criterion rather than a proof.
     thermodynamic limit in a suitable topology, and whether the exponential
     decay of the CTM spectrum observed numerically reflects an underlying
     analyticity in a strip containing the imaginary axis.
-  \item \textbf{The continuum two-point function.}  The convergence of the
-    spectral data obtained here, combined with the explicit kernel of
-    $\widehat A$, determines the continuum two-point function; making contact
-    with the classical steepest-descent asymptotics of the Ising correlations
-    would complete the constructive picture.
+  \item \textbf{Pointwise kernels.}  The one-particle kernels converge as
+    distributions (Proposition~\ref{prop:kernels}), not pointwise, because
+    the mode density diverges as $1/\Delta_h$ (Remark~\ref{rem:kernel_scope}).
+    Whether the resummed kernel admits a nuclear-topology limit, and how that
+    limit is related to the classical steepest-descent asymptotics of the Ising
+    correlations, is open.
 \end{enumerate}
 
 \section*{Acknowledgments}
@@ -2254,6 +2308,11 @@ Comm.\ Math.\ Phys.\ 31 (1973) 83--112.
 P.R.\ Halmos,
 \emph{Two subspaces},
 Trans.\ Amer.\ Math.\ Soc.\ 144 (1969) 381--389.
+
+\bibitem{ReedSimon1}
+M.\ Reed and B.\ Simon,
+\emph{Methods of Modern Mathematical Physics {I}: Functional Analysis},
+Academic Press, New York, 1980.
 
 \bibitem{GiudiciEtAl18}
 G.\ Giudici, T.\ Mendes-Santos, P.\ Calabrese, and M.\ Dalmonte,
