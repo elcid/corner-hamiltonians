@@ -64,9 +64,11 @@ the modular flow shifts the spectral parameter; and the Wick rotation $u=it$
 maps the CTM semigroup onto the modular group, which in the infinite-volume
 limit is the Bisognano--Wichmann boost group of the wedge.  Reflection
 positivity supplies the Euclidean realisation of that group, and Longo's
-theorem for approximately finite-dimensional algebras carries the limit to the
-type~III$_1$ algebra, conditionally on the Connes-invariant hypothesis stated
-in the text, which is assumed and not proved.
+theorem for approximately finite-dimensional algebras supplies the modular
+group in the thermodynamic limit --- its strong convergence along the
+finite-volume sequence is assumed, not proved --- reaching the type~III$_1$
+algebra conditionally on the Connes-invariant hypothesis stated in the text,
+which is likewise assumed.
 
 Two structural questions are addressed.  \emph{The scaling limit.}  For the
 $\lambda=1$ ($XX$, i.e.\ doubled-Ising) corner the single-fermion CTM operator
@@ -258,7 +260,7 @@ For physical values of the spectral parameter $u$,
 where $\bL$ is the \textbf{CTM Hamiltonian}: a positive self-adjoint operator
 with discrete spectrum.  In diagonal form
 \begin{equation}\label{eq:ctm_diag}
-  \bigl[A_d(u)\bigr]_{r,r} \;=\; \exp(-\alpha_r u),\qquad
+  \bigl[A_d(u)\bigr]_{r,r} \;=\; \tau(u)\,\exp(-\alpha_r u),\qquad
   \alpha_r\ge 0,\ \alpha_1=0,
 \end{equation}
 with an \textbf{equidistant} spectrum $\alpha_r=(r-1)\delta$ in the
@@ -327,8 +329,8 @@ where $\rho$ is the half-sum of positive roots.  The factor $q^{-2\rho}$
 supplies the convergence: it acts diagonally with eigenvalues in $(0,1)$ for
 $|q|<1$, so the trace converges absolutely and $A(u)$ is trace class.  The
 equidistant spectrum then follows from the weight-space decomposition: for
-$\widehat{\mathfrak{sl}}_2$ the weights are $\Lambda-n\delta$, giving
-$q^{-2(\rho,\Lambda-n\delta)}=q^{-h+nd}$.  This has been carried out for the
+$\widehat{\mathfrak{sl}}_2$ the weights are $\Lambda-n\delta_{\mathrm{aff}}$, giving
+$q^{-2(\rho,\Lambda-n\delta_{\mathrm{aff}})}=q^{-h+nd}$.  This has been carried out for the
 XXZ chain~\cite{DFJMN93}, for the eight-vertex model and for the RSOS
 models~\cite{JimboMiwa95}.
 
@@ -381,14 +383,19 @@ normal state
 \end{equation}
 The algebras form an increasing sequence $M_1\subset M_2\subset\cdots$, whose
 weak closure $M_\infty=(\bigcup_NM_N)''$ is approximately finite-dimensional
-(AFD, hyperfinite).  Longo's theorem~\cite{Longo78} then gives the modular
-automorphism group of the limit: for any AFD algebra with a cyclic separating
-vector, $\Delta^{it}$ is the strong limit of the finite-dimensional modular
-operators,
+(AFD, hyperfinite), so the modular group of the limit exists
+(Longo~\cite{Longo78} proves existence for AFD algebras with a cyclic separating
+vector).  That the limit group is the \emph{strong limit} of the
+finite-dimensional modular operators,
 \begin{equation}\label{eq:longo_conv}
   \bigl\|\Delta^{it}x-\Delta_N^{it}x\bigr\|\;\longrightarrow\;0 ,
-  \qquad \Delta_N=\rho_N\otimes \rho_N^{-1},\quad \rho_N\propto e^{-u\bL_N}.
+  \qquad \Delta_N=\rho_N\otimes \rho_N^{-1},\quad \rho_N\propto e^{-u\bL_N},
 \end{equation}
+is \emph{assumed}: it is a martingale-type convergence, expected from the
+monotone character of the sequence, whose derivation for this family we do not
+carry out.  It is the unproved step between the finite-volume identity and the
+infinite-volume statement; the other hypotheses of this paper are stated where
+they enter.
 Since the eigenvalue ratios of $\rho_N$ are $\{e^{-n\delta\,u}\}$ (with
 $\delta$ the common level spacing) and
 these accumulate at $0$ and $\infty$ rather than converging to a single value, so
@@ -451,12 +458,15 @@ vacuum is the eigenvector of $V$ with the \textbf{largest eigenvalue}.
 
 The spectral splitting (\ref{eq:polarization}) defined by the transfer-matrix
 eigenvalues ($<1$ versus $>1$) is the lattice counterpart of the spectral
-decomposition of the \textbf{one-particle modular operator} $\Delta_p$,
+decomposition of the \textbf{one-particle modular operator}
+$\Delta_p^{\mathrm{mod}}:=e^{-\Delta_p}$ (so that $\bL=d\Gamma(\Delta_p)$ and
+$-\log\Delta_p^{\mathrm{mod}}=\Delta_p$ on the one-particle space),
 \begin{equation}
-  \Delta_p \;=\; \int_0^\infty \lambda\,dE_p(\lambda),
+  \Delta_p^{\mathrm{mod}} \;=\; \int_0^\infty s\,dE_p(s),
 \end{equation}
-with $W_+$ corresponding to $\Delta_p<1$ (creation) and $W_-$ to
-$\Delta_p>1$ (annihilation).  In the Araki--Woods representation of the free field this splitting
+with $W_+$ corresponding to $\Delta_p^{\mathrm{mod}}<1$ (creation, i.e.\
+$\Delta_p>0$) and $W_-$ to $\Delta_p^{\mathrm{mod}}>1$ (annihilation, i.e.\
+$\Delta_p<0$).  In the Araki--Woods representation of the free field this splitting
 implements the modular automorphism $\sigma_t$ as a Bogoliubov transformation.
 The correspondence is summarised in Table~\ref{tab:palmer_modular}.
 
@@ -466,11 +476,11 @@ The correspondence is summarised in Table~\ref{tab:palmer_modular}.
 \begin{tabular}{p{0.46\textwidth} p{0.46\textwidth}}
   \hline
   \textbf{Palmer, planar Ising model} & \textbf{Modular theory} \\ \hline
-  Transfer matrix $V$ & One-particle modular operator $\Delta_p$ \\
-  Largest eigenvalue of $V$ & $\Delta_p=0$ (fixed point, $\Delta=1$) \\
-  $W_+$: eigenvalues $<1$ & $\Delta_p<1$: creation sector \\
-  $W_-$: eigenvalues $>1$ & $\Delta_p>1$: annihilation sector \\
-  Vacuum killed by $W_-$ & Fock vacuum: $\Delta_p>1$ annihilates \\
+  Transfer matrix $V$ & One-particle modular op.\ $\Delta_p^{\mathrm{mod}}=e^{-\Delta_p}$ \\
+  Largest eigenvalue of $V$ & $\Delta_p=0$ (fixed point; $\Delta_p^{\mathrm{mod}}=1$) \\
+  $W_+$: eigenvalues $<1$ & $\Delta_p^{\mathrm{mod}}<1$ ($\Delta_p>0$): creation \\
+  $W_-$: eigenvalues $>1$ & $\Delta_p^{\mathrm{mod}}>1$ ($\Delta_p<0$): annihilation \\
+  Vacuum killed by $W_-$ & Fock vacuum: $\Delta_p^{\mathrm{mod}}>1$ annihilates \\
   Induced rotation $T(V)$ (Bogoliubov) & $\sigma_t=\Ad(\Delta_{\mathrm{GNS}}^{it})$ \\
   \hline
 \end{tabular}
@@ -587,12 +597,12 @@ separating for $M(q)$ if and only if
 Palmer's spectral gap condition --- that the induced rotation $T(V)$ avoids the
 eigenvalue $1$ --- and the generic-position condition (\ref{eq:generic}) are two
 faces of the same transversality of the creation sector and the corner subspace;
-we take their identification, and that of $\delta$ below with the mass gap, as
+we take their identification, and that of $\delta_{PQ}$ below with the mass gap, as
 the hypothesis which links Palmer's and Lled\'o's one-particle data, noting that
 it is equivalent to a quantitative gap condition.  The subspaces $p$ and $q$ are
 in \textbf{generic position}~\cite{Halmos69}.  The
-parameter $\delta:=\|PQ\|$ controls the mass gap: $\delta<1$ is the massive
-(off-critical) regime, where $P:q\to p$ is bicontinuous, and $\delta=1$ is the
+parameter $\delta_{PQ}:=\|PQ\|$ controls the mass gap: $\delta_{PQ}<1$ is the massive
+(off-critical) regime, where $P:q\to p$ is bicontinuous, and $\delta_{PQ}=1$ is the
 massless (conformal) limit, where the inverse is unbounded.
 
 \paragraph{Explicit modular operator.}
@@ -650,7 +660,7 @@ Three threads converge on this.
 
 \paragraph{Generators.}
 The CTM boost $N=\partial/\partial u$ generates a shift of the spectral
-parameter, $e^{\delta N}A(u)=A(u+\delta)$; the Lorentz boost
+parameter, $e^{\epsilon N}A(u)=A(u+\epsilon)$; the Lorentz boost
 $\bK=-i\partial_\alpha$ generates a shift in rapidity.  With $u=it$ and
 $\alpha=2\pi t$ the chain rule gives
 \begin{equation}
@@ -685,8 +695,10 @@ continuations of each other on the same complex curve:
     to their original values; in the Euclidean regime $u\in\R$ this is the
     \textbf{Euclidean rotation} generated by the CTM.
   \item \textbf{Imaginary period $2iK'$}: under the Wick rotation $u=it$,
-    the shift $u\to u+2iK'$ corresponds to the \textbf{KMS thermal period}
-    $t\to t+2K'$.
+    the shift $u\to u+2iK'$ is a period in the \emph{spectral parameter} and
+    shifts the modular parameter by $2K'$.  It is \emph{not} the KMS period of
+    \S2: $2K'$ is elliptic data of the $R$-matrix, while the thermal period is
+    the modular one, $2\pi i$ in the normalisation $\bL=2\pi\bK$ used there.
 \end{itemize}
 \begin{equation}
   \C/(2K\Z + 2iK'\Z) \;:\;
@@ -710,7 +722,7 @@ singularities only at the ramification points $z=\alpha_i^{\pm1}$ of
 (\ref{eq:sch}).  Writing $z=e^{iu}$ maps the real $u$-axis to the unit circle and
 the imaginary axis to $z=e^{-x}>0$; the ramification points are positive
 real (for $T<T_c$), so the imaginary axis meets them only at isolated values of
-$x$.  The CTM eigenvalues $\exp(-\alpha_r u)$ are entire in $u$.
+$x$.  The CTM eigenvalues $\tau(u)\exp(-\alpha_r u)$ are entire in $u$.
 Consequently $u\mapsto A(u)$ extends analytically to a neighbourhood of the
 imaginary axis, with at most isolated logarithmic singularities at the
 ramification values, and Palmer's Fock-space construction~\cite{Palmer07}
@@ -729,7 +741,7 @@ and the Wick rotation is legitimate on a dense set of rapidities.
 
 \paragraph{General integrable models.}
 For trigonometric $R$-matrices (e.g. the XXZ chain) the weights are ratios of
-trigonometric functions analytic in a strip $|\Im u|<\delta$ whose width is set by
+trigonometric functions analytic in a strip $|\Im u|<\eta$ whose width is set by
 the crossing parameter, and the CTM inherits that strip; the imaginary axis lies
 within it in the physical regime.  For elliptic $R$-matrices the domain is the
 elliptic curve minus the pole divisor and the eight-vertex analysis applies.
@@ -793,7 +805,8 @@ exponentials.
 
 The KMS condition at inverse temperature $2\pi$ thereby acquires a geometric
 meaning: it is the reflection positivity condition on $\mathbb{T}_{2\pi}$
-\cite[\S5]{NeebOlafsson14}, the thermal periodicity $t\to t+2\pi i$ being the
+\cite[\S5]{NeebOlafsson14}, the thermal periodicity $t\to t+2\pi i$ (in the
+normalisation $\bL=2\pi\bK$ of \S2) being the
 analytic continuation from the circle (Euclidean, periodic) to the line
 (Minkowski, non-compact) implemented by the OS functor.  Quotienting the
 elliptic curve by its real period gives $\C/2K\Z\cong\C^\times$, a cylinder whose
@@ -913,7 +926,8 @@ and with the normalisation (\ref{eq:norm_conv}):
       \Delta^{it} \;=\; e^{-it\bL} \;=\; \lim_{u\to it}\frac{A(u)}{\tau(u)} .
     \end{equation}
     In the thermodynamic limit the AFD construction gives the modular
-    automorphism of the infinite-volume algebra.  \emph{If} that algebra is
+    automorphism of the infinite-volume algebra, assuming the strong-convergence
+    hypothesis of \S\ref{sec:trace_type}.  \emph{If} that algebra is
     identified with the Rindler wedge algebra of the free field --- an
     identification which follows from Bisognano--Wichmann once the lattice net is
     shown to converge to the continuum net, and which is assumed here rather than
@@ -968,10 +982,10 @@ $u\mapsto A(u)$ from the real axis to a neighbourhood of the imaginary axis
 logarithmic singularities at the ramification values), and the continuation is
 the unitary group $A(it)/\tau(it)=e^{-it\bL}$.  Since $\bL=-\log\Delta$, this group
 is $\Delta^{it}$, proving the first part of (\ref{eq:thm_wick}).  For the
-thermodynamic limit, the algebras $M_N$ form an AFD sequence, the states
-(\ref{eq:ctm_state_N}) have a weak$^*$ limit point, and Longo's
-theorem~\cite{Longo78} gives $\Delta^{it}=\lim_N\Delta_N^{it}$ in the strong
-operator topology, with $\Delta_N=\rho_N\otimes\rho_N^{-1}$,
+thermodynamic limit, the algebras $M_N$ form an AFD sequence and the states
+(\ref{eq:ctm_state_N}) have a weak$^*$ limit point, so the limit modular group
+exists (Longo~\cite{Longo78}); we \emph{assume} that it is the strong limit
+$\Delta^{it}=\lim_N\Delta_N^{it}$, with $\Delta_N=\rho_N\otimes\rho_N^{-1}$,
 $\rho_N\propto e^{-u\bL_N}$.  The limiting modular automorphism therefore shifts
 the spectral parameter by $-it$ on the infinite-volume algebra --- the lattice
 boost.  In the continuum limit this algebra is \emph{assumed to become} the wedge
@@ -1055,7 +1069,9 @@ exponentials in $\bL$.
 By (\ref{eq:thm_flow}) the flow acts on transfer matrices as
 $\sigma_t(T(u'))=T(u'-t)$, so the KMS identity (\ref{eq:kms_ctm}) is the
 \textbf{thermal periodicity of the CTM state in the spectral parameter}: the
-two-point function is periodic in modular time with period $iu$, which is the
+two-point function is periodic in modular time with period $iu$ --- the KMS
+period of the state at inverse temperature $u$, which equals $2\pi i$ only in
+the vacuum normalisation $\bL=2\pi\bK$ --- which is the
 analytic continuation $u'\mapsto u'-t$ along the Euclidean circle.  In the
 thermodynamic limit this is precisely the statement that the vacuum is KMS at
 inverse temperature $2\pi$ with respect to the boost.
@@ -1151,12 +1167,12 @@ spectrum --- the free-field oscillator --- which in the continuum becomes the
 spectrum of the boost.
 
 \begin{lemma}[Equidistant spectrum in the thermodynamic limit]\label{lem:equidist}
-Let $[A_d(u)]_{r,r}=m_re^{-\alpha_ru}$ be the diagonal CTM~\cite{Baxter82}.
+Let $[A(u)]_{r,r}=\tau(u)e^{-\alpha_ru}$ be the diagonal CTM~\cite{Baxter82}.
 \begin{enumerate}
-  \item The CTM family is commuting, $A_n(u)A_n(v)=A_n(v)A_n(u)$; all CTMs share
-    the eigenvectors of $A_n(u_0)$.
+  \item The CTM family is commuting, $A(u)A(v)=A(v)A(u)$; all CTMs share
+    the eigenvectors of $A(u_0)$.
   \item For an integrable model whose weights are analytic and periodic in the
-    spectral parameter (period $4iI$ in the strip $0\le\Re u\le\lambda$), and
+    spectral parameter (period $4iI$ in the strip $0\le\Re u\le\eta$), and
     \emph{assuming Baxter's infinite-volume diagonalisation}, the levels are
     integer multiples of a common spacing,
     \begin{equation}\label{eq:baxter_alpha}
@@ -1169,11 +1185,11 @@ Let $[A_d(u)]_{r,r}=m_re^{-\alpha_ru}$ be the diagonal CTM~\cite{Baxter82}.
 
 \begin{proof}
 (i) is Baxter's commuting family: the two rotated functional equations for the
-CTM product $A_n(u)B_n(v)$ continue into one another, so $A_n(u)$ and $A_n(v)$
-commute and share eigenvectors; this is proved in~\cite{Baxter82} and we use it
+CTM product $A(u)B(v)$ (with $B$ the CTM of the opposite corner) continue into
+one another, so $A(u)$ and $A(v)$ commute and share eigenvectors; this is proved in~\cite{Baxter82} and we use it
 rather than reproduce the calculation here.  (ii):
-analyticity of the Boltzmann weights in the strip $0\le\Re u\le\lambda$ and
-periodicity in $u$ of period $4iI$ imply that $A_d(u)$ is periodic with period
+analyticity of the Boltzmann weights in the strip $0\le\Re u\le\eta$ and
+periodicity in $u$ of period $4iI$ imply that $A(u)$ is periodic with period
 $4iI$; comparing with the exponential form (\ref{eq:ctm_exp}) forces
 $\alpha_r=n_r\pi/2I$ with integers $n_r$, which are fixed by the low-temperature
 limit in which the corner weights become diagonal, giving $n_r=r-1$ for the
@@ -1288,16 +1304,16 @@ exactly the entries of $A_h$.
 Let $A,B\in\R$ with $|A|>2|B|$ and set
 \begin{equation}
   X \;=\; A\,K_0 + B\,(K_+ + K_-),\qquad
-  \lambda \;=\; \sqrt{A^2-4B^2},\qquad
+  \kappa \;=\; \sqrt{A^2-4B^2},\qquad
   \theta \;=\; \operatorname{arctanh}\Bigl(\frac{2B}{A}\Bigr),
 \end{equation}
 and $U(t)=\exp(tG)$ with $G=\tfrac12(K_+-K_-)$.  Then
 \begin{equation}\label{eq:su11_conj}
-  X \;=\; \lambda\; U(-\theta)\,K_0\,U(-\theta)^{-1}.
+  X \;=\; \kappa\; U(-\theta)\,K_0\,U(-\theta)^{-1}.
 \end{equation}
 Consequently:
 \begin{enumerate}
-  \item $\operatorname{spec}X=\{\lambda(m+\tfrac12):m=0,1,2,\dots\}$ (simple, purely
+  \item $\operatorname{spec}X=\{\kappa(m+\tfrac12):m=0,1,2,\dots\}$ (simple, purely
     discrete), with normalised eigenvector $\psi_m=U(-\theta)e_m$;
   \item $\psi_0$ is the \emph{Perelomov $\mathfrak{su}(1,1)$ coherent state}:
     $|\langle n|\psi_0\rangle|^2=(1-q)q^{n-1}$ with
@@ -1308,7 +1324,7 @@ Consequently:
   \item all moments of the level positions are explicit; in particular
     \begin{equation}\label{eq:mean_pos}
       \langle n\rangle_m \;=\; \langle\psi_m,(K_0+\tfrac12)\psi_m\rangle
-      \;=\; (m+\tfrac12)\,\frac{A}{\lambda}\;+\;\tfrac12 .
+      \;=\; (m+\tfrac12)\,\frac{A}{\kappa}\;+\;\tfrac12 .
     \end{equation}
 \end{enumerate}
 \end{theorem}
@@ -1321,10 +1337,10 @@ $f''=f$.  With $f(0)=K_0$, $f'(0)=-K_x$,
 \begin{equation*}
   f(t) \;=\; K_0\cosh t \; -\; K_x\sinh t .
 \end{equation*}
-Taking $t=-\theta$ and multiplying by $\lambda$ gives
-$\lambda f(-\theta)=\lambda\cosh\theta\,K_0+\lambda\sinh\theta\,K_x$, which equals
-$A\,K_0+2B\,K_x=X$ iff $\lambda\cosh\theta=A$ and $\lambda\sinh\theta=2B$; these
-follow from $\lambda^2=A^2-4B^2$ and $\tanh\theta=2B/A$.  This proves
+Taking $t=-\theta$ and multiplying by $\kappa$ gives
+$\kappa f(-\theta)=\kappa\cosh\theta\,K_0+\kappa\sinh\theta\,K_x$, which equals
+$A\,K_0+2B\,K_x=X$ iff $\kappa\cosh\theta=A$ and $\kappa\sinh\theta=2B$; these
+follow from $\kappa^2=A^2-4B^2$ and $\tanh\theta=2B/A$.  This proves
 (\ref{eq:su11_conj}); (i) follows since $K_0$ has the simple spectrum
 $\{m+\tfrac12\}$.
 
@@ -1335,14 +1351,14 @@ $\zeta=-\tanh(\theta/2)$; since $K_-e_0=0$ and $K_0e_0=\tfrac12e_0$,
 \end{equation*}
 (for $k=\tfrac12$ the coefficient $(2k)_m/m!$ equals $1$), a geometric sequence with
 ratio $|\zeta|^2=\tanh^2(\theta/2)$.  For (\ref{eq:iso_su11}),
-$\sinh\theta_h=1/\Delta_h$ and $\cosh\theta_h=h/\Delta_h$ give
+$\Delta_h:=\sqrt{h^2-1}$; then $\sinh\theta_h=1/\Delta_h$ and $\cosh\theta_h=h/\Delta_h$ give
 $\tanh(\theta_h/2)=\sinh\theta_h/(\cosh\theta_h+1)=1/(h+\Delta_h)=h-\Delta_h$, using
 $(h+\Delta_h)(h-\Delta_h)=h^2-\Delta_h^2=1$; squaring gives (\ref{eq:q_coherent}).
 
 (iii): the position along the chain is $n=m+1=K_0+\tfrac12$, so
 $\langle n\rangle_m=\langle e_m,U(\theta)(K_0+\tfrac12)U(-\theta)e_m\rangle
 =\langle e_m,(K_0\cosh\theta+K_x\sinh\theta)e_m\rangle+\tfrac12
-=(m+\tfrac12)\cosh\theta+\tfrac12$, and $\cosh\theta=A/\lambda$.
+=(m+\tfrac12)\cosh\theta+\tfrac12$, and $\cosh\theta=A/\kappa$.
 \end{proof}
 
 \begin{corollary}\label{cor:pt13}
@@ -1399,7 +1415,7 @@ With $m=n-1$, the matrix (\ref{eq:pt_disorder}) is exactly
 \begin{equation}\label{eq:dis_su11}
   M_h \;=\; (1+h^2)\,K_0 \;+\; h\,(K_+ + K_-) \;+\; \frac{h^2-1}{2}\,\mathbf{1},
 \end{equation}
-so that for $h<1$, with $A=1+h^2$, $B=h$ ($\lambda=1-h^2$,
+so that for $h<1$, with $A=1+h^2$, $B=h$ ($\kappa:=\sqrt{A^2-4B^2}=1-h^2$,
 $\tanh\theta=2h/(1+h^2)$),
 \begin{equation}\label{eq:dis_spec}
   \varepsilon_l \;=\; (1-h^2)(l+\tfrac12) \;-\; \frac{1-h^2}{2} \;=\; l\,(1-h^2),
@@ -1416,7 +1432,7 @@ direct diagonalisation of the matrix (\ref{eq:pt_disorder}) reproduces
 (\ref{eq:dis_spec}) to $10^{-14}$: the computed level spacings are $0.360000$
 ($h=0.8$), $0.640000$ ($h=0.6$) and $0.840000$ ($h=0.4$), i.e. $1-h^2$, and
 $\varepsilon_0=0$ exactly.  The zero mode is explained by (\ref{eq:dis_su11}): the
-affine shift $(h^2-1)/2$ cancels the zero-point $(1-h^2)/2$ of $\lambda K_0$.
+affine shift $(h^2-1)/2$ cancels the zero-point $(1-h^2)/2$ of $\kappa K_0$.
 \end{remark}
 
 \subsection{Second quantisation: the Araki--Woods form is exact}
@@ -1538,8 +1554,8 @@ dividing by $\Delta_h$ gives
 since $-2w'-2yw''=-2\frac{d}{dy}(yw')$.  Two facts are needed to upgrade this
 to strong resolvent convergence.  (a) The remainder is controlled: for
 $f\in C_c^3(0,\infty)$ the third-difference bound
-$|f(y+\delta)-3f(y)+3f(y-\delta)-f(y-2\delta)|\le C|\delta|^3$
-applies with $\delta=2\Delta_h$, so the error term in the expansion is
+$|f(y+\epsilon)-3f(y)+3f(y-\epsilon)-f(y-2\epsilon)|\le C|\epsilon|^3$
+applies with $\epsilon=2\Delta_h$, so the error term in the expansion is
 $O(\Delta_h)$ uniformly on the support of $f$; the expansion is therefore valid
 on the core $C_c^3(0,\infty)$, which is a core for the Friedrichs extension of
 $\widehat A$.  (b) The forms are uniformly comparable: after rescaling by
@@ -1709,8 +1725,8 @@ mass $\mu$.  (iv): the convergence of the spectral measures
 for the Euclidean semigroup, the strong convergence of $e^{-u\bL_a}$; the
 convergence of the modular conjugations and KMS states then follows from the
 standard continuity of the modular data under strong convergence of $\Delta^{it}$
-and of the cyclic vectors and, at the level of the AFD sequence, from Longo's
-Lemma~3 (\ref{eq:longo_conv}).
+and of the cyclic vectors and, at the level of the AFD sequence, from the
+convergence hypothesis (\ref{eq:longo_conv}).
 \end{proof}
 
 \begin{remark}[What is and is not claimed]
@@ -1974,8 +1990,9 @@ the modular spectral decomposition; the CAR algebra supplies the modular
 operator and conjugation in closed form; the elliptic curve uniformising the
 spectral curve carries the Euclidean rotation and the KMS period as its two
 periods; reflection positivity provides the Euclidean realisation of the
-modular group; and Longo's theorem carries the construction through the
-thermodynamic limit to the type~III$_1$ wedge algebra --- conditionally on
+modular group; and Longo's theorem supplies the modular group in the
+thermodynamic limit (its strong convergence is assumed), reaching the
+type~III$_1$ wedge algebra --- conditionally on
 taking the Connes invariant to be the full half-line, as discussed in
 \S\ref{sec:ctm} --- where Bisognano and
 Wichmann identify the modular group with the Lorentz boost.
