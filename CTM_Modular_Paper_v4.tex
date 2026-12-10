@@ -258,7 +258,8 @@ For physical values of the spectral parameter $u$,
   A(u) \;=\; \tau(u)\,\exp(-u\,\bL),
 \end{equation}
 where $\bL$ is the \textbf{CTM Hamiltonian}: a positive self-adjoint operator
-with discrete spectrum.  In diagonal form
+with discrete spectrum.  In diagonal form, with $A_d$ the diagonal part of
+$A(u)$,
 \begin{equation}\label{eq:ctm_diag}
   \bigl[A_d(u)\bigr]_{r,r} \;=\; \tau(u)\,\exp(-\alpha_r u),\qquad
   \alpha_r\ge 0,\ \alpha_1=0,
@@ -459,14 +460,15 @@ vacuum is the eigenvector of $V$ with the \textbf{largest eigenvalue}.
 The spectral splitting (\ref{eq:polarization}) defined by the transfer-matrix
 eigenvalues ($<1$ versus $>1$) is the lattice counterpart of the spectral
 decomposition of the \textbf{one-particle modular operator}
-$\Delta_p^{\mathrm{mod}}:=e^{-\Delta_p}$ (so that $\bL=d\Gamma(\Delta_p)$ and
-$-\log\Delta_p^{\mathrm{mod}}=\Delta_p$ on the one-particle space),
+$\Delta_p^{\mathrm{mod}}:=e^{-\Delta_p}$, so that on $W_+$ one has
+$-\log\Delta_p^{\mathrm{mod}}=\Delta_p$ and $\bL=d\Gamma(\Delta_p)$,
 \begin{equation}
   \Delta_p^{\mathrm{mod}} \;=\; \int_0^\infty s\,dE_p(s),
 \end{equation}
-with $W_+$ corresponding to $\Delta_p^{\mathrm{mod}}<1$ (creation, i.e.\
-$\Delta_p>0$) and $W_-$ to $\Delta_p^{\mathrm{mod}}>1$ (annihilation, i.e.\
-$\Delta_p<0$).  In the Araki--Woods representation of the free field this splitting
+with $W_+$ corresponding to $\Delta_p^{\mathrm{mod}}<1$ (creation) and $W_-$ to
+$\Delta_p^{\mathrm{mod}}>1$ (annihilation), the two sectors being exchanged by the
+modular conjugation, so that a single positive $\Delta_p\ge0$ on $W_+$ fixes
+both.  In the Araki--Woods representation of the free field this splitting
 implements the modular automorphism $\sigma_t$ as a Bogoliubov transformation.
 The correspondence is summarised in Table~\ref{tab:palmer_modular}.
 
@@ -478,8 +480,8 @@ The correspondence is summarised in Table~\ref{tab:palmer_modular}.
   \textbf{Palmer, planar Ising model} & \textbf{Modular theory} \\ \hline
   Transfer matrix $V$ & One-particle modular op.\ $\Delta_p^{\mathrm{mod}}=e^{-\Delta_p}$ \\
   Largest eigenvalue of $V$ & $\Delta_p=0$ (fixed point; $\Delta_p^{\mathrm{mod}}=1$) \\
-  $W_+$: eigenvalues $<1$ & $\Delta_p^{\mathrm{mod}}<1$ ($\Delta_p>0$): creation \\
-  $W_-$: eigenvalues $>1$ & $\Delta_p^{\mathrm{mod}}>1$ ($\Delta_p<0$): annihilation \\
+  $W_+$: eigenvalues $<1$ & $\Delta_p^{\mathrm{mod}}<1$: creation sector \\
+  $W_-$: eigenvalues $>1$ & $\Delta_p^{\mathrm{mod}}>1$: annihilation sector \\
   Vacuum killed by $W_-$ & Fock vacuum: $\Delta_p^{\mathrm{mod}}>1$ annihilates \\
   Induced rotation $T(V)$ (Bogoliubov) & $\sigma_t=\Ad(\Delta_{\mathrm{GNS}}^{it})$ \\
   \hline
