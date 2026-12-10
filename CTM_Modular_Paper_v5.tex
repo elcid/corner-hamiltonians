@@ -408,8 +408,8 @@ contains $\{e^{-n\delta u}\}$, a discrete subgroup, and not a continuum.
 Witten's criterion~\cite{Witten18} reaches type~III$_1$ only when the Connes
 invariant is the whole half-line $[0,\infty)$; accumulation at $0$ and $1$
 alone implies only type~III$_\lambda$ for some $\lambda\in(0,1)$.  At finite
-$\delta$ --- that is, at finite lattice spacing --- the invariant is exactly
-that discrete subgroup, and the half-line appears only after the level spacing
+$\delta$ --- that is, at finite lattice spacing --- the invariant contains
+that discrete subgroup and no continuum, and the half-line appears only after the level spacing
 $\delta\to0$, i.e.\ after the densification (\ref{eq:densify}) of
 \S\ref{sec:scaling}: the ratios $e^{-n\delta u}$ fill $[0,\infty)$ as
 $\delta\to0$, but this limit is the same $\delta\to0$ whose strong convergence
@@ -733,7 +733,7 @@ continuations of each other on the same complex curve:
 
 The bridge (\ref{eq:wick_bridge}) requires $A(u)$, defined and positive for real
 $u>0$, to continue analytically to a domain containing the imaginary axis, with
-enough regularity that $A(i\xi)$ is a densely defined operator whose spectral
+enough regularity that $A(it)$ is a densely defined operator whose spectral
 theory connects to the modular Hamiltonian.
 
 \paragraph{Ising model / free fermions.}
@@ -1180,8 +1180,7 @@ operators.
 \end{remark}
 
 \begin{remark}[Numerical verification]
-For the Ising CTM on $L\times L$ quadrants ($L=4$, $K=0.5$, the point tested by
-\texttt{tests/verify\_euclid\_realization.py}), built by
+For the Ising CTM on $L\times L$ quadrants ($L=4$, $K=0.5$), built by
 exact Boltzmann summation, the identities of Lemmas~\ref{lem:kms} and
 \ref{lem:er} hold to machine precision: the KMS identity (\ref{eq:kms_ctm})
 with relative error $\le3.5\times10^{-15}$ at $L=4$, $K=0.5$ (over the wider
@@ -1306,13 +1305,17 @@ Let $W=\ell^2(\N_0)$ with orthonormal basis $e_m$, $m=0,1,2,\dots$, and let
 
 \begin{lemma}[Domains and core]\label{lem:su11_dom}
 Let $D=\operatorname{span}\{e_m:m\in\N_0\}$, the finitely supported vectors.
-Then $K_0$, $K_+$, $K_-$ and $G=\tfrac12(K_+-K_-)$ map $D$ into $D$; $D$ is a
-common core for the closures, and $K_0$, $K_+=K_-^{*}$, $G$ (symmetric), and
-hence $A_h$ of (\ref{eq:pt_tridiag}) are essentially self-adjoint on $D$.
-Consequently, for the $U(t)=e^{tG}$ and $\psi_m=U(-\theta)e_m$ of
-Theorem~\ref{thm:su11} below: $U(t)$ is a one-parameter group of unitaries on
-$W$, the conjugation identity (\ref{eq:su11_conj}) holds as an identity of
-operators on $D$, and each $\psi_m$ lies in $W$ and is normalised.
+Then $K_0$, $K_\pm$ and $G=\tfrac12(K_+-K_-)$ map $D$ into $D$, and $D$ is a
+common core for their closures.  On $D$ the operators $K_0$ (diagonal, simple
+spectrum), $iG$ and $A_h=2hK_0+(K_++K_-)$ of (\ref{eq:pt_tridiag}) are
+symmetric, and each is essentially self-adjoint on $D$; the closure of $G$ is
+then skew-adjoint, and $U(t)=e^{tG}$ is a strongly continuous one-parameter
+group of unitaries on $W$.  (The shifts $K_\pm$ are each other's adjoints and
+are not themselves symmetric, so essential self-adjointness is asserted only
+for $K_0$, $iG$ and $A_h$.)  It follows that, for the $U(t)$ and
+$\psi_m=U(-\theta)e_m$ of Theorem~\ref{thm:su11} below, the conjugation
+identity (\ref{eq:su11_conj}) holds as an identity of operators on $D$, and
+each $\psi_m$ lies in $W$ and is normalised.
 \end{lemma}
 
 \begin{proof}
@@ -1320,34 +1323,39 @@ $K_+e_m=(m+1)e_{m+1}$ and $K_-e_m=m\,e_{m-1}$ shift the support of a
 finitely supported vector by one, so $K_\pm D\subset D$, and likewise for $G$.
 $K_0$ is diagonal with entries $m+\tfrac12$, so it preserves $D$ as well.
 
-\emph{Essential self-adjointness.}  On $D$, $K_+\supset K_-^{*}$: for every
-$m$, $\langle K_-e_m,e_{m+1}\rangle=m+1=\langle e_m,K_+e_{m+1}\rangle$, and all
-other pairings vanish.  In the basis $(e_m)$ the three operators are Jacobi
-matrices: $K_\pm$ has off-diagonal entries $b_m=m+1$, $K_0$ diagonal entries
-$m+\tfrac12$, and $G=\tfrac12(K_+-K_-)$ the antisymmetric Jacobi matrix with
-off-diagonal entries $\tfrac12(m+1)$.  Every entry grows linearly in $m$, so
-Carleman's criterion $\sum_m b_m^{-1/2}=\infty$ (here
-$\sum_m(m+1)^{-1/2}=\infty$) applies to each of them
-\cite[Thm.~X.25]{ReedSimon1}: $K_0$, $K_+$, $K_-$ and $G$ are essentially
-self-adjoint on $D$.
+\emph{Adjointness.}  For every $m$,
+$\langle K_-e_{m+1},e_m\rangle=m+1=\langle e_{m+1},K_+e_m\rangle$, and every
+other pairing of basis vectors vanishes, so $K_+$ and $K_-$ are each other's
+adjoints; both have domain
+$D(K_0)=\{\psi:\sum_m m^2|\psi_m|^2<\infty\}\supset D$, and both are closed.
+Neither is symmetric ($K_+^{*}=K_-\ne K_+$), so no self-adjointness is claimed
+for them.
 
-\emph{Core property and unitarity.}  $D$ is a core for $K_0$: its eigenvectors
-span $W$, and $(K_0-z)^{-1}$ maps $D$ into $D$ for $z\notin\{m+\tfrac12\}$.
-For $A_h=2hK_0+(K_++K_-)$, the symmetric perturbation $K_++K_-$ is relatively
-bounded with respect to $2hK_0$ with relative bound $0$.  Indeed, for
-$v\in D$ with $v_m=\langle e_m,v\rangle$,
-$\|(K_++K_-)v\|^2=\sum_m (m+1)^2|v_{m+1}+v_{m-1}|^2\le 2\sum_m(m+1)^2
-(|v_{m+1}|^2+|v_{m-1}|^2)\le C\sum_m(m+\tfrac12)^2|v_m|^2=C\,\|2hK_0v\|^2$
-with $C$ depending only on $h$, since $(m+1)^2\le 4(m+\tfrac12)^2$ uniformly;
-the bound extends from $D$ to its closure by density.  The Kato--Rellich
-theorem \cite[Thm.~X.16]{ReedSimon1} then gives essential self-adjointness of
-$A_h$ on $D$, and $D$ is a core for $A_h$.
-$G$ being essentially self-adjoint on $D$, the spectral theorem gives $U(t)
-=e^{tG}$ a one-parameter group of unitaries on $W$; $U(t)D\subset D$ because
-$G$ preserves $D$ and the exponential series truncates on each finitely
-supported vector.  The identity (\ref{eq:su11_conj}) is then an equality of
-operators on $D$, and $\psi_m=U(-\theta)e_m\in W$ with
-$\|\psi_m\|=\|e_m\|=1$.
+\emph{Essential self-adjointness.}  $K_0$ is diagonal in an orthonormal basis
+with simple eigenvalues $m+\tfrac12$, hence essentially self-adjoint on $D$,
+and $D$ is a core, since $(K_0-z)^{-1}$ maps $D$ into $D$ for
+$z\notin\{m+\tfrac12\}$.
+In the basis $(e_m)$ the operators $iG$ and $A_h$ are Jacobi matrices: $iG$
+has off-diagonal entries $\tfrac i2(m+1)$, and $A_h$ has off-diagonal entries
+$m+1$ and diagonal entries $2h(m+\tfrac12)$.  Both off-diagonal sequences grow
+linearly in $m$, so Carleman's criterion --- a symmetric Jacobi matrix with
+off-diagonal entries $b_m>0$ and $\sum_m b_m^{-1}=\infty$ is essentially
+self-adjoint --- is satisfied: $\sum_m(m+1)^{-1}=\infty$, and the constant
+$\tfrac12$ separating $b_m$ from $m+1$ is immaterial.  Hence $iG$ and $A_h$
+are essentially self-adjoint on $D$ with $D$ a core, for every $h>0$.
+
+Kato--Rellich is deliberately not used.  The elementary bound
+$\|(K_++K_-)v\|\le(2/h)\|2hK_0v\|$, valid on $D$ and extended by density,
+gives only the relative bound $2/h$, which exceeds $1$ as $h\downarrow1$ ---
+that is, throughout the scaling regime in which $A_h$ is used --- so it does
+not apply there; the Jacobi form settles every $h$ at once.
+
+\emph{Unitarity.}  The closure of $G$ being skew-adjoint, the spectral theorem
+gives $U(t)=e^{tG}$ a strongly continuous one-parameter group of unitaries on
+$W$, and $U(t)D\subset D$ because $GD\subset D$ and the exponential series
+truncates on a finitely supported vector.  The identity
+(\ref{eq:su11_conj}) is then an equality of operators on $D$, and
+$\psi_m=U(-\theta)e_m\in W$ with $\|\psi_m\|=\|e_m\|=1$.
 \end{proof}
 
 \begin{lemma}\label{lem:su11_rep}
@@ -1380,9 +1388,9 @@ exactly the entries of $A_h$.
 \end{proof}
 
 \begin{theorem}[Exact diagonalisation]\label{thm:su11}
-Let $A,B\in\R$ with $|A|>2|B|$ and set
-(The domains on which every operator and exponential below is defined are
-those of Lemma~\ref{lem:su11_dom}.)
+Throughout, the domains on which the operators and exponentials below are
+defined are those of Lemma~\ref{lem:su11_dom}.  Let $A,B\in\R$ with
+$|A|>2|B|$ and set
 \begin{equation}
   X \;=\; A\,K_0 + B\,(K_+ + K_-),\qquad
   \kappa \;=\; \sqrt{A^2-4B^2},\qquad
@@ -1729,6 +1737,11 @@ choice $c=1$ of \S\ref{sec:scaling}.  Eliminating $(2j+1)$ between
 \begin{equation}\label{eq:rindler}
   E_j \;=\; \frac{2\mu}{h}\,\langle Y\rangle_j\;+\;O(a),
 \end{equation}
+the $O(a)$ being uniform over the modes with $E_j=O(1)$, which are the ones at
+finite distance from the apex; relatively, the same identity reads
+$E_j=(2\mu/h)\langle Y\rangle_j(1+O(a/E_j))$, an error of at most $O(\sqrt a)$
+for every $j$, hence comparable to $E_j$ itself on the horizon modes.
+This is
 the Rindler relation with its exact lattice prefactor: the modular energy of a
 mode is its mass times its distance from the horizon, with the mass rescaled
 by $h^{-1}$.  Three clarifications.  First, the numerical factor $2$ comes
@@ -1741,8 +1754,7 @@ $1+O(\Delta_h^2)=1+O(a)$, since $h=\sqrt{1+\Delta_h^2}$, so (\ref{eq:rindler})
 approaches $E=2\mu\langle Y\rangle$ precisely in the scaling limit
 $\Delta_h\to0$ in which Theorem~\ref{thm:scaling} holds --- the same $O(a)$
 window as (\ref{eq:phys_window}) itself.  Third, by (\ref{eq:rapidity_norm})
-the boost conjugate to the lattice mode is $\bK_j=E_j/2\pi=(\mu/\pi
-h)\langle Y\rangle_j+O(a)$ mode by mode; what (\ref{eq:mod_ham_geom})
+the boost conjugate to the lattice mode is $\bK_j=E_j/2\pi=\bigl(\mu/(\pi h)\bigr)\langle Y\rangle_j+O(a)$ mode by mode; what (\ref{eq:mod_ham_geom})
 identifies is the continuum boost $\bK=\int_{x^1>0}x^1 T_{00}\,dx^1$, and the
 matching to it is a statement about the density of states, not a single mode.
 
@@ -1904,9 +1916,8 @@ $K_a(y,y')\to K(y,y')$.  The lattice eigenfunctions themselves do converge at
 fixed mode number and fixed $y$, and they do so linearly in the spacing: for
 $j=0,1,2$ the sup-norm deviation
 $\sup_{y\in[0.6,3]}|\psi^{(a)}_j(y)-w_j(y)|$ follows $\Delta_h^{1.0}$ over
-$\Delta_h\in[0.06,0.32]$, while the spectra agree exactly
-(see the kernel-convergence script).
-But the number of modes per
+$\Delta_h\in[0.06,0.32]$, while the spectra agree exactly.  But the number
+of modes per
 unit $y$ grows as $1/(2\Delta_h)$: the diagonal of the resolution of the
 identity is $\sum_j|\psi^{(a)}_j(y)|^{2}=1/(2\Delta_h)$ exactly, so the
 kernel has no pointwise limit and is a distribution in two points.  That is the
@@ -1961,8 +1972,9 @@ weak-$^*$ limit point of the net of finite-volume corner states with compatible
 rotation-invariant boundary conditions (compactness of the state space gives
 existence; invariance under the rotation about the apex is part of what that
 choice imposes, and uniqueness is not needed).  We treat (C1)--(C2) as
-hypotheses; they are verified on finite lattices (where the CTM state is a
-Gibbs state and the rotation is implemented), and in the free-fermion case of
+hypotheses; they are verified on finite lattices, at the lattice angles (where
+the CTM state is a Gibbs state and the rotation is implemented), and in the
+free-fermion case of
 \S\ref{sec:su11} the required positivity and equidistant spectrum are
 established.  Let
 $Q\subset\Z^2$ be a quadrant with apex at the origin, $\cA_Q\subset\cA$ the corner
@@ -1980,14 +1992,17 @@ The state $\omega$ is \emph{corner-standard} if
       U(\vartheta)\,\Omega_Q=\Omega_\vartheta ,
     \end{equation}
     where $\Omega_\vartheta$ is the GNS vector of the corner state rotated by
-    $\vartheta$ and $\Omega_0=\Omega_Q$.  At the lattice angles
-    $\vartheta\in(\pi/2)\Z$ the group is pinned to the lattice rotation, so
-    (C2) constrains the analytic interpolation of the corner states and is not
-    satisfied by an arbitrary unitary group normalised at one vector.  A quadrant is not preserved by the
-    rotation, so for general $\vartheta$ the operator $U(\vartheta)$ cannot act
-    as a lattice automorphism: for $\vartheta\notin(\pi/2)\Z$ it is the operator
-    defined by analytic continuation, and on a finite lattice only the rotations
-    by multiples of $\pi/2$ are actual lattice symmetries.
+    $\vartheta$ and $\Omega_0=\Omega_Q$.  A rotation preserves a quadrant only
+    at the angles $\vartheta\in(\pi/2)\Z$, which are exactly the angles at
+    which it is an actual lattice symmetry; there $U(\vartheta)$ is pinned to a
+    lattice automorphism, while for $\vartheta\notin(\pi/2)\Z$ it is defined by
+    analytic continuation, and the vectors $\Omega_\vartheta$ are the
+    analytically continued corner states.  Condition (C2) is therefore a
+    compatibility condition between two continuations --- that of the group and
+    that of the states --- and is not satisfied by an arbitrary unitary group
+    normalised at a single vector; its content lies at the interpolated
+    angles, not at the lattice ones, where it reduces to invariance of
+    $\Omega_Q$ (see the caveat at the end of this section).
 \end{enumerate}
 \end{definition}
 
@@ -2293,8 +2308,9 @@ as a candidate analytic criterion rather than a proof.
     three-dimensional lattice models --- is a deep open problem.
   \item \textbf{Non-integrable models.}  Definition~\ref{def:ctm} and
     Theorem~\ref{thm:ctm_exists} hold whenever the corner-standard hypotheses
-    (C1)--(C2) are granted; for non-integrable models these are verified on
-    finite lattices but not in the infinite-volume limit, so the CTM exists for
+    (C1)--(C2) are granted; for non-integrable models these are checked on
+    finite lattices, at the lattice angles only, and not in the
+    infinite-volume limit, so the CTM exists for
     non-integrable models as the analytic continuation of the corner rotation
     subject to (C1)--(C2).
     Two caveats about (C2) should be stated plainly.  First, the finite-lattice
