@@ -994,8 +994,9 @@ $\sigma_t=\Ad(\Delta^{it})=\Ad(e^{-it\bL})$ by (\ref{eq:norm_conv}), this is
 
 \textbf{(iii)} The analyticity established above gives the continuation of
 $u\mapsto A(u)$ from the real axis to a neighbourhood of the imaginary axis
-(the eigenvalues $\exp(-\alpha_r u)$ are entire in $u$, with at most isolated
-logarithmic singularities at the ramification values), and the continuation is
+(the eigenvalues $\exp(-\alpha_r u)$ are entire in $u$, so the continuation is
+uniform in every strip where the spectral sum converges absolutely), and the
+continuation is
 the unitary group $A(it)/\tau(it)=e^{-it\bL}$.  Since $\bL=-\log\Delta$, this group
 is $\Delta^{it}$, proving the first part of (\ref{eq:thm_wick}).  For the
 thermodynamic limit, the algebras $M_N$ form an AFD sequence and the states
@@ -1098,7 +1099,11 @@ The Realization Theorem guarantees the \emph{existence} of a Euclidean
 realization of the modular group; its proof is constructive, and here the
 construction can be carried out in closed form.
 
-\begin{lemma}[Euclidean realization of the CTM modular group]\label{lem:er}
+\begin{lemma}[Euclidean realization of a Gibbs modular group]\label{lem:er}
+The lemma is stated for an arbitrary positive $A$ and uses nothing about the CTM:
+it is a fact about Gibbs states on a two-sided Fock space.  The identification
+$A=u\bL$ with the corner-transfer Hamiltonian, and hence the application of the
+lemma to the CTM, is hypothesis (H) of Theorem~\ref{thm:main}.
 Let $\rho_u=e^{-u\bL}/Z_u$ be the CTM density matrix on the Fock space
 $\mathcal{F}$ and set $A:=u\bL\ge0$ (the scaled CTM Hamiltonian; not to be
 confused with the CTM family $A(u)$).  In the standard two-sided representation
@@ -1805,14 +1810,16 @@ The state $\omega$ is \emph{corner-standard} if
   \item[(C1)] $\Omega_Q$ is cyclic and separating for
     $\cM_Q:=\pi_Q(\cA_Q)''$ (standard form);
   \item[(C2)] there is a strongly continuous unitary group
-    $U(\vartheta)=e^{-i\vartheta\bL}$ with $\bL\ge0$ on $\cH_Q$ which implements
-    the corner rotation on the corner algebra $\cM_Q$
-    and carries the corner state to the rotated corner states,
+    $U(\vartheta)=e^{-i\vartheta\bL}$ with $\bL\ge0$ on $\cH_Q$ which
+    carries the corner state to the rotated corner states,
     \begin{equation}\label{eq:rot_group}
       U(\vartheta)\,\Omega_Q=\Omega_\vartheta ,
     \end{equation}
     where $\Omega_\vartheta$ is the GNS vector of the corner state rotated by
-    $\vartheta$ and $\Omega_0=\Omega_Q$.  A quadrant is not preserved by the
+    $\vartheta$ and $\Omega_0=\Omega_Q$.  At the lattice angles
+    $\vartheta\in(\pi/2)\Z$ the group is pinned to the lattice rotation, so
+    (C2) constrains the analytic interpolation of the corner states and is not
+    satisfied by an arbitrary unitary group normalised at one vector.  A quadrant is not preserved by the
     rotation, so for general $\vartheta$ the operator $U(\vartheta)$ cannot act
     as a lattice automorphism: for $\vartheta\notin(\pi/2)\Z$ it is the operator
     defined by analytic continuation, and on a finite lattice only the rotations
