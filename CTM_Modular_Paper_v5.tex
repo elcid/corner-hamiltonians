@@ -334,7 +334,7 @@ supplies the convergence: it acts diagonally with eigenvalues in $(0,1)$ for
 $|q|<1$, so the trace converges absolutely and $A(u)$ is trace class.  The
 equidistant spectrum then follows from the weight-space decomposition: for
 $\widehat{\mathfrak{sl}}_2$ the weights are $\Lambda-n\delta_{\mathrm{aff}}$, giving
-$q^{-2(\rho,\Lambda-n\delta_{\mathrm{aff}})}=q^{-h+nd}$.  This has been carried out for the
+$q^{-2(\varrho,\Lambda-n\delta_{\mathrm{aff}})}=q^{-h+nd}$.  This has been carried out for the
 XXZ chain~\cite{DFJMN93}, for the eight-vertex model and for the RSOS
 models~\cite{JimboMiwa95}.
 
@@ -424,7 +424,7 @@ we \emph{take} the Connes invariant to be the full half-line, and record this
 as a hypothesis rather than a consequence, with the circularity acknowledged
 --- the half-line is granted precisely in the limit whose type~III$_1$
 structure is in question.  Under that hypothesis, together with hyperfiniteness,
-Witten's criterion gives that $M_\infty$ is the \textbf{hyperfinite
+Connes' criterion~\cite{Connes73} gives that $M_\infty$ is the \textbf{hyperfinite
 type~III$_1$ factor}, the Araki--Woods factor describing the wedge algebra of
 a free field.  The apparent contradiction, that the CTM is
 defined by a trace while type~III algebras admit none, is resolved at the level of \emph{existence} by
@@ -527,18 +527,17 @@ This is a two-sheeted covering of $\mathbb{P}^1$ ramified at
 $z=\alpha_1^{\pm 1},\alpha_2^{\pm1}$, hence of \textbf{genus one} --- an
 elliptic curve.  Palmer (\S2.2) uniformises it by Jacobian elliptic functions,
 \begin{equation}\label{eq:uni_ising}
-  x = k\,\operatorname{sn}^2(u,k),\qquad
+  \lambda = k\,\operatorname{sn}^2(u,k),\qquad
   z = k\,\operatorname{sn}(u-i\eta)\,\operatorname{sn}(u+i\eta),\qquad
   \omega = du,
 \end{equation}
 with modulus $k=1/(s_1s_2)$ and $\eta$ parametrising the Boltzmann weights (the
 elliptic shift is written $\eta$, since $a$ is the lattice spacing of
-\S\ref{sec:scaling}); here $x$ denotes the coordinate written $\lambda$ in
-(\ref{eq:sch}), and $\lambda$ is kept only inside Palmer's own formulas.  The
+\S\ref{sec:scaling}).  The
 holomorphic differential is $du$, so $u$ is the natural uniformization
 parameter; from \S\ref{sec:ctm} on the same letter $u$ denotes the CTM spectral
 parameter, this one continued to $u=it$.  Substituting (\ref{eq:uni_ising}) into (\ref{eq:sch}) and using
-the addition formula for $\operatorname{sn}(u\pm ia)$ verifies the identity in
+the addition formula for $\operatorname{sn}(u\pm i\eta)$ verifies the identity in
 $u$.  The elliptic functions are \textbf{doubly periodic}, with real period $2K$
 and imaginary period $2iK'$.
 
@@ -554,8 +553,8 @@ Yang's elliptic diagonalisation~\cite{Yang52} converts $D(s)$ to a convolution
 operator, yielding the Onsager--Yang formula
 \begin{equation}
   \langle\sigma\rangle
-  \;=\; \prod_{n=1}^\infty \frac{1-q^{2n-1}}{1+q^{2n-1}},\qquad
-  q=e^{-\pi K'/K}.
+  \;=\; \prod_{n=1}^\infty \frac{1-x^{2n-1}}{1+x^{2n-1}},\qquad
+  x=e^{-\pi K'/K}.
 \end{equation}
 The underlying structure --- a trace over a Fock space --- is the same as in
 Baxter's trace formula for the CTM.
@@ -563,10 +562,10 @@ Baxter's trace formula for the CTM.
 \subsection{Exchange symmetry as modular conjugation}
 
 The exchange symmetry $z\leftrightarrow\lambda$ of the spectral curve
-(\ref{eq:sch}), written $z\leftrightarrow x$ in the uniformisation, becomes a
+(\ref{eq:sch}) becomes, under the uniformization (\ref{eq:uni_ising}), a
 translation by a half-period $K'$:
 \begin{equation}
-  x(u,\eta,k) \;=\; z(u+K', \eta+K'/2, k).
+  \lambda(u,\eta,k) \;=\; z(u+K', \eta+K'/2, k).
 \end{equation}
 In Minkowski space (after $u=it$) the exchange symmetry becomes the half-period
 shift; this is the geometric counterpart of the modular conjugation $J$, which is
@@ -746,9 +745,9 @@ theory connects to the modular Hamiltonian.
 The induced rotation $T_z(V)$ depends analytically on $z\in\C^\times$, with
 singularities only at the ramification points $z=\alpha_i^{\pm1}$ of
 (\ref{eq:sch}).  Writing $z=e^{iu}$ maps the real $u$-axis to the unit circle and
-the imaginary axis to $z=e^{-x}>0$; the ramification points are positive
+the imaginary axis to $z=e^{-t}>0$; the ramification points are positive
 real (for $T<T_c$), so the imaginary axis meets them only at isolated values of
-$x$.  The CTM eigenvalues $\tau(u)\exp(-\alpha_r u)$ are entire in $u$.
+$t$.  The CTM eigenvalues $\tau(u)\exp(-\alpha_r u)$ are entire in $u$.
 Consequently $u\mapsto A(u)$ extends analytically to a neighbourhood of the
 imaginary axis, with at most isolated logarithmic singularities at the
 ramification values, and Palmer's Fock-space construction~\cite{Palmer07}
@@ -1810,7 +1809,7 @@ the accumulation alone does not determine it: \S\ref{sec:trace_type} records
 the Connes-invariant hypothesis (that the invariant of the limit algebra be
 the full half-line) and the circularity this creates --- the half-line is
 granted in exactly the limit whose type~III$_1$ structure is sought.  Subject
-to that hypothesis, Witten's criterion~\cite{Witten18} (see also the discussion
+to that hypothesis, Connes' criterion~\cite{Connes73} (see also the discussion
 in \S\ref{sec:ctm}) identifies the limit algebra as the hyperfinite
 type~III$_1$ factor.  Equivalently, the modular parameter conjugate to the corner rotation,
 which on the lattice is discrete with spacing $\sim\Delta_h$ (so that the
@@ -2004,19 +2003,20 @@ The state $\omega$ is \emph{corner-standard} if
       U(\vartheta)\,\Omega_Q=\Omega_\vartheta ,
     \end{equation}
     where $\Omega_\vartheta$ is the GNS vector of the corner state rotated by
-    $\vartheta$ and $\Omega_0=\Omega_Q$.  A rotation preserves a quadrant only
+    $\vartheta$ --- at the lattice angles an actual lattice rotation, at the
+    remaining angles defined as $U(\vartheta)\Omega_Q$ --- and
+    $\Omega_0=\Omega_Q$.  A rotation preserves a quadrant only
     at the angles $\vartheta\in(\pi/2)\Z$, which are exactly the angles at
     which it is an actual lattice symmetry; there $U(\vartheta)$ is pinned to a
     lattice automorphism, while for $\vartheta\notin(\pi/2)\Z$ it is defined by
     analytic continuation, and the vectors $\Omega_\vartheta$ are the
     analytically continued corner states.  Condition (C2) is therefore an
-    existence statement rather than an invariance one: once $\bL\ge0$ with
-    $\bL\Omega_Q=0$ exists, (\ref{eq:rot_group}) holds for every $\vartheta$
-    automatically, so the interpolated angles impose no further condition and
-    the requirement is that a positive generator with zero ground level and the
-    prescribed action at the lattice angles exist at all.  Whether that
-    continuation agrees with an independent continuation of the states is taken
-    up in the caveat at the end of this section.
+    existence statement rather than an invariance one: since $\Omega_\vartheta$
+    is defined by the group at the interpolated angles, no condition is imposed
+    there, and the requirement is that a positive generator with zero ground
+    level and the prescribed action at the lattice angles exist at all.  For a
+    rotation-invariant $\omega$ this constrains $\bL$ and not the states ---
+    see the caveat at the end of this section.
 \end{enumerate}
 \end{definition}
 
