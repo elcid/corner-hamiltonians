@@ -53,8 +53,8 @@ Rindler Wedge}
 Baxter's corner transfer matrix (CTM) of a two-dimensional lattice model is the
 Euclidean, lattice-regularised form of the one-sided modular operator of the
 corresponding quantum field theory in the Rindler wedge.  We prove this
-correspondence as a theorem for the planar Ising model --- exactly, for the
-free-fermion ($\lambda=1$) corner --- and construct the continuum limit in which
+correspondence as a theorem for the planar Ising model in its free-fermion corner --- exactly, for the
+$\lambda=1$ ($XX$, doubled-Ising) problem --- and construct the continuum limit in which
 the lattice object converges to the modular data of a free field.
 
 From Palmer's Fock-space construction of the transfer matrix and Lled\'o's
@@ -77,8 +77,8 @@ follow with no thermodynamic limit.  In the continuum limit the operator
 converges, in strong resolvent sense, to the two-dimensional radial harmonic
 oscillator, with Laguerre eigenfunctions and the same spectrum; the physical
 modes obey the Rindler relation $E=2\mu\langle Y\rangle$, the spectrum
-densifies to Lebesgue measure on $\R_+$, and, subject to the one-particle
-kernel convergence stated explicitly as a condition below, second quantisation
+densifies to Lebesgue measure on $\R_+$, and, subject to convergence of the one-particle kernels, which is not proved
+here, second quantisation
 reconstructs the field and its modular data.  \emph{The definition of the CTM.}
 We define it as the
 analytic continuation to imaginary angle of the corner rotation group,
@@ -391,7 +391,7 @@ operators,
 \end{equation}
 Since the eigenvalue ratios of $\rho_N$ are $\{e^{-n\delta\,u}\}$ (with
 $\delta$ the common level spacing) and
-these accumulate at $0$ and $1$ rather than converging to a single value, so
+these accumulate at $0$ and $\infty$ rather than converging to a single value, so
 the multiplicative group they generate in the Connes invariant $S(M_\infty)$
 contains $\{e^{-n\delta u}\}$, a discrete subgroup, and not a continuum.
 Witten's criterion~\cite{Witten18} reaches type~III$_1$ only when the Connes
@@ -868,9 +868,9 @@ consistency checks.}
 
 \begin{theorem}[Main Theorem: CTM = Euclidean modular operator]\label{thm:main}
 Let $A(u)=\tau(u)e^{-u\bL}$ be the corner transfer matrix of the free-fermion
-($\lambda=1$) corner of the planar Ising model --- the tridiagonal single-fermion
-problem of Lemma~\ref{lem:su11_rep}; the $\lambda=0$ Ising corner is not treated
-here --- and let $\Delta_p\ge0$ be its one-particle operator
+corner of the planar Ising model --- the $\lambda=1$ ($XX$, doubled-Ising)
+tridiagonal single-fermion problem of Lemma~\ref{lem:su11_rep}; the $\lambda=0$
+Ising corner is not treated here --- and let $\Delta_p\ge0$ be its one-particle operator
 (\ref{eq:tp_restriction}), so that $\bL=d\Gamma(\Delta_p)$.  \emph{Hypothesis
 (H):} the one-sided one-particle modular operator of the CAR algebra $M(q)$
 with Fock vacuum $\Omega$ is $\rho_p=e^{-\Delta_p}$; the \emph{one-sided}
@@ -977,7 +977,7 @@ the spectral parameter by $-it$ on the infinite-volume algebra --- the lattice
 boost.  In the continuum limit this algebra is \emph{assumed to become} the wedge
 algebra $\cM_{\cR}$ --- an identification which is the content of the
 Bisognano--Wichmann theorem once the lattice net converges to the continuum net,
-and which is \emph{not proved here} (see the third of the Remaining questions).
+and which is \emph{not proved here} (see the fourth of the Remaining questions).
 Granting it, the modular automorphism is the Lorentz boost
 (Bisognano--Wichmann~\cite{BisognanoWichmann75}):
 $\Delta^{it}=e^{-2\pi i t\bK}$.  This closes the chain
@@ -1022,9 +1022,10 @@ to the boost.
 \begin{lemma}[KMS condition for the CTM state]\label{lem:kms}
 Let $\rho_u=e^{-u\bL}/Z_u$ be the normalised CTM density matrix on the finite
 algebra $M_N$ and $\omega_u(X)=\tr(\rho_u X)$ the associated state.  With respect to
-the modular automorphism $\sigma_t=\Ad(\Delta^{it})=\Ad(e^{-it\bL})$ (the boost flow,
-$\Delta=e^{-\bL}$), the state $\omega_u$ satisfies the KMS condition at inverse
-temperature $u$: for all $X,Y\in M_N$ the function
+the corner (boost) flow $\sigma_t=\Ad(e^{-it\bL})$, the state $\omega_u$ satisfies
+the KMS condition at inverse
+temperature $u$; its modular group is therefore
+$\Ad(e^{-iut\bL})$.  For all $X,Y\in M_N$ the function
 $F_{XY}(z)=\omega_u(X\,\sigma_z(Y))$, $\sigma_z(Y)=e^{-iz\bL}Ye^{iz\bL}$, is entire
 and satisfies
 \begin{equation}\label{eq:kms_ctm}
@@ -1130,7 +1131,8 @@ operators.
 \end{remark}
 
 \begin{remark}[Numerical verification]
-For the Ising CTM on $L\times L$ quadrants ($L=3,4,5$; $K=0.5,0.8$), built by
+For the Ising CTM on $L\times L$ quadrants ($L=4$, $K=0.5$, the point tested by
+\texttt{tests/verify\_euclid\_realization.py}), built by
 exact Boltzmann summation, the identities of Lemmas~\ref{lem:kms} and
 \ref{lem:er} hold to machine precision: the KMS identity (\ref{eq:kms_ctm})
 with relative error $\le3.5\times10^{-15}$ at $L=4$, $K=0.5$ (over the wider
@@ -1372,7 +1374,7 @@ eigenvectors.  In particular:
 
 \begin{remark}[Numerical verification]
 The matrix identity (\ref{eq:iso_su11}) holds entry-wise at rounding level
-($\le1.5\times10^{-14}$) for $h=1.2,1.5,2,3,6$; the $\mathfrak{su}(1,1)$
+(residual $0.00$ for $h=1.2,1.5,2,3,6$); the $\mathfrak{su}(1,1)$
 relations hold to $10^{-15}$; the
 conjugacy (\ref{eq:su11_conj}) reproduces $A_h$ on interior blocks of $N=400$
 to $1.6\times10^{-12}$;
@@ -1409,7 +1411,7 @@ equidistant, with a zero mode carried by a localised state.
 \end{corollary}
 
 \begin{remark}[Numerical verification]
-The identity (\ref{eq:dis_su11}) holds with residual $0$ (machine exact), and
+The identity (\ref{eq:dis_su11}) holds to $\le1.5\times10^{-14}$, and
 direct diagonalisation of the matrix (\ref{eq:pt_disorder}) reproduces
 (\ref{eq:dis_spec}) to $10^{-14}$: the computed level spacings are $0.360000$
 ($h=0.8$), $0.640000$ ($h=0.6$) and $0.840000$ ($h=0.4$), i.e. $1-h^2$, and
@@ -1498,7 +1500,9 @@ $y\in2\Delta_h(n-\tfrac12,n+\tfrac12)$); $y$ is the distance from the corner ape
 units of the correlation length.
 
 \begin{theorem}[Scaling limit of the one-particle CTM operator]\label{thm:scaling}
-As $a\to0$ (equivalently $h\to1^+$, $\Delta_h\to0$),
+As $a\to0$ (equivalently $h\to1^+$, $\Delta_h\to0$), and assuming that the form
+domain of the limit operator coincides with the closure of $C_c^3(0,\infty)$ near
+$y=0$,
 \begin{equation}\label{eq:scaling_conv}
   \iota_\Delta\,\frac{A_h}{\Delta_h}\,\iota_\Delta^{-1} \;\longrightarrow\; \widehat A
   \;:=\; -2\,\frac{d}{dy}\Bigl(y\,\frac{d}{dy}\Bigr) \;+\; \frac{y}{2}
@@ -1630,7 +1634,7 @@ i.e. the normalised spectral measure of the one-particle modular Hamiltonian
 converges to Lebesgue measure on $\R_+$: the flat spectral density of the
 half-line boost.  Hence the spectrum of $\bL=d\Gamma(A_h)$ converges to
 $[0,\infty)$ with Lebesgue measure and the eigenvalue ratios of
-$\rho_u\propto e^{-u\bL}$ accumulate at $0$ and $1$.  Subject to the
+$\rho_u\propto e^{-u\bL}$ accumulate at $0$ and $\infty$.  Subject to the
 Connes-invariant hypothesis stated in \S\ref{sec:trace_type} --- that the invariant
 be the full half-line, which accumulation alone does not give --- Witten's
 criterion~\cite{Witten18} (see also the discussion in \S\ref{sec:ctm}) then
@@ -1765,7 +1769,7 @@ The state $\omega$ is \emph{corner-standard} if
     $\cM_Q:=\pi_Q(\cA_Q)''$ (standard form);
   \item[(C2)] there is a strongly continuous unitary group
     $U(\vartheta)=e^{-i\vartheta\bL}$ with $\bL\ge0$ on $\cH_Q$ which implements
-    the corner rotation on the algebra $\cA_R\subset\cA_Q$ of the boundary ray
+    the corner rotation on the corner algebra $\cM_Q$
     and carries the corner state to the rotated corner states,
     \begin{equation}\label{eq:rot_group}
       U(\vartheta)\,\Omega_Q=\Omega_\vartheta ,
@@ -1813,13 +1817,14 @@ Let $\omega$ be corner-standard.  Then:
 \begin{enumerate}
   \item $A(u)$ of (\ref{eq:ctm_def}) is a well-defined positive self-adjoint
     bounded operator with $\|A(u)\|=\tau(u)$ for every $u\ge0$; the family
-    $\{A(u)\}_{u\ge0}$ is a strongly
-    continuous semigroup and
+    the rescaled family $\{A(u)/\tau(u)\}_{u\ge0}$ is a strongly continuous
+    semigroup, i.e.
     \begin{equation}\label{eq:semigroup}
       A(u)A(v) \;=\; \frac{\tau(u)\tau(v)}{\tau(u+v)}\,A(u+v),
     \end{equation}
-    so that, after the normalisation $\tau\equiv1$ (i.e. for
-    $\widetilde A(u):=e^{-u\bL}$), one has exactly Baxter's exponential form
+    so that, in Baxter's normalisation --- the scalar absorbed by
+    $A(u)\mapsto A(u)/\tau(u)$, with $\widetilde A(u):=e^{-u\bL}$ --- one has
+    exactly the exponential form
     (\ref{eq:ctm_exp}) --- \emph{without} using the star--triangle relation.
   \item If $\omega_Q$ is a KMS state at inverse temperature $u_0$ with respect to
     the rotation flow $\Ad U(\vartheta)$, then by uniqueness of the modular group
@@ -1843,9 +1848,12 @@ Let $\omega$ be corner-standard.  Then:
     $\Delta_{\mathrm{GNS}}^{it}=U(u_0t)\otimes U(u_0t)^{-1}$, which is the precise
     sense in which ``the CTM is the modular operator''.
   \item The nuclearity condition $\operatorname{Tr}e^{-u\bL}<\infty$ for $u>0$
-    \emph{fails} for the Ising/$XX$ corner: by
-    Corollary~\ref{cor:aw_exact} the levels of $\bL$ are $(2l+1)\Delta_h$, so
-    $\operatorname{Tr}e^{-u\bL}=\prod_{l\ge0}(1-e^{-u(2l+1)\Delta_h})^{-1}=\infty$.
+    \emph{holds} for the Ising/$XX$ corner: by Corollary~\ref{cor:aw_exact} the
+    one-particle levels of $\Delta_p$ are $(2l+1)\Delta_h$, so the spectrum of
+    $\bL=d\Gamma(\Delta_p)$ consists of their subset sums and
+    $\operatorname{Tr}e^{-u\bL}=\prod_{l\ge0}(1-e^{-u(2l+1)\Delta_h})^{-1}<\infty$
+    for every $u>0$ ($4.34$ at $\Delta_h=0.4583$, $u=1$); it fails only in the
+    scaling limit $\Delta_h\to0$.
     Where it does hold, $A(u)$ is trace class for $u>0$ and the boundary state is
     the Gibbs state of (\ref{eq:ctm_state_N}) --- note that this is the state on
     the boundary (ray) algebra, not on the corner algebra; the thermodynamic
