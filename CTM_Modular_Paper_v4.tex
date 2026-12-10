@@ -410,9 +410,12 @@ for the free-fermion corner, and record this as a hypothesis rather than a
 consequence.  Under that hypothesis, together with hyperfiniteness, Witten's
 criterion gives that $M_\infty$ is the \textbf{hyperfinite type~III$_1$
 factor}, the Araki--Woods factor describing the wedge algebra of a free field.  The apparent contradiction, that the CTM is
-defined by a trace while type~III algebras admit none, is resolved precisely by
+defined by a trace while type~III algebras admit none, is resolved at the level of \emph{existence} by
 Longo's theorem: the trace regularises the inner product at finite $N$, and the
-modular automorphism survives the limit although the trace diverges.
+limit algebra, being hyperfinite, does carry a modular automorphism although its
+trace diverges.  That this automorphism is the strong limit of the finite-volume
+ones is the hypothesis (\ref{eq:longo_conv}) of \S\ref{sec:trace_type}, and is
+assumed rather than derived.
 
 \section{The Ising model: explicit modular data}
 \label{sec:ising}
@@ -460,15 +463,16 @@ vacuum is the eigenvector of $V$ with the \textbf{largest eigenvalue}.
 The spectral splitting (\ref{eq:polarization}) defined by the transfer-matrix
 eigenvalues ($<1$ versus $>1$) is the lattice counterpart of the spectral
 decomposition of the \textbf{one-particle modular operator}
-$\Delta_p^{\mathrm{mod}}:=e^{-\Delta_p}$, so that on $W_+$ one has
-$-\log\Delta_p^{\mathrm{mod}}=\Delta_p$ and $\bL=d\Gamma(\Delta_p)$,
+$\Delta_p^{\mathrm{mod}}$, whose logarithm is $-\Delta_p$ on $W_+$ and
+$+\Delta_p$ on $W_-$, with $\Delta_p\ge0$ the one-particle CTM operator of
+(\ref{eq:tp_restriction}): on $W_+$ it is the contraction $e^{-\Delta_p}$ and
+$\bL=d\Gamma(\Delta_p)$, while on $W_-$ it is the inverse $e^{+\Delta_p}$,
 \begin{equation}
   \Delta_p^{\mathrm{mod}} \;=\; \int_0^\infty s\,dE_p(s),
 \end{equation}
-with $W_+$ corresponding to $\Delta_p^{\mathrm{mod}}<1$ (creation) and $W_-$ to
-$\Delta_p^{\mathrm{mod}}>1$ (annihilation), the two sectors being exchanged by the
-modular conjugation, so that a single positive $\Delta_p\ge0$ on $W_+$ fixes
-both.  In the Araki--Woods representation of the free field this splitting
+so that $W_+$ carries $\Delta_p^{\mathrm{mod}}=e^{-\Delta_p}<1$ (creation) and
+$W_-$ carries $\Delta_p^{\mathrm{mod}}=e^{+\Delta_p}>1$ (annihilation), the two
+sectors being exchanged by the modular conjugation.  In the Araki--Woods representation of the free field this splitting
 implements the modular automorphism $\sigma_t$ as a Bogoliubov transformation.
 The correspondence is summarised in Table~\ref{tab:palmer_modular}.
 
@@ -615,7 +619,9 @@ Lled\'o's Theorem~4.9~\cite{Lledo09} gives the one-particle modular operator
 \end{equation}
 with $\Delta_p^{\mathrm{mod}}=\beta^*\beta$, where $\beta$ is an anti-linear
 involution built from $P$ and $Q$; the full modular operator is the second
-quantization $\Delta=\Gamma(\Delta_p^{\mathrm{mod}})$.  Its one-particle
+quantization $\Delta=\Gamma(\Delta_p^{\mathrm{mod}})$ --- the full, doubled-space
+operator; the one-sided factor used from (\ref{eq:norm_conv}) onwards is its
+restriction to $W_+$.  Its one-particle
 logarithm is the \emph{negative} of the one-particle CTM operator of
 (\ref{eq:tp_restriction}),
 \begin{equation}\label{eq:ctm_from_delta}
@@ -800,7 +806,7 @@ commuting with it (a standard consequence of $J\cM J=\cM'$ and
 $\Delta^{it}\cM\Delta^{-it}=\cM$).  The hypothesis of the Realization Theorem
 is therefore satisfied with $\beta=2\pi$: the modular group possesses a Euclidean
 realization, and the corresponding Euclidean semigroup is to be identified with
-the CTM exponential $A(u)=e^{-u\bL}$, $u>0$.  The construction is not merely
+the normalised CTM exponential $A(u)/\tau(u)=e^{-u\bL}$, $u>0$.  The construction is not merely
 existential: the proof supplies an explicit algorithm, which we carry out below,
 with the result that the Euclidean propagator is built directly from the CTM
 exponentials.
@@ -842,7 +848,10 @@ in the standard (Hilbert--Schmidt) form, with
 $\Delta_{\mathrm{GNS}}^{it}=\Delta^{it}\otimes\Delta^{-it}$.  \emph{Throughout,
 $\Delta$ denotes the one-sided operator of} (\ref{eq:norm_conv}) \emph{and
 $\Delta^{it}$ the modular group; the distinction matters because $\Delta\le1$
-while $\Delta_{\mathrm{GNS}}$ is unbounded.}  The spectral parameter is measured
+while $\Delta_{\mathrm{GNS}}$ is unbounded.  The full operator
+$\Delta=\Gamma(\Delta_p^{\mathrm{mod}})$ of (\ref{eq:ctm_from_delta}) and the
+wedge operator of (\ref{eq:bw}) are the doubled-space objects; the one-sided
+factor is their $W_+$ restriction.}  The spectral parameter is measured
 in modular-time units and its physical value is normalised to $u_0=1$.  Finally,
 the rapidity normalisation
 \begin{equation}\label{eq:rapidity_norm}
@@ -884,13 +893,15 @@ consistency checks.}
 \begin{theorem}[Main Theorem: CTM = Euclidean modular operator]\label{thm:main}
 Let $A(u)=\tau(u)e^{-u\bL}$ be the corner transfer matrix of the free-fermion
 corner of the planar Ising model --- the $\lambda=1$ ($XX$, doubled-Ising)
-tridiagonal single-fermion problem of Lemma~\ref{lem:su11_rep}; the $\lambda=0$
+tridiagonal single-fermion problem of Lemma~\ref{lem:su11_rep}, where $\lambda$
+is the anisotropy of the Peschel--Truong chain and not the spectral-curve
+coordinate of (\ref{eq:sch}); the $\lambda=0$
 Ising corner is not treated here --- and let $\Delta_p\ge0$ be its one-particle operator
 (\ref{eq:tp_restriction}), so that $\bL=d\Gamma(\Delta_p)$.  \emph{Hypothesis
 (H):} the one-sided one-particle modular operator of the CAR algebra $M(q)$
-with Fock vacuum $\Omega$ is $\rho_p=e^{-\Delta_p}$; the \emph{one-sided}
+with Fock vacuum $\Omega$ is $\Delta_p^{\mathrm{mod}}=e^{-\Delta_p}$; the \emph{one-sided}
 modular operator (\ref{eq:norm_conv}) of the boundary state is then
-$\Delta=\Gamma(\rho_p)$, a contraction, whose Tomita modular operator in
+$\Delta=\Gamma(\Delta_p^{\mathrm{mod}})$, a contraction, whose Tomita modular operator in
 standard form is $\Delta_{\mathrm{GNS}}=\Delta\otimes\Delta^{-1}$.  Under (H),
 and with the normalisation (\ref{eq:norm_conv}):
 \begin{enumerate}
@@ -904,7 +915,7 @@ and with the normalisation (\ref{eq:norm_conv}):
     where $\Delta_p\ge0$ is the one-particle CTM operator
     (\ref{eq:tp_restriction}).  Under hypothesis (H) it is moreover the $u$-th
     power of the one-sided modular operator (\ref{eq:norm_conv}),
-    $A(u)=\tau(u)\Delta^{u}$ with $\Delta=\Gamma(\rho_p)$ and
+    $A(u)=\tau(u)\Delta^{u}$ with $\Delta=\Gamma(\Delta_p^{\mathrm{mod}})$ and
     $\Delta_{\mathrm{GNS}}=\Delta\otimes\Delta^{-1}$.  Since $\Delta$ is a
     contraction, $\Gamma(e^{-u\Delta_p})=\Gamma(e^{-\Delta_p})^{u}$ holds for
     every real $u>0$.
@@ -930,11 +941,14 @@ and with the normalisation (\ref{eq:norm_conv}):
     In the thermodynamic limit the AFD construction gives the modular
     automorphism of the infinite-volume algebra, assuming the strong-convergence
     hypothesis of \S\ref{sec:trace_type}.  \emph{If} that algebra is
-    identified with the Rindler wedge algebra of the free field --- an
-    identification which follows from Bisognano--Wichmann once the lattice net is
-    shown to converge to the continuum net, and which is assumed here rather than
-    proved (see the proof of (iii)) --- \emph{then} the modular automorphism is
-    the boost group of the wedge, $\Delta^{it}=e^{-2\pi i t\bK}$.  Under that
+    identified with the Rindler wedge algebra of the free field, \emph{then} the
+    modular automorphism is the boost group of the wedge,
+    $\Delta^{it}=e^{-2\pi i t\bK}$.  The identification requires two steps, both
+    assumed here rather than proved (see the proof of (iii)): that the lattice net
+    converges to a continuum net, and that the limit algebra is the wedge algebra
+    $\cM_{\cR}$.  Bisognano--Wichmann applies to the second step alone --- to a
+    wedge algebra already in hand --- and says nothing about the convergence of
+    nets.  Under that
     identification the CTM is the Euclidean, lattice-regularised realisation of
     the modular operator of the wedge.
 \end{enumerate}
@@ -946,11 +960,11 @@ and with the normalisation (\ref{eq:norm_conv}):
 $A(u)=\tau(u)\Gamma(e^{-u\Delta_p})=\tau(u)e^{-u\bL}$ with
 $\bL=d\Gamma(\Delta_p)\ge0$.  Writing
 \begin{equation}
-  \rho_p \;:=\; e^{-\Delta_p},
+  \Delta_p^{\mathrm{mod}} \;:=\; e^{-\Delta_p},
 \end{equation}
-we have $\Delta=\Gamma(\rho_p)$; since $\rho_p$ is a contraction, the identity
-$\Gamma(\rho_p^{u})=\Gamma(\rho_p)^{u}$ is valid for every real $u>0$ and gives
-$A(u)=\tau(u)\Gamma(\rho_p^{u})=\tau(u)\Gamma(\rho_p)^{u}$, which is
+we have $\Delta=\Gamma(\Delta_p^{\mathrm{mod}})$; since $\Delta_p^{\mathrm{mod}}$ is a contraction, the identity
+$\Gamma\bigl((\Delta_p^{\mathrm{mod}})^{u}\bigr)=\Gamma(\Delta_p^{\mathrm{mod}})^{u}$ is valid for every real $u>0$ and gives
+$A(u)=\tau(u)\Gamma\bigl((\Delta_p^{\mathrm{mod}})^{u}\bigr)=\tau(u)\Gamma(\Delta_p^{\mathrm{mod}})^{u}$, which is
 (\ref{eq:thm_lattice}).  (The identity $\Gamma(e^{X})=e^{d\Gamma(X)}$ used in
 the second equality of (\ref{eq:thm_lattice}) requires $e^{-u\Delta_p}$ to be
 bounded, which holds because $\Delta_p\ge0$.)  Lled\'o's
@@ -958,8 +972,8 @@ Theorem~4.9~\cite{Lledo09} supplies the one-particle modular data of $M(q)$
 from the generic-position pair $(P,Q)$; identifying Palmer's polarization
 $W=W_+\oplus W_-$ with Lled\'o's basis projection $P$, and $q$ with the corner
 subspace, the one-sided one-particle modular operator is
-$\rho_p=e^{-\Delta_p}$, so the one-sided modular operator of the boundary state
-is $\Delta=\Gamma(\rho_p)=e^{-\bL}$ and the Tomita modular operator in standard
+$\Delta_p^{\mathrm{mod}}=e^{-\Delta_p}$, so the one-sided modular operator of the boundary state
+is $\Delta=\Gamma(\Delta_p^{\mathrm{mod}})=e^{-\bL}$ and the Tomita modular operator in standard
 form is $\Delta_{\mathrm{GNS}}=\Delta\otimes\Delta^{-1}$.  (The identification
 of the two one-particle operators is the one point where more than Palmer's
 spectral analysis is used; it is taken as a hypothesis here, and is consistent
@@ -1347,7 +1361,8 @@ follow from $\kappa^2=A^2-4B^2$ and $\tanh\theta=2B/A$.  This proves
 $\{m+\tfrac12\}$.
 
 (ii): disentangling, $e^{-\theta G}=e^{\zeta K_+}e^{\nu K_0}e^{\zeta'K_-}$ with
-$\zeta=-\tanh(\theta/2)$; since $K_-e_0=0$ and $K_0e_0=\tfrac12e_0$,
+$\zeta=-\tanh(\theta/2)$ (and $\nu$, $\zeta'$ the remaining two group
+parameters); since $K_-e_0=0$ and $K_0e_0=\tfrac12e_0$,
 \begin{equation*}
   \psi_0 \;=\; e^{\nu/2}e^{\zeta K_+}e_0 \;\propto\; \sum_m\zeta^m e_m
 \end{equation*}
@@ -1397,8 +1412,8 @@ relations hold to $10^{-15}$; the
 conjugacy (\ref{eq:su11_conj}) reproduces $A_h$ on interior blocks of $N=400$
 to $1.6\times10^{-12}$;
 the eigenvalues are $1,3,5,7,9,11$ times $\sqrt{h^2-1}$ to six decimal places; the ground
-state is geometric with $\langle n\rangle_0=h/(2\Delta)+\tfrac12$ to five digits; and
-the slope of $\langle n\rangle_l$ in $l$ equals $h/\Delta$ to $9\times10^{-15}$.
+state is geometric with $\langle n\rangle_0=h/(2\Delta_h)+\tfrac12$ to five digits; and
+the slope of $\langle n\rangle_l$ in $l$ equals $h/\Delta_h$ to $9\times10^{-15}$.
 \end{remark}
 
 \subsection{The disorder line: a second exact case}
@@ -1703,12 +1718,12 @@ Theorem~\ref{thm:su11}.  Then:
     fixed lattice subspace $\bL_a=(2j+1)\Delta_h\to0$ and
     $e^{-u\bL_a}\to\mathbf 1$, so the statement is about matrix elements along
     the relabelled modes, not about a fixed lattice space),
-    $\Delta_a^{it}\to\Delta^{it}$ strongly,
-    $J_a\to J$ strongly, and the KMS states converge weak$^*$.  (The convergence
-    of $J$ and of the KMS states uses the standard continuity of modular data
-    under strong convergence of $\Delta^{it}$ together with convergence of the
-    cyclic vectors --- Takesaki's theorem on strong convergence of modular
-    groups; we do not restate it here.)
+    $\Delta_a^{it}\to\Delta^{it}$ strongly, $J_a\to J$ strongly, and the KMS
+    states converge weak$^*$ --- all three \emph{conditional} on the
+    strong-convergence hypothesis (\ref{eq:longo_conv}) of
+    \S\ref{sec:trace_type}, from which they follow by the standard continuity of
+    the modular data under strong convergence of $\Delta^{it}$ and of the cyclic
+    vectors.  They are not established independently of that hypothesis.
 \end{enumerate}
 \end{theorem}
 
@@ -1736,18 +1751,22 @@ Items (i)--(iii) are \emph{constructive}: the continuum one-particle space, the
 mode functions and the field are exhibited explicitly, and the convergence of
 the modes is verified numerically.  The identification of the limit field with
 the Bisognano--Wichmann modular data of the free field on the Rindler wedge is
-then supplied by Theorem~\ref{thm:main}(iii) and the Bisognano--Wichmann
-theorem: the $\lambda=1$ chain is the doubled Ising (free-fermion) model, gapless
-at $h=0$ and massive for $h>1$, and the tuning (\ref{eq:key_relation}) places it
-in the massive regime, so the limit field is the free Majorana field of mass
-$\mu$.  The convergence of the \emph{two-point}
+\emph{assumed}, exactly as in Theorem~\ref{thm:main}(iii) --- it cannot be read
+off the Bisognano--Wichmann theorem, which presupposes the wedge algebra.  What
+is established here is that the $\lambda=1$ chain is the doubled Ising
+(free-fermion) model, gapless at $h=0$ and massive for $h>1$, and that the tuning
+(\ref{eq:key_relation}) places it in the massive regime, so that \emph{if} the
+limit algebra is the wedge algebra the limit field is the free Majorana field of
+mass $\mu$.  The convergence of the \emph{two-point}
 functions to the continuum massive propagator \emph{would} follow from the
 convergence of the spectral data above together with the explicit kernel of
 $\widehat A$; the passage from spectral convergence to convergence of kernels is
 the remaining analytic step, and the classical steepest-descent form of the
 scaling limit of the Ising correlations is not re-derived here.  This settles the passage to the continuum for the
-free-fermion case, which is the case in which the rest of the correspondence is
-exact.
+free-fermion case --- the case in which the rest of the correspondence is exact
+--- up to two steps, one assumed and one unproved: the identification of the
+limit algebra with the wedge algebra (assumed) and the passage from spectral
+convergence to convergence of kernels (open).
 \end{remark}
 
 \section{The CTM as the analytic continuation of the corner rotation}
@@ -1994,10 +2013,10 @@ spectral curve carries the Euclidean rotation and the KMS period as its two
 periods; reflection positivity provides the Euclidean realisation of the
 modular group; and Longo's theorem supplies the modular group in the
 thermodynamic limit (its strong convergence is assumed), reaching the
-type~III$_1$ wedge algebra --- conditionally on
-taking the Connes invariant to be the full half-line, as discussed in
-\S\ref{sec:ctm} --- where Bisognano and
-Wichmann identify the modular group with the Lorentz boost.
+type~III$_1$ wedge algebra --- conditionally on taking the Connes invariant to be
+the full half-line, as discussed in \S\ref{sec:ctm}, and on identifying the limit
+algebra with the wedge algebra, which is assumed and not proved --- where
+Bisognano and Wichmann identify the modular group with the Lorentz boost.
 
 Two questions that this correspondence leaves open are then addressed.  The
 single-fermion CTM operator is an affine $\mathfrak{su}(1,1)$ element in the
@@ -2013,7 +2032,8 @@ diverges as the lattice spacing shrinks, and the spectral measure converges to
 Lebesgue measure on $\R_+$ --- the flat density of the half-line boost, and the
 spectral counterpart of the passage from the compact rotation group of the
 corner to the non-compact boost group of the wedge.  Second quantisation then
-reconstructs the field, its Fock space and its modular data.
+reconstructs the field, its Fock space and its modular data, subject to the
+convergence of the one-particle kernels, which is not proved here.
 
 Separately, the corner transfer matrix was defined, for arbitrary lattice
 models, as the analytic continuation to imaginary angle of the corner rotation
