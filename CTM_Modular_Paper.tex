@@ -160,8 +160,8 @@ eigenfunctions and an energy--mean-position identity.
 We construct two distinct scaling limits: a discrete-spectrum
 Laguerre operator in an apex coordinate, and a multiplication
 operator in a physical coordinate. In the latter scaling we
-prove convergence of the associated quasifree modular groups
-in a common representation.
+prove convergence of the associated quasifree modular
+implementing unitaries on a common doubled Fock space.
 
 Finally, we formulate a covariance criterion for identifying
 a physically specified quasifree corner state with the fermionic
@@ -245,9 +245,12 @@ boost of rapidity $-2\pi t$, with modular Hamiltonian
 \end{equation}
 The modular conjugation implements the corresponding wedge
 reflection, with the appropriate PCT and internal-symmetry
-conventions. The vacuum restricted to the wedge algebra
-satisfies the boost KMS condition at inverse temperature
-$2\pi$.
+conventions. For the increasing-rapidity boost flow
+$\alpha_s=\Ad(e^{is\bK})$ one has $\sigma_t=\alpha_{-2\pi t}$.
+Thus the restricted vacuum satisfies the KMS condition at
+inverse temperature $2\pi$ for $\alpha_s$ in the upper-strip
+convention, or equivalently for $\alpha_{-s}$ in the
+lower-strip convention used here.
 
 Where a stress-energy representation is available, the
 formal expression for the full boost generator involves the
@@ -531,8 +534,18 @@ $\mathfrak c$.
 When the induced action on creation operators is by the
 contracting sector, the corresponding positive transfer
 implementer, normalized to fix the Fock vacuum, is the
-second quantisation of that contraction. The vacuum then
-has maximal eigenvalue. The particular spectral assumptions
+second quantisation of that contraction. Indeed, writing
+$T_+=T_M|_{W_M^+}$ and denoting the normalized implementer
+by $\mathcal T$, the relations
+$\mathcal T a^*(f)\mathcal T^{-1}=a^*(T_+f)$ and
+$\mathcal T|0\rangle=|0\rangle$ give
+\[
+ \mathcal T(f_1\wedge\cdots\wedge f_k)
+ =T_+f_1\wedge\cdots\wedge T_+f_k.
+\]
+These vectors span the finite-dimensional Fock space, so
+$\mathcal T=\Gamma(T_+)$. The vacuum then has maximal
+eigenvalue. The particular spectral assumptions
 and boundary sectors in the Ising transfer problem are
 discussed in \cite{Palmer07}; no uniform infinite-volume
 spectral gap is inferred here from the finite-dimensional
@@ -760,9 +773,13 @@ $V(0\oplus\bar f)$ are its adjoints. The CAR give
  \langle\Omega,b_\beta(f)b_\beta(g)\Omega\rangle=0.
 \]
 The state is gauge-invariant quasifree by the vacuum Wick
-rule. In the trace-class case, diagonalising $A$ gives
+rule. In the trace-class case, restriction of
+$e^{-\beta d\Gamma(A)}$ to the one-particle sector shows
+that $e^{-\beta A}$ is trace class. Since it is injective,
+its compact spectral decomposition gives an orthonormal
+eigenbasis of $A$. In this basis the Gibbs state has
 independent fermionic occupation probabilities
-$(1+e^{\beta\varepsilon_j})^{-1}$ in the Gibbs state.
+$(1+e^{\beta\varepsilon_j})^{-1}$.
 The covariances, and hence all CAR correlation functions,
 coincide. Uniqueness of the cyclic GNS representation gives
 the equivalence. The ordinary Fock representation of the
@@ -779,7 +796,8 @@ covariance. It is not identified here with the geometric
 quadrant subspace of a planar Ising transfer-matrix
 representation. Such an identification requires an
 independent calculation of the physical corner covariance.
-The doubled fermionic construction is of Araki--Wyss type;
+The doubled fermionic construction is of
+Araki--Wyss type~\cite{ArakiWyss64};
 it is distinct from the bosonic Araki--Woods construction
 for the canonical commutation relations~\cite{ArakiWoods63}.
 \end{remark}
@@ -1195,9 +1213,10 @@ unitary has eigenvalues, with multiplicity,
 \]
 Thus even in the smallest nontrivial Gibbs system a
 one-sided continuation cannot replace the standard
-implementation. The two eigenvalues equal to one arise
-from diagonal matrix units, independently of the value of
-the positive excitation energy.
+implementation. The two diagonal matrix units contribute
+eigenvalues equal to one for every $t$. At the exceptional
+times $\beta tE\in2\pi\Z$, the two off-diagonal eigenvalues
+also equal one.
 \end{remark}
 
 \subsection{The lattice KMS condition}
@@ -1700,17 +1719,40 @@ and $N$ sites. Thus the singular values of the coefficient
 matrix agree with the eigenvalues of the positive matrix
 $R D_b R^*$, including the finite-dimensional zero mode.
 Its semi-infinite Jacobi expression is
-(\ref{eq:pt_disorder}). For $|h|<1$ the bond maps are
-bounded below, and the same factorization with the
-nonnegative self-adjoint realization of $R D_bR^*$
-holds on the half-line: the latter can be defined by the
-closed form $\|D_b^{1/2}R^*w\|^2$ and agrees on finite
-support with the essentially self-adjoint Jacobi
-expression. This explains the normalization of the
-auxiliary spectral problem.
+(\ref{eq:pt_disorder}). For $|h|<1$, both bond maps are
+bounded below by $1-|h|$. Their ranges are closed. Let
+$\mathcal U$ be the partial isometry mapping $Rv$ to $Lv$
+and vanishing on $(\operatorname{Ran}R)^\perp$.
+Put
+\[
+ Q_b=D_b^{1/2}R^*,\qquad
+ \operatorname{Dom}Q_b
+ =\{w:R^*w\in\operatorname{Dom}D_b^{1/2}\}.
+\]
+This is a closed densely defined operator. Since $R^*$ is
+surjective with a bounded right inverse, the adjoint is
+$Q_b^*=RD_b^{1/2}$ on $\operatorname{Dom}D_b^{1/2}$.
+Consequently
+\[
+ M=Q_b^*Q_b=RD_bR^*,\qquad
+ \operatorname{Dom}M=\{w:R^*w\in\operatorname{Dom}D_b\}
+\]
+is nonnegative and self-adjoint. It agrees on finite
+support with the essentially self-adjoint Jacobi expression
+(\ref{eq:pt_disorder}), and hence equals its closure. On
+the same domain,
+\[
+ LD_bR^*=\mathcal U M.
+\]
+Since $\operatorname{Ran}M\subset\operatorname{Ran}R$, this
+factorization gives $|LD_bR^*|=M$. This establishes the
+half-line modulus identity as well as the normalization of
+the auxiliary spectral problem.
 
 \begin{corollary}[Disorder line]\label{cor:disorder}
-With $m=n-1$, the matrix (\ref{eq:pt_disorder}) is exactly
+With $m=n-1$, the self-adjoint closure of the Jacobi
+expression (\ref{eq:pt_disorder}), initially defined on
+$\mathcal D_0$, is
 \begin{equation}\label{eq:dis_su11}
   M_h \;=\; (1+h^2)\,K_0
   + h\,(K_+ + K_-)
@@ -1771,8 +1813,11 @@ Hamiltonian
 \]
 by the explicit number-preserving Fock-space transformation
 $\Gamma(V_h)$ with $\theta_h=\operatorname{arctanh}(1/h)$.
-Its standard thermal modular generator is the signed
-second-quantised operator of Theorem~\ref{thm:car_corner}.
+For every $\beta>0$, the trace-class condition established
+in Theorem~\ref{thm:ctm_exists} identifies its standard
+Gibbs modular generator, in the doubled CAR realization,
+with the signed second-quantised operator of
+Theorem~\ref{thm:car_corner}.
 \end{corollary}
 
 \begin{proof}
@@ -1788,7 +1833,8 @@ $\Gamma(e^{-uA_h})=\exp(-u\,d\Gamma(A_h))$, as used in
 (\ref{eq:ctm_from_cliff}).
 \end{proof}
 
-The boundary many-body spectrum consists of the values
+Writing $D=\Delta_h=\sqrt{h^2-1}$, the boundary many-body
+spectrum consists of the values
 \[
  D\sum_{j\geq0}(2j+1)n_j,\qquad
  n_j\in\{0,1\},\quad \sum_j n_j<\infty.
@@ -2130,9 +2176,16 @@ converge strongly to
 The corresponding gauge-invariant quasifree states converge
 weak$^*$ on $\operatorname{CAR}(\mathcal K_\infty)$.
 
-In the common doubled realization of
-Theorem~\ref{thm:car_corner}, their standard modular groups
-satisfy, for every $t\in\R$,
+Realize the states by the covariance-dependent
+representations of Theorem~\ref{thm:car_corner} on the
+same doubled Fock space, with common vacuum. For each
+$f\in\mathcal K_\infty$, the represented CAR generators
+satisfy
+\[
+ \|b_a^*(f)-b_\infty^*(f)\|\longrightarrow0.
+\]
+Their standard modular implementing unitaries satisfy, for
+every $t\in\R$,
 \begin{equation}\label{eq:modular_scaling}
  \begin{split}
  \Delta_a^{it}
@@ -2192,6 +2245,24 @@ of covariance matrix elements, which proves convergence
 on CAR polynomials. Norm density and the uniform norm-one
 bound on states give weak$^*$ convergence.
 
+Since $0\leq C_a\leq\mathbf1$ and $C_a\to C_\infty$
+strongly, continuous functional calculus on $[0,1]$ gives
+strong convergence of $C_a^{1/2}$ and $(1-C_a)^{1/2}$ to
+the corresponding limiting operators. Using
+(\ref{eq:aw_car_generators}) and the norm identity
+$\|a^{\#}(g)\|=\|g\|$, we obtain
+\[
+ \begin{split}
+ \|b_a^*(f)-b_\infty^*(f)\|
+ &\leq\|((1-C_a)^{1/2}-(1-C_\infty)^{1/2})f\|\\
+ &\quad+\|(C_a^{1/2}-C_\infty^{1/2})f\|
+ \longrightarrow0.
+ \end{split}
+\]
+Thus the representations are realized on a common Hilbert
+space, although their CAR representation maps depend on the
+covariance.
+
 The standard modular groups have the displayed form by
 Theorem~\ref{thm:car_corner}. Strong resolvent convergence
 gives strong convergence of the corresponding one-particle
@@ -2212,7 +2283,13 @@ Indeed,
       +\tfrac12(\mathbf1-P_a).
 \]
 It is a common-space extension, not an additional physical
-lattice sector. Since $P_a\to\mathbf1$ strongly, it does
+lattice sector. At fixed $a$, the auxiliary covariance
+$\tfrac12\mathbf1$ defines a tracial quasifree state on
+$\operatorname{CAR}(\ker P_a)$. Thus the extended
+representation is not being identified with the original
+type-I lattice Gibbs representation. The restriction to
+$\operatorname{CAR}(\operatorname{Ran}P_a)$ has exactly the
+embedded lattice covariance. Since $P_a\to\mathbf1$ strongly, it does
 not affect the limiting smeared lattice correlations.
 
 The limiting modular group is the standard modular group
@@ -2401,6 +2478,7 @@ gives the product, which converges since
 \begin{theorem}[Physical boundary criterion and XX Hamiltonian limit]
 \label{thm:agreement}
 \begin{enumerate}
+\renewcommand{\labelenumi}{(\roman{enumi})}
 \item Let $X_N\ne0$ be the two-quadrant amplitude of a
 finite reflection-symmetric Boltzmann network for which
 reflection and contraction give the boundary density
@@ -2408,11 +2486,14 @@ reflection and contraction give the boundary density
  \rho_N^{\rm phys}
  =\frac{X_NX_N^*}{\tr(X_NX_N^*)}.
 \]
-Suppose that, in a specified fermionic identification, this
-state is faithful and gauge-invariant quasifree, with
-covariance $C_N^{\rm phys}$. Let $B_N$ be a self-adjoint
-operator on the corresponding finite-dimensional
-one-particle space and $\beta>0$. Then
+Fix a unitary identification of the full boundary Hilbert
+space with $\mathcal F_-(\mathcal K_N)$ for a
+finite-dimensional one-particle space $\mathcal K_N$, and
+use this identification for all density matrices below.
+Suppose that the resulting state on the full CAR matrix
+algebra is faithful and gauge-invariant quasifree, with
+covariance $C_N^{\rm phys}$. Let $B_N$ be self-adjoint on
+$\mathcal K_N$ and let $\beta>0$. Then
 \begin{equation}\label{eq:physical_corner_test}
  \rho_N^{\rm phys}
  =\frac{e^{-\beta d\Gamma(B_N)}}
@@ -2453,12 +2534,19 @@ occupation-basis weights, and for $u\geq0$
  \lim_{M\to\infty}T_N(u/M)^M
  =e^{-u\,d\Gamma(S_NB_NS_N)}
 \end{equation}
-in norm at fixed $N$. The unstaggered $B_N$, embedded by zero
-outside the first $N$ sites, converge to $A_h$ in strong
-resolvent sense as $N\to\infty$. For $h>1$ they are
-nonnegative, and their fixed-index one-particle eigenvalues
-converge to the corresponding values in
-(\ref{eq:pt13}).
+in norm at fixed $N$. Let $\widetilde B_N=B_N\oplus0$ denote
+the extension of the finite one-particle matrix to the
+semi-infinite site space by zero outside the first $N$
+sites. Then $\widetilde B_N\to A_h$ in strong resolvent
+sense as $N\to\infty$. For $h>1$, the finite matrices $B_N$
+are nonnegative. If $\lambda_{j,N}$ denotes the $j$-th
+eigenvalue of the finite matrix $B_N$, before zero
+extension, in nondecreasing order starting at $j=0$, then
+for every fixed $j$,
+\[
+ \lim_{N\to\infty}\lambda_{j,N}
+ =(2j+1)\sqrt{h^2-1}.
+\]
 \end{enumerate}
 \end{theorem}
 
@@ -2475,8 +2563,9 @@ density on the left of (\ref{eq:physical_corner_test})
 is gauge-invariant quasifree with covariance
 $(1+e^{\beta B_N})^{-1}$. Equality of the covariances is
 therefore necessary and sufficient for equality of the
-states, and hence of their finite-dimensional density
-matrices.
+states. Since the finite-dimensional Fock CAR algebra is
+$B(\mathcal F_-(\mathcal K_N))$, equality of these states is
+equivalent to equality of the displayed density matrices.
 
 For (ii), the Jordan--Wigner image of
 $\sigma_n^x\sigma_{n+1}^x+\sigma_n^y\sigma_{n+1}^y$
@@ -2505,7 +2594,7 @@ the triangular layer, so at fixed $N$
 \]
 The finite-dimensional product formula proves
 (\ref{eq:xx_trotter}). On every finitely supported vector
-the zero-extended $B_N$ agrees eventually with $A_h$.
+$\widetilde B_N$ agrees eventually with $A_h$.
 Since these vectors form an operator core for $A_h$,
 the strong resolvent assertion follows by the same
 core-resolvent argument as in
@@ -2606,8 +2695,9 @@ harmonic oscillator with Laguerre eigenfunctions
 $Y=an$, under $h^2-1=\mu a(1+O(a))$, the unrescaled
 operator converges in strong resolvent sense to
 multiplication by $\mu Y$, and the corresponding quasifree
-covariances and standard modular groups converge in a
-common doubled Fock representation
+covariances and standard modular groups converge on a
+common doubled Fock space, with the CAR representation
+determined separately by each covariance
 (Theorem~\ref{thm:constructive}).
 
 We have not identified a planar Ising Boltzmann corner or
@@ -2686,8 +2776,13 @@ covariance criterion is generally unavailable.
   Definition~\ref{def:ctm} and the general semigroup
   assertion of Theorem~\ref{thm:ctm_exists} do not use
   integrability. At a single finite volume any faithful
-  density matrix has a self-adjoint logarithm, up to a
-  scalar shift. The substantive question is whether
+  density matrix $\rho$ has a unique self-adjoint
+  logarithm. For fixed $\beta>0$, the Hamiltonians
+  producing $\rho$ through Gibbs normalization are precisely
+  \[
+   H=-\beta^{-1}\log\rho+c\mathbf1,\qquad c\in\R.
+  \]
+  The substantive question is whether
   physically specified corner families admit a common
   positive generator with the required parameter
   dependence, locality properties and controlled
@@ -2778,6 +2873,10 @@ arXiv:2309.16762v3 (2024), MIT Preprint MIT-CTP/5621.
 H.\ Araki and J.\ Woods, \emph{Representations of the canonical commutation
 relations describing a nonrelativistic infinite free Bose gas},
 J.\ Math.\ Phys.\ 4 (1963) 637.
+
+\bibitem{ArakiWyss64}
+H.\ Araki and W.\ Wyss, \emph{Representations of canonical anticommutation
+relations}, Helv.\ Phys.\ Acta~37 (1964) 136--159.
 
 \bibitem{Yang52}
 C.N.\ Yang, \emph{The spontaneous magnetization of a two-dimensional Ising
