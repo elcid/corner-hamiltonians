@@ -36,8 +36,8 @@ import urllib.request
 
 BASE = "https://openrouter.ai/api/v1"
 DEFAULT_MODEL = "openai/gpt-6.3-astra"
-DEFAULT_PAPER = "CTM_Modular_Paper_v6.tex"
-DEFAULT_OUT = "docs/openrouter_review_v6.md"
+DEFAULT_PAPER = "CTM_Modular_Paper.tex"
+DEFAULT_OUT = "docs/openrouter_review_v7.md"
 
 REFEREE_SYSTEM = (
     "You are a cold referee for a research manuscript in mathematical "
@@ -82,6 +82,23 @@ V6_REVIEW_SYSTEM = (
     "or a justified excision, stating exactly which labelled equations are "
     "removed, which survive unchanged, and what replaces the retracted "
     "boxed equation. Finish with a ranked list of remaining blockers."
+)
+
+
+V7_REVIEW_SYSTEM = (
+    "You are a cold referee for the current revision of a research "
+    "manuscript in mathematical physics. Review the LaTeX line by line. "
+    "For every numbered claim (lemma, theorem, corollary, proposition) "
+    "report its status as PROVED, ASSUMED, GAP, or WEAK, quoting the "
+    "offending LaTeX with its label or line number. Then RESOLVE every "
+    "minor gap or inconsistency you can: give a concrete type-(A) repair "
+    "-- a precise restatement of the affected claim, a proof sketch, and "
+    "the exact LaTeX-level change. Distinguish 'the claim must change' "
+    "from 'only the proof must change'. Anything you judge MAJOR (a "
+    "genuinely false claim, an unprovable assertion, a missing substantial "
+    "argument) must not be papered over: rank it as a blocker. Finish "
+    "with two ranked lists: (1) minor issues resolved, each with its "
+    "exact LaTeX change; (2) remaining major blockers."
 )
 
 
@@ -136,6 +153,30 @@ def build_v6_request(paper, model, effort):
             "model": model,
             "messages": [
                 {"role": "system", "content": V6_REVIEW_SYSTEM},
+                {"role": "user", "content": user},
+            ],
+            "reasoning_effort": effort,
+        },
+    }]
+
+
+def build_v7_request(paper, model, effort):
+    user = (
+        "Manuscript under review (complete LaTeX source follows the "
+        "double newline). This is the current revision; earlier referee "
+        "passes already repaired the fatal objections. Re-review the whole "
+        "source for any remaining gaps or inconsistencies, and resolve "
+        "every minor one directly with a concrete type-(A) repair "
+        "(precise restatement, proof sketch, and exact LaTeX-level "
+        "change). Flag anything major as a ranked blocker instead of "
+        "papering over it.\n\n\n\n" + paper
+    )
+    return [{
+        "custom_id": "referee-v7",
+        "body": {
+            "model": model,
+            "messages": [
+                {"role": "system", "content": V7_REVIEW_SYSTEM},
                 {"role": "user", "content": user},
             ],
             "reasoning_effort": effort,
@@ -301,7 +342,7 @@ def main():
                                              args.effort)
             chars = len(paper) + len(review)
         else:
-            requests = build_v6_request(paper, args.model, args.effort)
+            requests = build_v7_request(paper, args.model, args.effort)
             chars = len(paper)
         pt, ct = estimate_chars(chars)
         sys.stderr.write(
