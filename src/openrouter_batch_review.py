@@ -37,7 +37,7 @@ import urllib.request
 BASE = "https://openrouter.ai/api/v1"
 DEFAULT_MODEL = "openai/gpt-6.3-astra"
 DEFAULT_PAPER = "CTM_Modular_Paper.tex"
-DEFAULT_OUT = "docs/openrouter_review_v7.md"
+DEFAULT_OUT = "docs/openrouter_review_v8.md"
 
 REFEREE_SYSTEM = (
     "You are a cold referee for a research manuscript in mathematical "
@@ -173,6 +173,89 @@ def build_v7_request(paper, model, effort):
     )
     return [{
         "custom_id": "referee-v7",
+        "body": {
+            "model": model,
+            "messages": [
+                {"role": "system", "content": V7_REVIEW_SYSTEM},
+                {"role": "user", "content": user},
+            ],
+            "reasoning_effort": effort,
+        },
+    }]
+
+
+def build_v8_request(paper, model, effort):
+    user = (
+        "Manuscript under review (complete LaTeX source follows the "
+        "double newline). This revision ADDS a new Section 10, "
+        "\"Identification with the planar Ising corner and the massive "
+        "Majorana wedge\" (sec:ising_majorana_wedge), containing two new "
+        "theorems and their lemmas: thm:physical_ising_corner (the "
+        "face-centred planar Ising four-corner state as a quasifree "
+        "Gibbs state with covariance S_{R,k}=iota_R^*P_k iota_R = "
+        "(1+e^{-4K(k')L_{R,k}})^{-1}, tanh identity, one-particle energies "
+        "(2n+1)eps(k)) and thm:massive_majorana_wedge (near-critical "
+        "signed-Majorana scaling to the massive Rindler wedge, covariance "
+        "(1+e^{-2pi K_R})^{-1}, Delta^{it}=U(Lambda(-2pi t)), J=Z Theta). "
+        "Scrutinize this new section line by line: (1) the four "
+        "verification hypotheses (I)-(IV) and whether each lemma actually "
+        "proves its assigned piece; (2) the two independent proofs of "
+        "eq:majorana_wedge_covariance; (3) the sign and 2pi conventions "
+        "against the manuscript's C_beta=(1+e^{beta A_h})^{-1}; (4) "
+        "self-adjointness and domain claims; (5) whether the insertion "
+        "breaks or contradicts any earlier section (label collisions, "
+        "inconsistent notation, section renumbering). Also re-review the "
+        "pre-existing sections for anything the new section's notation "
+        "or claims disturb. Resolve every minor gap with a concrete "
+        "type-(A) repair; rank anything major as a blocker.\n\n\n\n"
+        + paper
+    )
+    return [{
+        "custom_id": "referee-v8",
+        "body": {
+            "model": model,
+            "messages": [
+                {"role": "system", "content": V7_REVIEW_SYSTEM},
+                {"role": "user", "content": user},
+            ],
+            "reasoning_effort": effort,
+        },
+    }]
+
+
+def build_v9_request(paper, model, effort):
+    user = (
+        "Manuscript under review (complete LaTeX source follows the "
+        "double newline). This is a TARGETED re-review of Section 10 "
+        "\"Identification with the planar Ising corner and the massive "
+        "Majorana wedge\" (sec:ising_majorana_wedge) only. The previous "
+        "referee pass found exactly one real error and one weak claim "
+        "there, and both have now been repaired. Scrutinize ONLY the "
+        "following two repairs, quoting the offending LaTeX with its "
+        "label, and give a verdict on each as CORRECT, STILL GAP, or "
+        "STILL WEAK:\n\n"
+        "(1) SEAM KERNEL (lem:ising_diagonal_row). The diagonal-row "
+        "transfer kernel is now treated sectorwise: T = T_+ Pi_+ + "
+        "T_- Pi_-, with T_+ and T_- the parity-splitting kernels, and "
+        "the exceptional endpoint rules F_0 = -F_M and A_{M+1} = -A_1 "
+        "at the cut. Check that the sectorwise formula, the endpoint "
+        "rules, and the resulting quasifreeness argument are now "
+        "mathematically consistent and do not silently retain the "
+        "previously flagged single-kernel expression T_+.\n\n"
+        "(2) SPECTRUM REPAIR (lem:ising_corner_spectrum). The adjoint "
+        "domain is now proved: with (B_R g)_j = j/(j+1/2) g_{j+1} and "
+        "C_R = (1-k B_R) Q_R on Dom C_R = Dom Q_R, the proof shows "
+        "C_R subset W_k^*, ker W_k^* = 0, hence W_k^* = C_R and "
+        "Dom W_k^* = Dom Q_R, so the block operator is self-adjoint. "
+        "Check that this domain argument and the elliptic eigenvalue "
+        "calculation ((2n+1)pi/4K(k)) are correct and complete.\n\n"
+        "Report ONLY these two verdicts plus any remaining blocker or "
+        "residual gap in Section 10, each with its exact LaTeX-level "
+        "type-(A) repair if needed.\n\n\n\n"
+        + paper
+    )
+    return [{
+        "custom_id": "referee-v9",
         "body": {
             "model": model,
             "messages": [
@@ -321,6 +404,9 @@ def main():
     ap.add_argument("--resolve", action="store_true",
                     help="resolve the previous review's fatal blockers "
                          "instead of running a fresh cold review")
+    ap.add_argument("--targeted", action="store_true",
+                    help="targeted re-review of the two Section 10 "
+                         "repairs (seam kernel + spectrum/adjoint domain)")
     ap.add_argument("--review", default="docs/openrouter_review.md",
                     help="previous review to resolve (with --resolve)")
     ap.add_argument("--batch-id", default=None,
@@ -332,6 +418,8 @@ def main():
 
     if args.resolve and args.out == DEFAULT_OUT:
         args.out = "docs/openrouter_resolution.md"
+    if args.targeted and args.out == DEFAULT_OUT:
+        args.out = "docs/openrouter_review_v9.md"
 
     if not args.batch_id:
         paper = load_paper(args.paper)
@@ -341,8 +429,11 @@ def main():
             requests = build_resolve_request(paper, review, args.model,
                                              args.effort)
             chars = len(paper) + len(review)
+        elif args.targeted:
+            requests = build_v9_request(paper, args.model, args.effort)
+            chars = len(paper)
         else:
-            requests = build_v7_request(paper, args.model, args.effort)
+            requests = build_v8_request(paper, args.model, args.effort)
             chars = len(paper)
         pt, ct = estimate_chars(chars)
         sys.stderr.write(
