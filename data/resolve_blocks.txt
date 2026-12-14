@@ -1,0 +1,753 @@
+
+
+======================================================================
+BLOCK 0 :: F1.4. Exact LaTeX replacement for `thm:main`
+======================================================================
+\section{The boundary semigroup and its standard modular group}
+\label{sec:main}
+
+We distinguish the positive boundary Hamiltonian $H_\partial$
+from the generally signed standard modular Hamiltonian $K_\beta$.
+The symbol $\Delta_\beta$ will always denote a Tomita--Takesaki
+modular operator, never an unnormalised density matrix.
+
+\begin{theorem}[Boundary semigroup and standard modular data]
+\label{thm:main}
+Let $H_\partial\geq0$ be self-adjoint on a separable
+Hilbert space $\mathcal F$, with
+$\inf\operatorname{spec}H_\partial=0$, and suppose that
+\[
+ Z_\beta=\tr_{\mathcal F}e^{-\beta H_\partial}<\infty
+\]
+for some $\beta>0$. Set
+\begin{equation}\label{eq:norm_conv}
+ B(z)=e^{-zH_\partial},\qquad
+ \rho_\beta=Z_\beta^{-1}B(\beta).
+\end{equation}
+Let $\omega_\beta(X)=\tr_{\mathcal F}(\rho_\beta X)$ on
+$B(\mathcal F)$.
+
+\begin{enumerate}
+\item The standard representation is
+\[
+ \mathcal H_\beta=\operatorname{HS}(\mathcal F)
+ \simeq\mathcal F\otimes\overline{\mathcal F},
+ \qquad
+ \pi_\beta(X)Y=XY,\qquad
+ \Omega_\beta=\rho_\beta^{1/2}.
+\]
+Its modular data are
+\begin{equation}\label{eq:two_sided_def}
+ \Delta_\beta
+ =\rho_\beta\otimes\overline{\rho_\beta}^{\,-1},
+ \qquad J_\beta Y=Y^*,
+\end{equation}
+where the tensor product is understood by spectral calculus.
+In particular,
+\begin{equation}\label{eq:ctm_from_delta}
+ K_\beta:=-\log\Delta_\beta
+ =\beta\bigl(H_\partial\otimes\mathbf1
+ -\mathbf1\otimes\overline{H_\partial}\bigr).
+\end{equation}
+
+\item The modular automorphism group of the boundary state is
+\begin{equation}\label{eq:thm_flow}
+ \sigma_t^\beta(X)
+ =e^{-i\beta tH_\partial}X e^{i\beta tH_\partial}.
+\end{equation}
+In particular, $\sigma_t^\beta(B(u))=B(u)$ for $u\geq0$.
+
+\item The map $z\mapsto B(z)$ is bounded and norm-holomorphic
+on $\Re z>0$, and its strong boundary values satisfy
+\begin{equation}\label{eq:thm_wick}
+ V_\beta(t):=
+ \operatorname*{s-lim}_{\epsilon\downarrow0}
+ B(\epsilon+i\beta t)=e^{-i\beta tH_\partial}.
+\end{equation}
+The standard modular group is
+\begin{equation}\label{eq:wick_master}
+ \boxed{\Delta_\beta^{it}
+ =V_\beta(t)\otimes\overline{V_\beta(t)}.}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Choose an eigenbasis $(e_j)$ of the faithful trace-class
+operator $\rho_\beta$, with eigenvalues $p_j>0$.
+Writing $E_{jk}=|e_j\rangle\langle e_k|$, we have
+$E_{jk}\rho_\beta^{1/2}=\sqrt{p_k}E_{jk}$.
+Thus $\Omega_\beta$ is cyclic and separating, and the
+Tomita operator satisfies
+\[
+ SE_{jk}=\sqrt{p_j/p_k}\,E_{kj}.
+\]
+The finite matrix units form a core for the corresponding
+weighted permutation operator. Its polar decomposition gives
+$J_\beta Y=Y^*$ and
+$\Delta_\beta E_{jk}=(p_j/p_k)E_{jk}$.
+Since $p_j=Z_\beta^{-1}e^{-\beta E_j}$,
+where $H_\partial e_j=E_je_j$, this proves
+(\ref{eq:two_sided_def})--(\ref{eq:ctm_from_delta}).
+Conjugating left multiplication by $\Delta_\beta^{it}$
+gives (\ref{eq:thm_flow}).
+
+Norm-holomorphy on the open right half-plane follows from
+the spectral theorem and the bounds
+$\sup_{x\geq0}x^k e^{-\epsilon x}<\infty$ for
+$\epsilon>0$. For $\xi\in\mathcal F$,
+\[
+ \|(B(\epsilon+i\beta t)-e^{-i\beta tH_\partial})\xi\|^2
+ =\int_0^\infty |e^{-\epsilon x}-1|^2\,d\mu_\xi(x)
+ \longrightarrow0
+\]
+by dominated convergence. The tensor-product formula follows
+from (\ref{eq:ctm_from_delta}).
+\end{proof}
+
+\begin{remark}
+The positive operator $H_\partial$ is not $K_\beta$.
+Indeed $J_\beta K_\beta J_\beta=-K_\beta$.
+The identification of a particular Boltzmann corner with
+$B(u)$, and the identification of a scaling limit with
+a relativistic wedge, are separate problems.
+\end{remark}
+
+
+======================================================================
+BLOCK 1 :: F1.5. Exact replacement of (C2) and `thm:ctm_exists`
+======================================================================
+\begin{definition}[Boundary Hamiltonian data]\label{def:ctm}
+Boundary Hamiltonian data consist of a Hilbert space
+$\mathcal F$, a self-adjoint operator $H_\partial\geq0$
+with $\inf\operatorname{spec}H_\partial=0$, and a scalar
+function $\tau:[0,\infty)\to(0,\infty)$ with $\tau(0)=1$.
+The associated boundary family is
+\begin{equation}\label{eq:ctm_def}
+ A_H(u)=\tau(u)e^{-uH_\partial},\qquad u\geq0.
+\end{equation}
+Whether $A_H$ is a Boltzmann corner transfer matrix is an
+additional model-dependent assertion.
+\end{definition}
+
+\begin{theorem}[Boundary semigroup and fermionic Gibbs state]
+\label{thm:ctm_exists}
+For the data of Definition~\ref{def:ctm},
+$\|A_H(u)\|=\tau(u)$ and
+\begin{equation}\label{eq:semigroup}
+ A_H(u)A_H(v)
+ =\frac{\tau(u)\tau(v)}{\tau(u+v)}A_H(u+v).
+\end{equation}
+If $Z_\beta=\tr e^{-\beta H_\partial}<\infty$, the associated
+Gibbs density is
+\begin{equation}\label{eq:density}
+ \rho_\beta
+ =\frac{A_H(\beta)}{\tr A_H(\beta)}
+ =\frac{e^{-\beta H_\partial}}{Z_\beta},
+\end{equation}
+and its standard modular group is that of
+Theorem~\ref{thm:main}.
+
+For the fermionic Hamiltonian
+$H_\partial=d\Gamma(A_h)$, $h>1$, of
+Corollary~\ref{cor:aw_exact}, put $\Delta_h=\sqrt{h^2-1}$.
+Then
+\begin{equation}\label{eq:fermionic_partition}
+ Z_\beta
+ =\prod_{j=0}^\infty
+ \left(1+e^{-\beta(2j+1)\Delta_h}\right)<\infty.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The norm and semigroup assertions follow from spectral
+calculus. The density and modular formulas follow from
+Theorem~\ref{thm:main}. For the last assertion, diagonalise
+$A_h$ and use the occupation numbers $n_j\in\{0,1\}$.
+Monotone convergence of the finite-mode partition functions
+gives the product, which converges since
+\[
+ \log Z_\beta\leq
+ \sum_{j\geq0}e^{-\beta(2j+1)\Delta_h}
+ =\frac{e^{-\beta\Delta_h}}{1-e^{-2\beta\Delta_h}}.
+\]
+\end{proof}
+
+
+======================================================================
+BLOCK 2 :: Necessary consequential edits
+======================================================================
+  -1<\Im z<0,\qquad
+  F_{AB}(t-i)=\langle\Omega,\sigma_t(B)A\Omega\rangle.
+
+
+======================================================================
+BLOCK 3 :: F2.3. Exact LaTeX replacement for `sec:ising_car`
+======================================================================
+\subsection{Explicit CAR modular data for the boundary Gibbs state}
+\label{sec:ising_car}
+
+\begin{theorem}[Thermal CAR localization]\label{thm:car_corner}
+Let $\mathcal K$ be a separable one-particle Hilbert space,
+$A\geq0$ self-adjoint, and $\beta>0$. Put
+\begin{equation}\label{eq:corner_covariance}
+ C_\beta=(1+e^{\beta A})^{-1},
+ \qquad p=\mathcal K\oplus\overline{\mathcal K}.
+\end{equation}
+On $p$ define
+\[
+ j(f\oplus\bar g)=g\oplus\bar f,\qquad
+ R=(1-C_\beta)\oplus\overline{C_\beta}.
+\]
+Let $\mathfrak h=p\oplus\bar p$ with conjugation
+$\mathfrak c(x\oplus\bar y)=y\oplus\bar x$, and let $P$
+project onto the first summand. Define
+\[
+ Vx=R^{1/2}x\oplus\overline{R^{1/2}jx},
+ \qquad q=Vp,\qquad Q=VV^*.
+\]
+Then $V$ is an isometry, $q$ is closed and
+$\mathfrak c$-invariant, and
+\begin{equation}\label{eq:generic}
+ p\cap q=p\cap q^\perp=\{0\},
+ \qquad PQP|_p=R.
+\end{equation}
+The vacuum is cyclic and separating for the associated
+self-dual CAR algebra $M(q)$ on $\mathcal F_-(p)$.
+Its one-particle modular operator is
+\begin{equation}\label{eq:delta_p}
+ \delta_\beta=(1-R)R^{-1}
+ =e^{-\beta A}\oplus e^{\beta\bar A}.
+\end{equation}
+The standard modular operator and generator are
+\begin{equation}\label{eq:car_modular_group}
+ \Delta_\beta=\Gamma(\delta_\beta),\qquad
+ -\log\Delta_\beta
+ =d\Gamma(\beta A\oplus-\beta\bar A).
+\end{equation}
+The represented CAR generators are
+\begin{equation}\label{eq:aw_car_generators}
+ b_\beta^*(f)=
+ a^*((1-C_\beta)^{1/2}f\oplus0)
+ +a(0\oplus\overline{C_\beta^{1/2}f}).
+\end{equation}
+The vacuum state is gauge-invariant quasifree with covariance
+$C_\beta$. If $\tr_{\mathcal F_-(\mathcal K)}
+e^{-\beta d\Gamma(A)}<\infty$, it is unitarily equivalent
+in GNS representation to the boundary Gibbs state of
+Theorem~\ref{thm:main}.
+\end{theorem}
+
+\begin{proof}
+Functional calculus gives $jRj=1-R$ and
+$\ker R=\ker(1-R)=0$. Thus
+\[
+ \|Vx\|^2=\langle x,Rx\rangle+
+ \langle jx,Rjx\rangle=\|x\|^2,
+ \qquad \mathfrak cV=Vj.
+\]
+Since $PV=R^{1/2}$, one has $PQP|_p=R$.
+The injectivity of $R^{1/2}$ proves both intersections
+in (\ref{eq:generic}) are trivial.
+
+The CAR modular graph theorem~\cite{Lledo09} now gives
+\[
+ \operatorname{gra}\delta_\beta
+ =\{(Rx,(1-R)x):x\in p\}.
+\]
+Substitution of (\ref{eq:corner_covariance}) proves
+(\ref{eq:delta_p}), and second quantisation gives
+(\ref{eq:car_modular_group}). The one-particle Tomita map
+satisfies
+\[
+ sR^{1/2}x=R^{1/2}jx=j(1-R)^{1/2}x,
+\]
+so its polar conjugation is $j$.
+
+The CAR applied to (\ref{eq:aw_car_generators}) give
+\[
+ \langle\Omega,b_\beta^*(f)b_\beta(g)\Omega\rangle
+ =\langle g,C_\beta f\rangle .
+\]
+The state is quasifree by the vacuum Wick rule.
+In the trace-class case, diagonalising $A$ gives independent
+fermionic occupation probabilities
+$(1+e^{\beta\varepsilon_j})^{-1}$ in the Gibbs state.
+The covariances, and hence all CAR correlation functions,
+coincide. Uniqueness of the cyclic GNS representation
+establishes the asserted equivalence.
+\end{proof}
+
+\begin{remark}\label{rem:localization_scope}
+The subspace $q$ above is constructed from the thermal
+covariance. It is not identified here with the geometric
+quadrant subspace of a planar Ising transfer-matrix
+representation. Such an identification requires an
+independent calculation of the physical corner covariance.
+\end{remark}
+
+
+======================================================================
+BLOCK 4 :: F2.6. Exact replacement for `thm:agreement`
+======================================================================
+\begin{theorem}[Physical boundary criterion and XX Hamiltonian limit]
+\label{thm:agreement}
+\begin{enumerate}
+\item Let $X_N$ be the two-quadrant amplitude of a finite
+reflection-symmetric Boltzmann network. Its boundary density is
+\[
+ \rho_N^{\rm phys}
+ =\frac{X_NX_N^*}{\tr(X_NX_N^*)}.
+\]
+Suppose that, in a specified fermionic identification, this
+state is faithful and gauge-invariant quasifree, with covariance
+$C_N^{\rm phys}$. Then
+\begin{equation}\label{eq:physical_corner_test}
+ \rho_N^{\rm phys}
+ =\frac{e^{-\beta d\Gamma(B_N)}}
+        {\tr e^{-\beta d\Gamma(B_N)}}
+ \quad\Longleftrightarrow\quad
+ C_N^{\rm phys}=(1+e^{\beta B_N})^{-1}.
+\end{equation}
+
+\item For the Hamiltonian (\ref{eq:pt_ham}) at $\lambda=1$,
+use the Jordan--Wigner convention
+$\sigma_n^z=2c_n^*c_n-1$. Set
+\[
+ b_n=h(|n\rangle\langle n|+|n+1\rangle\langle n+1|)
+ +|n\rangle\langle n+1|+|n+1\rangle\langle n|,
+ \qquad B_N=\sum_{n=1}^{N-1}n b_n.
+\]
+Then
+\begin{equation}\label{eq:xx_boundary_correction}
+ \frac12\left(H_N+2h\sum_{n=1}^{N-1}n\,\mathbf1\right)
+ =d\Gamma(B_N).
+\end{equation}
+In particular, $(B_N)_{NN}=h(N-1)$, whereas the interior
+diagonal is $h(2n-1)$.
+
+\item Let $S_Ne_n=(-1)^{n-1}e_n$ and
+$R_n(s)=\Gamma(e^{-sS_N b_n S_N})$. Define
+\[
+ T_N(s)=\prod_{k=1}^{N-1}\prod_{n=k}^{N-1}R_n(s).
+\]
+These are transfer layers with nonnegative local occupation-basis
+weights, and
+\begin{equation}\label{eq:xx_trotter}
+ \lim_{M\to\infty}T_N(u/M)^M
+ =e^{-u\,d\Gamma(S_NB_NS_N)}
+\end{equation}
+in norm at fixed $N$. The unstaggered $B_N$, embedded by zero
+outside the first $N$ sites, converge to $A_h$ in strong
+resolvent sense as $N\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), reflection and contraction along the common boundary
+give $(X_NX_N^*)_{aa'}=\sum_b(X_N)_{ab}
+\overline{(X_N)_{a'b}}$. Diagonalising the covariance of a
+faithful gauge-invariant quasifree state gives occupation
+probabilities $c_j\in(0,1)$ and one-particle entanglement
+energies $\log((1-c_j)/c_j)$. This proves
+(\ref{eq:physical_corner_test}).
+
+For (ii), the Jordan--Wigner image of
+$\sigma_n^x\sigma_{n+1}^x+\sigma_n^y\sigma_{n+1}^y$
+is $2(c_n^*c_{n+1}+c_{n+1}^*c_n)$.
+Substitution of the field term proves
+(\ref{eq:xx_boundary_correction}).
+
+For (iii), the nontrivial two-site one-particle block is
+\[
+ e^{-sh}
+ \begin{pmatrix}\cosh s&\sinh s\\
+                 \sinh s&\cosh s\end{pmatrix}.
+\]
+Its exterior powers have nonnegative matrix entries, the
+two-particle block being $e^{-2sh}$. Bond $n$ occurs $n$
+times in the triangular layer, so
+\[
+ T_N(s)=\mathbf1-s\,d\Gamma(S_NB_NS_N)+O_N(s^2).
+\]
+The finite-dimensional product formula proves
+(\ref{eq:xx_trotter}). Finally, on every finitely supported
+vector $B_N$ agrees eventually with $A_h$. Since this is
+an operator core for $A_h$, the asserted strong resolvent
+convergence follows.
+\end{proof}
+
+\begin{remark}
+The product limit above specifies a positive-weight
+Hamiltonian-limit network. Equality with a separately
+specified Baxter corner at finite spectral parameter, or
+with the physical planar Ising corner, is not asserted.
+For such a network the required state-level identification
+is (\ref{eq:physical_corner_test}).
+\end{remark}
+
+
+======================================================================
+BLOCK 5 :: Necessary consequential edits
+======================================================================
+   \begin{equation}\label{eq:ctm_from_cliff}
+     B_h(u):=\Gamma(e^{-uA_h})
+     =e^{-u\,d\Gamma(A_h)}.
+   \end{equation}
+
+
+======================================================================
+BLOCK 6 :: Necessary consequential edits
+======================================================================
+   \subsection{Exact fermionic Fock-space diagonalisation}
+
+
+======================================================================
+BLOCK 7 :: Necessary consequential edits
+======================================================================
+   \begin{corollary}[Exact fermionic diagonalisation, $h>1$]
+   \label{cor:aw_exact}
+
+
+======================================================================
+BLOCK 8 :: Exact LaTeX replacement for `eq:mass_lat`–`eq:key_relation`
+======================================================================
+The homogeneous dispersion at $\lambda=1$ is
+$\varepsilon(k)=2c(h+\cos k)$. Its band-edge expansion is
+\begin{equation}\label{eq:mass_lat}
+ \varepsilon(\pi+p)=2c(h-1)+cp^2+O(p^4).
+\end{equation}
+Thus $2c(h-1)$ is an energy gap, and the critical dispersion
+is quadratic. We do not identify this gap with an inverse
+spatial correlation length or a relativistic mass.
+
+In the following we set $c=1$ and impose the mathematical
+scaling prescription
+\begin{equation}\label{eq:key_relation}
+ D:=\Delta_h=\sqrt{h^2-1},\qquad
+ D^2=\mu a(1+O(a)),\qquad \mu>0.
+\end{equation}
+Two different embeddings will be used: the apex coordinate
+$y=2Dn$, and the physical coordinate $Y=an$. Their operator
+limits are different.
+
+
+======================================================================
+BLOCK 9 :: Exact LaTeX replacement for `eq:scaling_id` and `thm:scaling`
+======================================================================
+\begin{equation}\label{eq:scaling_id}
+ (I_Dv)(y)=(2D)^{-1/2}(-1)^{n-1}v_n,
+ \qquad 2D(n-1)\leq y<2Dn.
+\end{equation}
+Here $I_D$ is an isometry into $L^2(\R_+,dy)$, not a
+surjective unitary. Its adjoint is used below.
+
+\begin{theorem}[Apex scaling and Laguerre limit]
+\label{thm:scaling}
+Let $D=\sqrt{h^2-1}\downarrow0$. The Friedrichs realization
+$\widehat A$ of
+\[
+ -2\frac{d}{dy}\left(y\frac{d}{dy}\right)+\frac y2
+\]
+has form domain
+\[
+ \mathcal D(\mathfrak t)=
+ \left\{f\in L^2(0,\infty):
+ f\in AC_{\rm loc}(0,\infty),\
+ \int_0^\infty y(|f'|^2+|f|^2)\,dy<\infty\right\}.
+\]
+Its eigenfunctions and eigenvalues are
+\begin{equation}\label{eq:scaling_spec}
+ w_j(y)=e^{-y/2}L_j(y),\qquad
+ \widehat A w_j=(2j+1)w_j.
+\end{equation}
+With the phases specified by
+\[
+ \sum_{m\geq0}(-1)^m(\psi_{j,D})_{m+1}z^m
+ =\sqrt{1-r^2}\frac{(r-z)^j}{(1-rz)^{j+1}},
+ \qquad r=h-D,
+\]
+one has $I_D\psi_{j,D}\to w_j$ in $L^2$ for every fixed $j$.
+Moreover,
+\begin{equation}\label{eq:scaling_conv}
+ \left\|I_D(A_h/D+1)^{-1}I_D^*
+ -(\widehat A+1)^{-1}\right\|\longrightarrow0.
+\end{equation}
+Thus the convergence is generalized norm-resolvent
+convergence under the specified embeddings.
+\end{theorem}
+
+
+======================================================================
+BLOCK 10 :: F3.5. Exact replacement of `eq:phys_window` and `thm:constructive`
+======================================================================
+\subsection{Physical-coordinate scaling and thermal modular data}
+
+The physical-coordinate embedding is different from
+(\ref{eq:scaling_id}). Define
+\[
+ (\mathcal I_av)(Y)=a^{-1/2}(-1)^{n-1}v_n,
+ \qquad a(n-1)\leq Y<an,
+\]
+and $P_a=\mathcal I_a\mathcal I_a^*$. On
+$\mathcal K_\infty=L^2(\R_+,dY)$ put
+\[
+ T_a=
+ (\mathcal I_a A_{h(a)}\mathcal I_a^*)|_{\operatorname{Ran}P_a}
+ \oplus 0|_{\ker P_a}.
+\]
+
+\begin{theorem}[Physical-coordinate quasifree scaling limit]
+\label{thm:constructive}
+Under (\ref{eq:key_relation}), let $M_{\mu Y}$ denote
+multiplication by $\mu Y$ on $\mathcal K_\infty$. Then
+\begin{equation}\label{eq:phys_window}
+ T_a\xrightarrow{\rm s.r.}M_{\mu Y}.
+\end{equation}
+For every $\beta>0$ the covariances
+\[
+ C_a=(1+e^{\beta T_a})^{-1}
+\]
+converge strongly to
+\begin{equation}\label{eq:limit_covariance}
+ C_\infty=(1+e^{\beta M_{\mu Y}})^{-1}.
+\end{equation}
+The corresponding gauge-invariant quasifree states converge
+weak$^*$ on $\operatorname{CAR}(\mathcal K_\infty)$.
+
+In the common doubled realization of
+Theorem~\ref{thm:car_corner}, their standard modular groups
+satisfy, for every $t\in\R$,
+\begin{equation}\label{eq:modular_scaling}
+ \begin{split}
+ \Delta_a^{it}
+ &=\Gamma(e^{-i\beta tT_a}\oplus
+          e^{i\beta t\bar T_a})\\
+ &\longrightarrow
+ \Gamma(e^{-i\beta tM_{\mu Y}}\oplus
+          e^{i\beta t\overline{M_{\mu Y}}})
+ =\Delta_\infty^{it}
+ \end{split}
+\end{equation}
+strongly on the doubled fermionic Fock space.
+The modular conjugations are the same reversal extension
+of the exchange conjugation $j$ for every $a$ and in the limit.
+\end{theorem}
+
+\begin{proof}
+Let $f\in C_c^\infty(0,\infty)$, set
+$v_{a,n}=(-1)^{n-1}\sqrt a\,f(an)$ and
+$f_a=\mathcal I_av_a$. Then $f_a\to f$ in $L^2$.
+Writing $Y_n=an$, the staggered finite-difference
+expression on the $n$-th cell is
+\begin{align*}
+ T_af_a={}&(h-1)(2n-1)f(Y_n)\\
+ &-n[f(Y_n+a)-f(Y_n)]\\
+ &+(n-1)[f(Y_n)-f(Y_n-a)].
+\end{align*}
+Uniformly on compact intervals,
+\[
+ (h-1)(2n-1)=\mu Y_n+O(a),
+\]
+and the difference terms are
+\[
+ -a(f'(Y_n)+Y_nf''(Y_n))+O(a^2).
+\]
+Thus $T_af_a\to M_{\mu Y}f$ in $L^2$.
+Since $C_c^\infty(0,\infty)$ is an operator core for
+$M_{\mu Y}$, the graph approximation proves
+(\ref{eq:phys_window}).
+
+Bounded continuous functional calculus gives
+$C_a\to C_\infty$ strongly. Quasifree polynomial
+expectations are finite determinants of covariance
+matrix elements, which proves convergence on CAR polynomials.
+Norm density and the uniform norm-one bound on states
+give weak$^*$ convergence.
+
+The standard modular groups have the displayed form by
+Theorem~\ref{thm:car_corner}. Strong resolvent convergence
+gives strong convergence of the corresponding one-particle
+unitary groups. Their finite exterior powers converge
+strongly, and density of finite-particle vectors together
+with unitarity yields (\ref{eq:modular_scaling}).
+The conjugation $j(f\oplus\bar g)=g\oplus\bar f$
+is independent of the covariance; its fermionic reversal
+extension is therefore independent of $a$ as well.
+\end{proof}
+
+\begin{remark}[Scope of the continuum result]
+The zero extension in the definition of $T_a$ gives the
+auxiliary covariance $\tfrac12\mathbf1$ on $\ker P_a$.
+It is a common-space extension, not an additional physical
+lattice sector. Since $P_a\to\mathbf1$ strongly, it does
+not affect the limiting smeared lattice correlations.
+
+The limiting modular group is the standard modular group
+of the quasifree state (\ref{eq:limit_covariance}).
+No relativistic spacetime net or vacuum wedge algebra is
+identified by this construction.
+\end{remark}
+
+
+======================================================================
+BLOCK 11 :: F3.6. Preserve the exact mean-position result, but remove its relativistic interpretation
+======================================================================
+\begin{corollary}[Exact energy--mean-position relation]
+\label{cor:rindler}
+Let $Y=an$, $D=\sqrt{h^2-1}$ and $E_j=(2j+1)D$.
+Then
+\begin{equation}\label{eq:rindler_mean}
+ \langle Y\rangle_j
+ =a\left[\left(j+\tfrac12\right)\frac hD+\tfrac12\right]
+ =\frac{ah}{2D^2}E_j+\frac a2.
+\end{equation}
+Equivalently,
+\begin{equation}\label{eq:rindler}
+ E_j=\frac{2D^2}{ah}
+ \left(\langle Y\rangle_j-\frac a2\right).
+\end{equation}
+Under the exact tuning $D^2=\mu a$ this becomes
+\[
+ E_j=\frac{2\mu}{h}\langle Y\rangle_j-\frac{\mu a}{h}.
+\]
+Under the asymptotic tuning (\ref{eq:key_relation}) one has
+\[
+ E_j=\frac{2\mu}{h}\langle Y\rangle_j
+ +O\bigl(a(1+E_j)\bigr),
+\]
+and hence an $O(a)$ remainder uniformly on each bounded
+energy window.
+\end{corollary}
+
+\begin{proof}
+Substitute $E_j=2D(j+\tfrac12)$ into the exact
+mean-position formula (\ref{eq:mean_pos}) and solve for
+$E_j$. The asymptotic statement follows from
+$D^2/a=\mu(1+O(a))$.
+\end{proof}
+
+
+======================================================================
+BLOCK 12 :: Replace `cor:densify`
+======================================================================
+\begin{corollary}[One-particle counting measures]
+\label{cor:densify}
+The rescaled one-particle counting measures
+\[
+ \nu_D=2D\sum_{j\geq0}\delta_{(2j+1)D}
+\]
+converge vaguely to Lebesgue measure on $\R_+$. Equivalently,
+for $f\in C_c(\R)$,
+\begin{equation}\label{eq:densify}
+ 2D\sum_{j\geq0}f((2j+1)D)
+ \longrightarrow\int_0^\infty f(E)\,dE.
+\end{equation}
+For fixed $E_*>0$,
+\[
+ \#\{j:E_j\leq E_*\}=\frac{E_*}{2D}+O(1).
+\]
+\end{corollary}
+
+\begin{proof}
+The first assertion is the midpoint Riemann-sum formula.
+The second follows by counting the nonnegative integers
+satisfying $(2j+1)D\leq E_*$.
+\end{proof}
+
+
+======================================================================
+BLOCK 13 :: Replace `prop:kernels`
+======================================================================
+\begin{proposition}[Functional calculus and heat kernels]
+\label{prop:kernels}
+For every $f\in C_b(\R)$,
+\[
+ I_D f(A_h/D)I_D^*\longrightarrow f(\widehat A)
+\]
+strongly. If additionally $0\leq f\leq1$, these are
+convergent smeared covariance operators.
+For every $s>0$ one has the stronger conclusion
+\[
+ \|I_De^{-sA_h/D}I_D^*-e^{-s\widehat A}\|_1
+ \longrightarrow0.
+\]
+\end{proposition}
+
+\begin{proof}
+Write $P_{j,D}$ and $P_j$ for the rank-one eigenprojections
+of the embedded lattice modes and the Laguerre modes.
+By Theorem~\ref{thm:scaling},
+$\|P_{j,D}-P_j\|_1\to0$ for fixed $j$.
+For bounded $f$, convergence follows first on finite
+linear combinations of the $w_j$, and then by density
+and the uniform operator bound $\|f\|_\infty$.
+For the heat operators use
+\[
+ \|I_De^{-sA_h/D}I_D^*-e^{-s\widehat A}\|_1
+ \leq\sum_{j\geq0}e^{-s(2j+1)}
+ \|P_{j,D}-P_j\|_1
+\]
+and dominated convergence.
+\end{proof}
+
+
+======================================================================
+BLOCK 14 :: Consolidated change to the manuscript's principal claim
+======================================================================
+\title{\textbf{Free-Fermion Corner Hamiltonians and Modular Theory}\\[6pt]
+\large Exact $\mathfrak{su}(1,1)$ Diagonalisation,
+Thermal CAR Representations and Scaling Limits}
+
+
+======================================================================
+BLOCK 15 :: Consolidated change to the manuscript's principal claim
+======================================================================
+\begin{abstract}
+We study a semi-infinite free-fermion corner Hamiltonian
+associated with the isotropic inhomogeneous $XY$ chain.
+We distinguish its positive boundary Hamiltonian from the
+signed Liouvillean implementing the modular group in the
+standard representation of the boundary Gibbs state.
+
+For the one-particle Jacobi operator
+$A_h=2hK_0+K_++K_-$, $h>1$, an explicit
+$\mathfrak{su}(1,1)$ conjugacy gives the spectrum
+$(2j+1)\sqrt{h^2-1}$, the associated Meixner eigenfunctions,
+and an exact energy--mean-position identity.
+The fermionic Gibbs state is trace class at fixed $h>1$.
+We construct its doubled CAR representation, localization
+projection and reciprocal one-particle modular operator
+explicitly.
+
+Two scaling limits are distinguished. In the apex coordinate
+$y=2\sqrt{h^2-1}\,n$, the rescaled one-particle operator
+converges in generalized norm-resolvent sense to the radial
+harmonic oscillator with Laguerre eigenfunctions.
+In the physical coordinate $Y=an$, under the tuning
+$h^2-1=\mu a(1+O(a))$, the unrescaled operator converges
+in strong resolvent sense to multiplication by $\mu Y$.
+We prove convergence of the corresponding quasifree
+covariances and standard modular groups in a common doubled
+Fock representation.
+
+We also give a covariance criterion for identifying a physical
+four-corner boundary state with a specified fermionic Gibbs
+state and construct a positive-weight XX Hamiltonian-limit
+network. The identification with a planar Ising Boltzmann
+corner and with the vacuum modular data of a relativistic
+Rindler wedge are not assumed or concluded.
+\end{abstract}
+
+
+======================================================================
+BLOCK 16 :: Consolidated change to the manuscript's principal claim
+======================================================================
+The present construction addresses a different part of the
+lattice Bisognano--Wichmann problem. It determines the modular
+data of a specified inhomogeneous fermionic Gibbs state and
+establishes their convergence under explicit scaling
+embeddings. It does not derive the entanglement Hamiltonian
+of an independently specified homogeneous vacuum.
+The physical identification problem is expressed by the
+covariance criterion (\ref{eq:physical_corner_test}).
